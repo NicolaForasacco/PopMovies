@@ -1,7 +1,9 @@
-package com.example.popmovies;
+package com.example.popmovies.helper;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+
+import com.example.popmovies.R;
 
 public class PreferencesManager {
 

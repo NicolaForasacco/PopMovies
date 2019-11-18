@@ -16,4 +16,13 @@
     <string name="isLoggedInKey">"isLoggedIn"</string>
     <string name="PopMoviesPrefKey">"PopMoviesPreferences"</string>
     <string name="userIdKey">"uid"</string>
+
+    <!-- Chiavi database -->
+    <string name="KeyUserTable">"users"</string>
+    <string name="KeyUserId">"idUser"</string>
+    <string name="KeyUserName">"name"</string>
+    <string name="KeyUserEmail">"email"</string>
+    <string name="KeyUserImage">"image"</string>
+    <string name="KeyUserThumbnail">"thumbnail"</string>
+
 </resources>
