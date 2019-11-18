@@ -11,4 +11,9 @@
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- Chiavi shared preferences -->
+    <string name="isLoggedInKey">"isLoggedIn"</string>
+    <string name="PopMoviesPrefKey">"PopMoviesPreferences"</string>
+    <string name="userIdKey">"uid"</string>
 </resources>
