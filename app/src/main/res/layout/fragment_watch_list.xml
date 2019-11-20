@@ -5,10 +5,11 @@
     android:layout_height="match_parent"
     tools:context=".WatchListFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <ListView
+        android:id="@+id/movieList"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="Qua va piazzata la lista dei film che devo ancora vedere con le palle degli occhi" />
+        android:layout_height="wrap_content">
+
+    </ListView>
 
 </FrameLayout>

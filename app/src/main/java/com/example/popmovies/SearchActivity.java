@@ -12,8 +12,6 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.GridView;
 import android.widget.SearchView;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.model.MovieItem;
@@ -44,7 +42,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         gridView.setOnItemClickListener(this);
     }
 
-    private void showMovies() {
+    private void showRandomMovies() {
         movies.add(new MovieItem("test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
         movies.add(new MovieItem("test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
         movies.add(new MovieItem("test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3"));
@@ -86,7 +84,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     }
 
     private void doSearch(String query){
-        showMovies();
+        showRandomMovies();
     }
 
     @Override
