@@ -9,6 +9,8 @@ import android.database.sqlite.SQLiteOpenHelper;
 import com.example.popmovies.R;
 import com.example.popmovies.model.UserItem;
 
+import java.util.zip.Checksum;
+
 public class SQLiteHandler extends SQLiteOpenHelper {
 
     public static final int DATABASE_VERSION = 1;
@@ -74,6 +76,24 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_NAME, name);
 
             db.insert(USERS_TABLE,null, values);
+            db.close();
+            return true;
+        }else
+            return false;
+    }
+
+    public boolean updateUserDetails(UserItem user){
+
+        if(UserExist(user.getEmail())) {
+            SQLiteDatabase db = getWritableDatabase();
+            ContentValues values = new ContentValues();
+
+            values.put(KEY_NAME, user.getName());
+            values.put(KEY_IMAGE, user.getImage());
+            values.put(KEY_THUMBNAIL, user.getThumbnail());
+
+            db.update(USERS_TABLE, values, KEY_USER_ID + "=?", new String[]{Integer.toString(user.getIdUser())});
+
             db.close();
             return true;
         }else

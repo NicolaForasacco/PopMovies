@@ -1,5 +1,6 @@
 package com.example.popmovies;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import com.example.popmovies.helper.PreferencesManager;
@@ -128,5 +129,21 @@ public class MainActivity extends AppCompatActivity {
         // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.main, menu);
         return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+
+            case R.id.action_search:
+                startActivity(new Intent(this, SearchActivity.class));
+                return true;
+
+            default:
+                // If we got here, the user's action was not recognized.
+                // Invoke the superclass to handle it.
+                return super.onOptionsItemSelected(item);
+
+        }
     }
 }

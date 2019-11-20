@@ -1,10 +1,5 @@
 package com.example.popmovies.model;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-import java.util.Calendar;
-
 public class UserItem {
     private int idUser;
 
