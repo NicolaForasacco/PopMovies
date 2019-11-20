@@ -3,33 +3,30 @@ package com.example.popmovies;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import android.app.SearchManager;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.WindowManager;
-import android.widget.Adapter;
 import android.widget.AdapterView;
 import android.widget.GridView;
 import android.widget.SearchView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.model.MovieItem;
 
 import java.util.ArrayList;
 
-public class SearchActivity extends AppCompatActivity implements SearchView.OnQueryTextListener {
+public class SearchActivity extends AppCompatActivity implements SearchView.OnQueryTextListener, AdapterView.OnItemClickListener{
 
     private SearchView searchView;
     private MenuItem myActionMenuItem;
     private GridView gridView;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
-    private GridAdapter gridAdapter;
+    private GridMovieAdapter gridMovieAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,30 +38,19 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         gridView = findViewById(R.id.gridView);
-        gridAdapter = new GridAdapter(getApplicationContext(), movies);
-        gridView.setAdapter(gridAdapter);
+        gridMovieAdapter = new GridMovieAdapter(getApplicationContext(), movies);
+        gridView.setAdapter(gridMovieAdapter);
 
-        gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            public void onItemClick(AdapterView<?> parent, View v,
-                                    int position, long id) {
-                Toast.makeText(
-                        getApplicationContext(),
-                        ((TextView) v.findViewById(R.id.movieTitle))
-                                .getText(), Toast.LENGTH_SHORT).show();
-
-            }
-        });
-
-        getMovies();
+        gridView.setOnItemClickListener(this);
     }
 
-    private void getMovies() {
-        movies.add(new MovieItem("test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-        movies.add(new MovieItem("test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-        movies.add(new MovieItem("test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-        movies.add(new MovieItem("test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
+    private void showMovies() {
+        movies.add(new MovieItem("test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
+        movies.add(new MovieItem("test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
+        movies.add(new MovieItem("test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3"));
+        movies.add(new MovieItem("test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4"));
 
-        gridAdapter.notifyDataSetChanged();
+        gridMovieAdapter.notifyDataSetChanged();
     }
 
     @Override
@@ -84,13 +70,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.home:
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
-
-        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override
@@ -106,6 +86,14 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     }
 
     private void doSearch(String query){
-        Toast.makeText(getApplicationContext(),query,Toast.LENGTH_LONG);
+        showMovies();
+    }
+
+    @Override
+    public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+
+        Intent intent = new Intent(getApplicationContext(), MovieActivity.class);
+        intent.putExtra("movie", gridMovieAdapter.getItem(i));
+        startActivity(intent);
     }
 }

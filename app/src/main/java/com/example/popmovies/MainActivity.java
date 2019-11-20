@@ -3,6 +3,7 @@ package com.example.popmovies;
 import android.content.Intent;
 import android.os.Bundle;
 
+import com.example.popmovies.adapter.SimpleFragmentPagerAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
@@ -27,10 +28,7 @@ import androidx.viewpager.widget.ViewPager;
 
 
 import android.view.Menu;
-import android.webkit.ConsoleMessage;
 import android.widget.Toast;
-
-import java.io.Console;
 
 public class MainActivity extends AppCompatActivity {
 

@@ -1,10 +1,13 @@
-package com.example.popmovies;
+package com.example.popmovies.adapter;
 
 import android.content.Context;
 
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
+
+import com.example.popmovies.FeedFragment;
+import com.example.popmovies.WatchListFragment;
 
 public class SimpleFragmentPagerAdapter extends FragmentPagerAdapter {
 
