@@ -1,4 +1,4 @@
-package com.example.popmovies;
+package com.example.popmovies.fragment;
 
 
 import android.content.Intent;
@@ -14,6 +14,8 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ListView;
 
+import com.example.popmovies.R;
+import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.adapter.ListMovieAdapter;
 import com.example.popmovies.model.MovieItem;
 
@@ -34,7 +36,6 @@ public class WatchListFragment extends Fragment implements AdapterView.OnItemCli
     public WatchListFragment() {
         // Required empty public constructor
     }
-
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,

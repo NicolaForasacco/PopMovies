@@ -1,8 +1,9 @@
-package com.example.popmovies;
+package com.example.popmovies.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
 
+import com.example.popmovies.R;
 import com.example.popmovies.adapter.SimpleFragmentPagerAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;

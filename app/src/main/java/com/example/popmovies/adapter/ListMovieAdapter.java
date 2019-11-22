@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -39,7 +40,7 @@ public class ListMovieAdapter extends BaseAdapter {
     }
 
     @Override
-    public View getView(int position, View view, ViewGroup viewGroup) {
+    public View getView(final int position, View view, ViewGroup viewGroup) {
         final MovieItem movie = movies.get(position);
 
         if (view == null) {
@@ -50,6 +51,15 @@ public class ListMovieAdapter extends BaseAdapter {
         TextView title = (TextView) view.findViewById(R.id.movieTitle);
         ImageView poster = view.findViewById(R.id.moviePoster);
 
+        ImageButton remove = view.findViewById(R.id.removeMovieBtn);
+
+        remove.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                movies.remove(position);
+                ListMovieAdapter.this.notifyDataSetChanged();
+            }
+        });
         title.setText(movie.getTitle());
         new DownloadImage(poster).execute(movie.getPosterUrl());
 

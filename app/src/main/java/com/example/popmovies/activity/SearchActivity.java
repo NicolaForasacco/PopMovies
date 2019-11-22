@@ -1,4 +1,4 @@
-package com.example.popmovies;
+package com.example.popmovies.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -13,6 +13,8 @@ import android.widget.AdapterView;
 import android.widget.GridView;
 import android.widget.SearchView;
 
+import com.example.popmovies.R;
+import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.model.MovieItem;
 

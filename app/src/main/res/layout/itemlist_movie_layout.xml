@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:weightSum="4">
+    android:weightSum="4"
+    android:gravity="center">
 
     <ImageView
         android:id="@+id/moviePoster"
@@ -15,7 +16,7 @@
         android:layout_width="0px"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_weight="3">
+        android:layout_weight="2">
 
         <TextView
             android:id="@+id/movieTitle"
@@ -31,5 +32,13 @@
             android:layout_height="wrap_content"
             android:textSize="15dp" />
     </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/removeMovieBtn"
+        android:layout_width="0px"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"></ImageButton>
+
 
 </LinearLayout>

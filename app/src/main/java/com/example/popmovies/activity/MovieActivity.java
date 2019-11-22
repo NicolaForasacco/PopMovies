@@ -1,4 +1,4 @@
-package com.example.popmovies;
+package com.example.popmovies.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -8,6 +8,7 @@ import android.view.MenuItem;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.utils.DownloadImage;
 

@@ -6,8 +6,8 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 
-import com.example.popmovies.FeedFragment;
-import com.example.popmovies.WatchListFragment;
+import com.example.popmovies.fragment.FeedFragment;
+import com.example.popmovies.fragment.WatchListFragment;
 
 public class SimpleFragmentPagerAdapter extends FragmentPagerAdapter {
 
