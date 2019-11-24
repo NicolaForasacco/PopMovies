@@ -17,6 +17,7 @@ import android.widget.ListView;
 import com.example.popmovies.R;
 import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.adapter.ListMovieAdapter;
+import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 
 import java.util.ArrayList;
@@ -25,16 +26,17 @@ import java.util.ArrayList;
 /**
  * A simple {@link Fragment} subclass.
  */
-public class WatchListFragment extends Fragment implements AdapterView.OnItemClickListener {
+public class WatchListFragment extends Fragment implements AdapterView.OnItemClickListener, ListMovieAdapter.OnItemClickListener {
 
 
+    private SQLiteHandler db;
     private ListView movieList;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private ListMovieAdapter lisMovieAdapter;
 
 
     public WatchListFragment() {
-        // Required empty public constructor
+
     }
 
     @Override
@@ -48,27 +50,38 @@ public class WatchListFragment extends Fragment implements AdapterView.OnItemCli
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        db = new SQLiteHandler(getContext());
         movieList = (ListView) getView().findViewById(R.id.movieList);
-        lisMovieAdapter = new ListMovieAdapter(getContext(),movies);
+        lisMovieAdapter = new ListMovieAdapter(getContext(), movies, this );
         movieList.setAdapter(lisMovieAdapter);
         movieList.setOnItemClickListener(this);
 
-        showRandomMovies();
+        showMovieWatchList();
     }
 
-    private void showRandomMovies() {
-        movies.add(new MovieItem("test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
-        movies.add(new MovieItem("test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
-        movies.add(new MovieItem("test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3"));
-        movies.add(new MovieItem("test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4"));
+    private void showMovieWatchList() {
 
+        movies.clear();
+        movies.addAll(db.getWatchList(-1));  // -1 per ora è utente anonimo più o meno
         lisMovieAdapter.notifyDataSetChanged();
     }
 
+
     @Override
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+
+        //Click su un film dell'adapter mostra la scheda del film
         Intent intent = new Intent(getContext(), MovieActivity.class);
         intent.putExtra("movie", lisMovieAdapter.getItem(i));
         startActivity(intent);
+    }
+
+    @Override
+    public void onRemoveItemClick(View view, int position) {
+
+        //Click sulla x del film lo rimuove dalla watchlist
+        MovieItem m = movies.remove(position);
+        db.removeFromWatchList(m.getId());
+        lisMovieAdapter.notifyDataSetChanged();
     }
 }

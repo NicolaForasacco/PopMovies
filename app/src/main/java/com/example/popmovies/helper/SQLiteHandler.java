@@ -7,9 +7,10 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import com.example.popmovies.R;
+import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
 
-import java.util.zip.Checksum;
+import java.util.ArrayList;
 
 public class SQLiteHandler extends SQLiteOpenHelper {
 
@@ -18,6 +19,8 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
     //I nomi dati ai campi delle tabelle direi di metterli tutti in strings.xml e inizializzarli nel costruttore
     private static String USERS_TABLE, KEY_USER_ID, KEY_NAME, KEY_EMAIL, KEY_IMAGE, KEY_THUMBNAIL;
+
+    //TODO tutto da fare o testare
 
     public SQLiteHandler(Context context) {
         super(context, DATABASE_NAME,null, DATABASE_VERSION);
@@ -123,5 +126,22 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         db.close();
         return null;
 
+    }
+
+    public ArrayList<MovieItem> getWatchList(int idUser){
+        //TODO
+        ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+
+        movies.add(new MovieItem(1,"test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
+        movies.add(new MovieItem(2,"test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
+        movies.add(new MovieItem(3,"test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3"));
+        movies.add(new MovieItem(4,"test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4"));
+
+        return movies;
+    }
+
+    public boolean removeFromWatchList(int movieId){
+        //TODO
+        return false;
     }
 }

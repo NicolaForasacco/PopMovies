@@ -48,7 +48,8 @@ public class MainActivity extends AppCompatActivity {
         RobePerTestareTuttoDaCommentareModificarePerFareCoseCiaooo();
 
         if(!pref.isLoggedIn()){
-            // Fai loggare l'utente
+            startActivity(new Intent(getApplicationContext(),SignUpActivity.class));
+            finish();
         }
         else {
 

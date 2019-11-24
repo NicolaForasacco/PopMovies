@@ -20,10 +20,19 @@ public class ListMovieAdapter extends BaseAdapter {
     private Context context;
     private ArrayList<MovieItem> movies;
 
-    public ListMovieAdapter(Context context, ArrayList<MovieItem> movies){
+    private OnItemClickListener onRemoveClick;
+
+    public ListMovieAdapter(Context context, ArrayList<MovieItem> movies, OnItemClickListener onRemoveClick){
         this.context = context;
         this.movies = movies;
+        this.onRemoveClick = onRemoveClick;
     }
+
+
+    public interface OnItemClickListener {
+        public void onRemoveItemClick(View view, int position);
+    }
+
     @Override
     public int getCount() {
         return movies.size();

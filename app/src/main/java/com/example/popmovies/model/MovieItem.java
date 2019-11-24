@@ -8,6 +8,16 @@ public class MovieItem implements Parcelable {
     private String title;
     private String posterUrl;
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    private int id;
+
     public String getDirector() {
         return director;
     }
@@ -35,6 +45,7 @@ public class MovieItem implements Parcelable {
     }
 
     protected  MovieItem(Parcel in){
+        id = in.readInt();
         title = in.readString();
         posterUrl = in.readString();
         director = in.readString();
@@ -42,7 +53,8 @@ public class MovieItem implements Parcelable {
 
 
 
-    public MovieItem(String title, String posterUrl, String director){
+    public MovieItem(int id, String title, String posterUrl, String director){
+        this.id = id;
         this.title = title;
         this.posterUrl = posterUrl;
         this.director = director;
@@ -56,6 +68,7 @@ public class MovieItem implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(id);
         parcel.writeString(title);
         parcel.writeString(posterUrl);
         parcel.writeString(director);
