@@ -20,17 +20,18 @@ public class ListMovieAdapter extends BaseAdapter {
     private Context context;
     private ArrayList<MovieItem> movies;
 
-    private OnItemClickListener onRemoveClick;
+    private OnItemClick onItemClick;
 
-    public ListMovieAdapter(Context context, ArrayList<MovieItem> movies, OnItemClickListener onRemoveClick){
+    public ListMovieAdapter(Context context, ArrayList<MovieItem> movies, OnItemClick onItemClick){
         this.context = context;
         this.movies = movies;
-        this.onRemoveClick = onRemoveClick;
+        this.onItemClick = onItemClick;
     }
 
 
-    public interface OnItemClickListener {
+    public interface OnItemClick {
         public void onRemoveItemClick(View view, int position);
+        public void onSelectItemClick(View view, int position);
     }
 
     @Override
@@ -57,18 +58,24 @@ public class ListMovieAdapter extends BaseAdapter {
             view = layoutInflater.inflate(R.layout.itemlist_movie_layout, null);
         }
 
-        TextView title = (TextView) view.findViewById(R.id.movieTitle);
+        view.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onItemClick.onSelectItemClick(view, position);
+            }
+        });
+
+        TextView title = view.findViewById(R.id.movieTitle);
         ImageView poster = view.findViewById(R.id.moviePoster);
 
         ImageButton remove = view.findViewById(R.id.removeMovieBtn);
-
         remove.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                movies.remove(position);
-                ListMovieAdapter.this.notifyDataSetChanged();
+                onItemClick.onRemoveItemClick(view, position);
             }
         });
+
         title.setText(movie.getTitle());
         new DownloadImage(poster).execute(movie.getPosterUrl());
 

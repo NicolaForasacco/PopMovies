@@ -97,7 +97,7 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, "Logout", Toast.LENGTH_SHORT).show();
                         break;
                     case R.id.nav_settings:
-                        Toast.makeText(MainActivity.this, "settings", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(getApplicationContext(), SettingsActivity.class));
                         break;
                     case R.id.nav_share:
                         Toast.makeText(MainActivity.this, "share", Toast.LENGTH_SHORT).show();

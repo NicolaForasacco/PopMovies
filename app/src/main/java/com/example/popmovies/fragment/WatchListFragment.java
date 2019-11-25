@@ -26,7 +26,7 @@ import java.util.ArrayList;
 /**
  * A simple {@link Fragment} subclass.
  */
-public class WatchListFragment extends Fragment implements AdapterView.OnItemClickListener, ListMovieAdapter.OnItemClickListener {
+public class WatchListFragment extends Fragment implements ListMovieAdapter.OnItemClick {
 
 
     private SQLiteHandler db;
@@ -51,10 +51,15 @@ public class WatchListFragment extends Fragment implements AdapterView.OnItemCli
         super.onViewCreated(view, savedInstanceState);
 
         db = new SQLiteHandler(getContext());
-        movieList = (ListView) getView().findViewById(R.id.movieList);
+        movieList = getView().findViewById(R.id.movieList);
         lisMovieAdapter = new ListMovieAdapter(getContext(), movies, this );
         movieList.setAdapter(lisMovieAdapter);
-        movieList.setOnItemClickListener(this);
+        movieList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                int a = 3;
+            }
+        });
 
         showMovieWatchList();
     }
@@ -66,13 +71,10 @@ public class WatchListFragment extends Fragment implements AdapterView.OnItemCli
         lisMovieAdapter.notifyDataSetChanged();
     }
 
-
     @Override
-    public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-
-        //Click su un film dell'adapter mostra la scheda del film
+    public void onSelectItemClick(View view, int position){
         Intent intent = new Intent(getContext(), MovieActivity.class);
-        intent.putExtra("movie", lisMovieAdapter.getItem(i));
+        intent.putExtra("movie", lisMovieAdapter.getItem(position));
         startActivity(intent);
     }
 
