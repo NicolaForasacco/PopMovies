@@ -7,6 +7,7 @@ public class MovieItem implements Parcelable {
 
     private String title;
     private String posterUrl;
+    private int id;
 
     public int getId() {
         return id;
@@ -15,8 +16,6 @@ public class MovieItem implements Parcelable {
     public void setId(int id) {
         this.id = id;
     }
-
-    private int id;
 
     public String getDirector() {
         return director;

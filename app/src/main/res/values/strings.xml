@@ -9,7 +9,7 @@
     <string name="menu_tools">Tools</string>
     <string name="menu_share">Share</string>
 
-    <string name="searchMovies">"Search Movies"</string>
+    <string name="globalSearch">"Global Search"</string>
 
     <!-- Chiavi shared preferences -->
     <string name="isLoggedInKey">"isLoggedIn"</string>
@@ -22,6 +22,8 @@
     <string name="KeyUserName">"name"</string>
     <string name="KeyUserEmail">"email"</string>
     <string name="KeyUserImage">"image"</string>
-    <string name="KeyUserThumbnail">"thumbnail"</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

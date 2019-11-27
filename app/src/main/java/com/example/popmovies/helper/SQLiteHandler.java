@@ -18,7 +18,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "PopMoviesDb";
 
     //I nomi dati ai campi delle tabelle direi di metterli tutti in strings.xml e inizializzarli nel costruttore
-    private static String USERS_TABLE, KEY_USER_ID, KEY_NAME, KEY_EMAIL, KEY_IMAGE, KEY_THUMBNAIL;
+    private static String USERS_TABLE, KEY_USER_ID, KEY_NAME, KEY_EMAIL, KEY_IMAGE;
 
     //TODO tutto da fare o testare
 
@@ -30,7 +30,6 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         KEY_NAME = context.getResources().getString(R.string.KeyUserName);
         KEY_EMAIL = context.getResources().getString(R.string.KeyUserEmail);
         KEY_IMAGE = context.getResources().getString(R.string.KeyUserImage);
-        KEY_THUMBNAIL = context.getResources().getString(R.string.KeyUserThumbnail);
     }
 
     @Override
@@ -40,8 +39,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
                 + KEY_USER_ID + " INTEGER PRIMARY KEY,"
                 + KEY_NAME + " TEXT,"
                 + KEY_EMAIL + " TEXT UNIQUE,"
-                + KEY_IMAGE + " BLOB ,"
-                + KEY_THUMBNAIL + " BLOB "+ ")";
+                + KEY_IMAGE + " BLOB "+ ")";
 
         sqLiteDatabase.execSQL(CREATE_USERS_TABLE);
     }
@@ -49,6 +47,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase sqLiteDatabase, int i, int i1) {
         sqLiteDatabase.execSQL("DROP TABLE IF EXISTS" + USERS_TABLE);
+
         onCreate(sqLiteDatabase);
     }
 
@@ -93,7 +92,6 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
             values.put(KEY_NAME, user.getName());
             values.put(KEY_IMAGE, user.getImage());
-            values.put(KEY_THUMBNAIL, user.getThumbnail());
 
             db.update(USERS_TABLE, values, KEY_USER_ID + "=?", new String[]{Integer.toString(user.getIdUser())});
 
@@ -118,7 +116,6 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             user.setName(cursor.getString(cursor.getColumnIndex(KEY_NAME)));
             user.setIdUser(idUser);
             user.setImage(cursor.getString(cursor.getColumnIndex(KEY_IMAGE)));
-            user.setThumbnail(cursor.getString(cursor.getColumnIndex(KEY_THUMBNAIL)));
             user.setEmail(cursor.getString(cursor.getColumnIndex(KEY_EMAIL)));
 
             return user;

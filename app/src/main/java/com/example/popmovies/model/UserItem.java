@@ -3,14 +3,13 @@ package com.example.popmovies.model;
 public class UserItem {
     private int idUser;
 
-    private String name, image, thumbnail, email;
+    private String name, image, email;
 
-    public UserItem(int idUser,String name, String image,String thumbnail) {
+    public UserItem(int idUser,String name, String image) {
 
         this.idUser = idUser;
         this.name = name;
         this.image = image;
-        this.thumbnail = thumbnail;
     }
 
     public UserItem(){}
@@ -23,7 +22,6 @@ public class UserItem {
 
     public String getImage() { return image; }
 
-    public String getThumbnail() { return thumbnail; }
 
     public String getEmail() { return email; }
 
@@ -36,8 +34,6 @@ public class UserItem {
     public void setName(String name) { this.name = name; }
 
     public void setImage(String image) { this.image = image; }
-
-    public void setThumbnail(String thumbnail) { this.thumbnail = thumbnail; }
 
     public void setEmail(String email) { this.email = email; }
 

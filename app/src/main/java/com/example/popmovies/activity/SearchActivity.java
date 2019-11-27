@@ -2,6 +2,7 @@ package com.example.popmovies.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.viewpager.widget.ViewPager;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -16,17 +17,24 @@ import android.widget.SearchView;
 import com.example.popmovies.R;
 import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.adapter.GridMovieAdapter;
+import com.example.popmovies.adapter.SearchFragmentAdapter;
+import com.example.popmovies.adapter.SimpleFragmentPagerAdapter;
+import com.example.popmovies.fragment.MovieSearchFragment;
+import com.example.popmovies.fragment.UserSearchFragment;
 import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.model.UserItem;
+import com.google.android.material.tabs.TabLayout;
 
 import java.util.ArrayList;
 
-public class SearchActivity extends AppCompatActivity implements SearchView.OnQueryTextListener, AdapterView.OnItemClickListener{
+public class SearchActivity extends AppCompatActivity implements SearchView.OnQueryTextListener{
 
     private SearchView searchView;
     private MenuItem myActionMenuItem;
-    private GridView gridView;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
-    private GridMovieAdapter gridMovieAdapter;
+    private SearchFragmentAdapter adapter;
+    private MovieSearchFragment movieSearchFragment;
+    private UserSearchFragment userSearchFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,20 +45,14 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        gridView = findViewById(R.id.gridView);
-        gridMovieAdapter = new GridMovieAdapter(getApplicationContext(), movies);
-        gridView.setAdapter(gridMovieAdapter);
+        ViewPager viewPager =  findViewById(R.id.viewPager);
+        adapter = new SearchFragmentAdapter(this, getSupportFragmentManager());
+        viewPager.setAdapter(adapter);
+        TabLayout tabLayout = findViewById(R.id.tab_slides);
+        tabLayout.setupWithViewPager(viewPager);
+        movieSearchFragment = (MovieSearchFragment) adapter.getItem(0);
+        userSearchFragment = (UserSearchFragment) adapter.getItem(1);
 
-        gridView.setOnItemClickListener(this);
-    }
-
-    private void showRandomMovies() {
-        movies.add(new MovieItem(1,"test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
-        movies.add(new MovieItem(2,"test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
-        movies.add(new MovieItem(3,"test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3"));
-        movies.add(new MovieItem(4,"test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4"));
-
-        gridMovieAdapter.notifyDataSetChanged();
     }
 
     @Override
@@ -61,7 +63,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         myActionMenuItem = menu.findItem( R.id.search);
         myActionMenuItem.expandActionView();
         searchView = (SearchView) myActionMenuItem.getActionView();
-        searchView.setQueryHint(getString(R.string.searchMovies));
+        searchView.setQueryHint(getString(R.string.globalSearch));
         searchView.setIconified(false);
         searchView.setOnQueryTextListener(this);
 
@@ -86,14 +88,24 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     }
 
     private void doSearch(String query){
-        showRandomMovies();
-    }
 
-    @Override
-    public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+        ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
 
-        Intent intent = new Intent(getApplicationContext(), MovieActivity.class);
-        intent.putExtra("movie", gridMovieAdapter.getItem(i));
-        startActivity(intent);
+        movies.add(new MovieItem(1,"test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
+        movies.add(new MovieItem(2,"test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
+        movies.add(new MovieItem(3,"test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3"));
+        movies.add(new MovieItem(4,"test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4"));
+
+        movieSearchFragment.showMovie(movies);
+
+        ArrayList<UserItem> users = new ArrayList<UserItem>();
+        users.add(new UserItem(1,"Utente1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
+        users.add(new UserItem(2,"Utente2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
+        users.add(new UserItem(3,"Utente3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
+        users.add(new UserItem(4,"Utente4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
+        users.add(new UserItem(5,"Utente5","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
+        users.add(new UserItem(6,"Utente6","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
+
+        userSearchFragment.showUsers(users);
     }
 }

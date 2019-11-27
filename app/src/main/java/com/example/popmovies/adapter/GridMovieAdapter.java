@@ -44,7 +44,7 @@ public class GridMovieAdapter extends BaseAdapter {
 
         if (view == null) {
             final LayoutInflater layoutInflater = LayoutInflater.from(context);
-            view = layoutInflater.inflate(R.layout.gridview_layout, null);
+            view = layoutInflater.inflate(R.layout.gridmovie_layout, null);
         }
 
         TextView title = (TextView) view.findViewById(R.id.movieTitle);

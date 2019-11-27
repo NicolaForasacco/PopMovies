@@ -54,12 +54,6 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
         movieList = getView().findViewById(R.id.movieList);
         lisMovieAdapter = new ListMovieAdapter(getContext(), movies, this );
         movieList.setAdapter(lisMovieAdapter);
-        movieList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                int a = 3;
-            }
-        });
 
         showMovieWatchList();
     }
