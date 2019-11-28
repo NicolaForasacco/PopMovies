@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.popmovies.R;
 import com.example.popmovies.activity.MovieActivity;
+import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.adapter.GridUserAdapter;
 import com.example.popmovies.helper.SQLiteHandler;
@@ -63,5 +64,9 @@ public class UserSearchFragment extends Fragment implements AdapterView.OnItemCl
 
     @Override
     public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
+        Intent intent = new Intent(getContext(), UserActivity.class);
+        intent.putExtra("user", gridUserAdapter.getItem(position));
+        startActivity(intent);
+
     }
 }

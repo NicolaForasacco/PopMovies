@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 
+import com.example.popmovies.R;
 import com.example.popmovies.fragment.FeedFragment;
 import com.example.popmovies.fragment.WatchListFragment;
 
@@ -40,9 +41,9 @@ public class SimpleFragmentPagerAdapter extends FragmentPagerAdapter {
         // Generate title based on item position
         switch (position) {
             case 0:
-                return "Feed";
+                return mContext.getString(R.string.feed);
             case 1:
-                return "WatchList";
+                return mContext.getString(R.string.watchlist);
             default:
                 return null;
         }

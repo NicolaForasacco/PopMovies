@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 
+import com.example.popmovies.R;
 import com.example.popmovies.fragment.MovieSearchFragment;
 import com.example.popmovies.fragment.UserSearchFragment;
 
@@ -46,9 +47,9 @@ public class SearchFragmentAdapter extends FragmentPagerAdapter {
         // Generate title based on item position
         switch (position) {
             case 0:
-                return "Movies";
+                return mContext.getString(R.string.movies);
             case 1:
-                return "Users";
+                return mContext.getString(R.string.users);
             default:
                 return null;
         }

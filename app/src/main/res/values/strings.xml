@@ -10,6 +10,10 @@
     <string name="menu_share">Share</string>
 
     <string name="globalSearch">"Global Search"</string>
+    <string name="movies">"Movies"</string>
+    <string name="users">"Users"</string>
+    <string name="feed">"Feed"</string>
+    <string name="watchlist">"Watchlist"</string>
 
     <!-- Chiavi shared preferences -->
     <string name="isLoggedInKey">"isLoggedIn"</string>

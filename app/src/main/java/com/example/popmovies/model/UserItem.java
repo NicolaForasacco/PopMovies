@@ -1,6 +1,9 @@
 package com.example.popmovies.model;
 
-public class UserItem {
+import android.os.Parcel;
+import android.os.Parcelable;
+
+public class UserItem implements Parcelable {
     private int idUser;
 
     private String name, image, email;
@@ -10,6 +13,13 @@ public class UserItem {
         this.idUser = idUser;
         this.name = name;
         this.image = image;
+    }
+
+    protected UserItem(Parcel in){
+        this.idUser = in.readInt();
+        this.name = in.readString();
+        this.image = in.readString();
+        this.email = in.readString();
     }
 
     public UserItem(){}
@@ -36,6 +46,30 @@ public class UserItem {
     public void setImage(String image) { this.image = image; }
 
     public void setEmail(String email) { this.email = email; }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+    @Override
+    public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(idUser);
+        parcel.writeString(name);
+        parcel.writeString(image);
+        parcel.writeString(email);
+    }
+
+    public static final Parcelable.Creator<UserItem> CREATOR = new Parcelable.Creator<UserItem>() {
+        @Override
+        public UserItem createFromParcel(Parcel in) {
+            return new UserItem(in);
+        }
+
+        @Override
+        public UserItem[] newArray(int size) {
+            return new UserItem[size];
+        }
+    };
 
     //endregion
 }
