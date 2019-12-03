@@ -14,6 +14,10 @@ import android.widget.AdapterView;
 import android.widget.GridView;
 import android.widget.SearchView;
 
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.popmovies.R;
 import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.adapter.GridMovieAdapter;
@@ -23,7 +27,10 @@ import com.example.popmovies.fragment.MovieSearchFragment;
 import com.example.popmovies.fragment.UserSearchFragment;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.RequestController;
 import com.google.android.material.tabs.TabLayout;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 
@@ -32,6 +39,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     private SearchView searchView;
     private MenuItem myActionMenuItem;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+    private ArrayList<UserItem> users = new ArrayList<UserItem>();
     private SearchFragmentAdapter adapter;
     private MovieSearchFragment movieSearchFragment;
     private UserSearchFragment userSearchFragment;
@@ -52,7 +60,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         tabLayout.setupWithViewPager(viewPager);
         movieSearchFragment = (MovieSearchFragment) adapter.getItem(0);
         userSearchFragment = (UserSearchFragment) adapter.getItem(1);
-
     }
 
     @Override
@@ -87,17 +94,47 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         return false;
     }
 
+    // TODO: da definire la stringa di richiesta al server
     private void doSearch(String query){
 
-        ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+        String url = "https://jsonplaceholder.typicode.com/todos/1";
 
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest
+                (Request.Method.GET, url, null, new Response.Listener<JSONObject>() {
+
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        movies.clear();
+                        movies.addAll(parseMovieListFromJson(response));
+                        movieSearchFragment.showMovie(movies);
+
+                        users.clear();
+                        users.addAll(parseUserListFromJson(response));
+                        userSearchFragment.showUsers(users);
+                    }
+                }, new Response.ErrorListener() {
+
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // TODO: Handle error
+                    }
+                });
+
+        RequestController.getInstance(this).addToRequestQueue(jsonObjectRequest);
+    }
+
+    // TODO: da fare i parser
+    private ArrayList<MovieItem> parseMovieListFromJson(JSONObject response){
+        ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
         movies.add(new MovieItem(1,"test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
         movies.add(new MovieItem(2,"test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
         movies.add(new MovieItem(3,"test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3"));
         movies.add(new MovieItem(4,"test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4"));
+        return movies;
+    }
 
-        movieSearchFragment.showMovie(movies);
-
+    private ArrayList<UserItem> parseUserListFromJson(JSONObject response){
         ArrayList<UserItem> users = new ArrayList<UserItem>();
         users.add(new UserItem(1,"Utente1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
         users.add(new UserItem(2,"Utente2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
@@ -105,7 +142,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         users.add(new UserItem(4,"Utente4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
         users.add(new UserItem(5,"Utente5","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
         users.add(new UserItem(6,"Utente6","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-
-        userSearchFragment.showUsers(users);
+        return users;
     }
 }
