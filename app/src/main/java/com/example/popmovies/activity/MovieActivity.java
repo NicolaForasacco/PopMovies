@@ -11,10 +11,14 @@ import android.widget.TextView;
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.utils.DownloadImage;
+import com.example.popmovies.utils.JsonGetter;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class MovieActivity extends AppCompatActivity {
 
-    private MovieItem movie;
+    // private MovieItem movie;
     private TextView movieText;
     private ImageView posterImageView;
     private TextView movieDirector;
@@ -28,15 +32,30 @@ public class MovieActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        movie = getIntent().getParcelableExtra("movie");
+        // movie = getIntent().getParcelableExtra("movie");
 
         movieText = findViewById(R.id.movieTitle);
         posterImageView = findViewById(R.id.app_bar_image);
         movieDirector = findViewById(R.id.movieDirector);
 
-        new DownloadImage(posterImageView).execute(movie.getPosterUrl());
-        movieText.setText(movie.getTitle());
-        movieDirector.setText(movie.getDirector());
+        // new DownloadImage(posterImageView).execute(movie.getPosterUrl());
+        // movieText.setText(movie.getTitle());
+        // movieDirector.setText(movie.getDirector());
+
+
+        JsonGetter jsonGetter = new JsonGetter() {
+            protected void onPostExecute(@org.jetbrains.annotations.NotNull JSONObject response) {
+                try {
+                    new DownloadImage(posterImageView).execute(response.getString("poster"));
+                    movieText.setText(response.getString("title"));
+                    movieDirector.setText(response.getString("director"));
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+            }
+        };
+        jsonGetter.execute("https://localhost:8000/movies/tt2278388");
     }
 
     @Override
