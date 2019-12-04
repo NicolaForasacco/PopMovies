@@ -43,6 +43,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     private SearchFragmentAdapter adapter;
     private MovieSearchFragment movieSearchFragment;
     private UserSearchFragment userSearchFragment;
+    private View progressBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +61,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         tabLayout.setupWithViewPager(viewPager);
         movieSearchFragment = (MovieSearchFragment) adapter.getItem(0);
         userSearchFragment = (UserSearchFragment) adapter.getItem(1);
+        progressBar = findViewById(R.id.progress);
     }
 
     @Override
@@ -84,12 +86,14 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     @Override
     public boolean onQueryTextSubmit(String query) {
+        progressBar.setVisibility(View.VISIBLE);
         doSearch(query);
         return false;
     }
 
     @Override
     public boolean onQueryTextChange(String query) {
+        progressBar.setVisibility(View.VISIBLE);
         doSearch(query);
         return false;
     }
@@ -107,10 +111,13 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
                         movies.clear();
                         movies.addAll(parseMovieListFromJson(response));
-                        movieSearchFragment.showMovie(movies);
 
                         users.clear();
                         users.addAll(parseUserListFromJson(response));
+
+                        progressBar.setVisibility(View.GONE);
+
+                        movieSearchFragment.showMovie(movies);
                         userSearchFragment.showUsers(users);
                     }
                 }, new Response.ErrorListener() {
