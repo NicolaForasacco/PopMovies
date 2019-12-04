@@ -11,12 +11,12 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ListView;
 
 import com.example.popmovies.R;
 import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.adapter.ListMovieAdapter;
+import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 
@@ -28,16 +28,13 @@ import java.util.ArrayList;
  */
 public class WatchListFragment extends Fragment implements ListMovieAdapter.OnItemClick {
 
-
     private SQLiteHandler db;
     private ListView movieList;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private ListMovieAdapter lisMovieAdapter;
+    private PreferencesManager pref;
 
-
-    public WatchListFragment() {
-
-    }
+    public WatchListFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -51,17 +48,14 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
         super.onViewCreated(view, savedInstanceState);
 
         db = new SQLiteHandler(getContext());
+        pref = new PreferencesManager(getContext());
+
         movieList = getView().findViewById(R.id.movieList);
         lisMovieAdapter = new ListMovieAdapter(getContext(), movies, this );
         movieList.setAdapter(lisMovieAdapter);
 
-        showMovieWatchList();
-    }
-
-    private void showMovieWatchList() {
-
         movies.clear();
-        movies.addAll(db.getWatchList(-1));  // -1 per ora è utente anonimo più o meno
+        movies.addAll(db.getWatchList(pref.loggedUser()));
         lisMovieAdapter.notifyDataSetChanged();
     }
 
@@ -77,7 +71,7 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
 
         //Click sulla x del film lo rimuove dalla watchlist
         MovieItem m = movies.remove(position);
-        db.removeFromWatchList(m.getId());
+        db.removeFromWatchList(pref.loggedUser(), m.getId());
         lisMovieAdapter.notifyDataSetChanged();
     }
 }

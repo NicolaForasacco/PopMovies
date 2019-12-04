@@ -7,6 +7,7 @@ import com.example.popmovies.R;
 import com.example.popmovies.adapter.SimpleFragmentPagerAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
+import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
@@ -52,7 +53,6 @@ public class MainActivity extends AppCompatActivity {
             finish();
         }
         else {
-
             userInterfaceInit();
         }
     }
@@ -63,6 +63,14 @@ public class MainActivity extends AppCompatActivity {
             pref.setLogin(1,true);
             db.addUser(1,"nico","user@example.com");
             UserItem u = db.getUserDetails(1);
+
+            db.addMovie(new MovieItem(1,"test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
+            db.addMovie(new MovieItem(2,"test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
+            db.addMovie(new MovieItem(3,"test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3"));
+            db.addMovie(new MovieItem(4,"test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4"));
+
+            db.addMovieToWatchList(1,1);
+            db.addMovieToWatchList(1,3);
         }
     }
 

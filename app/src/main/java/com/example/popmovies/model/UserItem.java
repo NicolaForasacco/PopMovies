@@ -8,7 +8,7 @@ public class UserItem implements Parcelable {
 
     private String name, image, email;
 
-    public UserItem(int idUser,String name, String image) {
+    public UserItem(int idUser, String name, String image) {
 
         this.idUser = idUser;
         this.name = name;

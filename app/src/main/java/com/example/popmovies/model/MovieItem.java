@@ -8,6 +8,26 @@ public class MovieItem implements Parcelable {
     private String title;
     private String posterUrl;
     private int id;
+    private String director;
+
+    private int year, runtime;
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
+
+
+    public int getRuntime() {
+        return runtime;
+    }
+
+    public void setRuntime(int runtime) {
+        this.runtime = runtime;
+    }
 
     public int getId() {
         return id;
@@ -24,8 +44,6 @@ public class MovieItem implements Parcelable {
     public void setDirector(String director) {
         this.director = director;
     }
-
-    private String director;
 
     public String getTitle() {
         return title;
@@ -58,6 +76,8 @@ public class MovieItem implements Parcelable {
         this.posterUrl = posterUrl;
         this.director = director;
     }
+
+    public MovieItem(){}
 
 
     @Override
