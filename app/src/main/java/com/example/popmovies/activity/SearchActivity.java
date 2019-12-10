@@ -143,12 +143,11 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     private ArrayList<UserItem> parseUserListFromJson(JSONObject response){
         ArrayList<UserItem> users = new ArrayList<UserItem>();
-        users.add(new UserItem(1,"Utente1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-        users.add(new UserItem(2,"Utente2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-        users.add(new UserItem(3,"Utente3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-        users.add(new UserItem(4,"Utente4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-        users.add(new UserItem(5,"Utente5","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
-        users.add(new UserItem(6,"Utente6","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg"));
+        users.add(new UserItem(2,"Utente2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
+        users.add(new UserItem(3,"Utente3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
+        users.add(new UserItem(4,"Utente4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
+        users.add(new UserItem(5,"Utente5","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
+        users.add(new UserItem(6,"Utente6","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
         return users;
     }
 }

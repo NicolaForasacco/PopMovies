@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
     private PreferencesManager pref;
     private SQLiteHandler db;
+    private UserItem user;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,6 +54,8 @@ public class MainActivity extends AppCompatActivity {
             finish();
         }
         else {
+
+            user = db.getUserDetails(pref.loggedUser());
             userInterfaceInit();
         }
     }
@@ -62,7 +65,6 @@ public class MainActivity extends AppCompatActivity {
         if(!pref.isLoggedIn()){
             pref.setLogin(1,true);
             db.addUser(1,"nico","user@example.com");
-            UserItem u = db.getUserDetails(1);
 
             db.addMovie(new MovieItem(1,"test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1"));
             db.addMovie(new MovieItem(2,"test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2"));
@@ -101,6 +103,11 @@ public class MainActivity extends AppCompatActivity {
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 switch (id) {
+                    case R.id.profile:
+                        Intent intent = new Intent(getApplicationContext(), UserActivity.class);
+                        intent.putExtra("user", user);
+                        startActivity(intent);
+                        break;
                     case R.id.nav_logout:
                         Toast.makeText(MainActivity.this, "Logout", Toast.LENGTH_SHORT).show();
                         break;

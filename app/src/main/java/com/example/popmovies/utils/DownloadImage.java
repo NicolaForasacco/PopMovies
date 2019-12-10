@@ -9,10 +9,16 @@ import java.io.InputStream;
 import java.net.URL;
 
 public class DownloadImage extends AsyncTask<String,Void, Bitmap> {
+
     ImageView imageView;
+    Bitmap bitmap;
 
     public DownloadImage(ImageView imageView){
         this.imageView = imageView;
+    }
+
+    public DownloadImage(Bitmap bitmap){
+        this.bitmap = bitmap;
     }
 
     /*
@@ -41,6 +47,11 @@ public class DownloadImage extends AsyncTask<String,Void, Bitmap> {
             Runs on the UI thread after doInBackground(Params...).
      */
     protected void onPostExecute(Bitmap result){
-        imageView.setImageBitmap(result);
+
+        if(imageView != null)
+            imageView.setImageBitmap(result);
+
+        if(bitmap != null)
+            bitmap = result;
     }
 }

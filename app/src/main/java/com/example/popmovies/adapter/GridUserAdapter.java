@@ -41,7 +41,7 @@ public class GridUserAdapter extends BaseAdapter {
 
     @Override
     public View getView(int position, View view, ViewGroup viewGroup) {
-        final UserItem movie = users.get(position);
+        final UserItem user = users.get(position);
 
         if (view == null) {
             final LayoutInflater layoutInflater = LayoutInflater.from(context);
@@ -51,8 +51,8 @@ public class GridUserAdapter extends BaseAdapter {
         TextView name = view.findViewById(R.id.userName);
         ImageView image = view.findViewById(R.id.userImage);
 
-        name.setText(movie.getName());
-        new DownloadImage(image).execute(movie.getImage());
+        name.setText(user.getName());
+        new DownloadImage(image).execute(user.getImageUrl());
 
         return view;
     }

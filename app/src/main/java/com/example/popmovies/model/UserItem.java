@@ -4,13 +4,19 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public class UserItem implements Parcelable {
+
     private int idUser;
 
-    private String name, image, email;
+    private String name;
+    private String email;
+    private String imageUrl;
 
-    public UserItem(int idUser, String name, String image) {
+    private byte[] image;
+
+    public UserItem(int idUser, String name, String imageUrl, byte[] image) {
 
         this.idUser = idUser;
+        this.imageUrl = imageUrl;
         this.name = name;
         this.image = image;
     }
@@ -18,7 +24,7 @@ public class UserItem implements Parcelable {
     protected UserItem(Parcel in){
         this.idUser = in.readInt();
         this.name = in.readString();
-        this.image = in.readString();
+        this.imageUrl = in.readString();
         this.email = in.readString();
     }
 
@@ -30,10 +36,14 @@ public class UserItem implements Parcelable {
 
     public String getName() { return name; }
 
-    public String getImage() { return image; }
+    public byte[] getImage() { return image; }
 
 
     public String getEmail() { return email; }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
 
     //endregion
 
@@ -43,7 +53,11 @@ public class UserItem implements Parcelable {
 
     public void setName(String name) { this.name = name; }
 
-    public void setImage(String image) { this.image = image; }
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public void setImage(byte[] image) { this.image = image; }
 
     public void setEmail(String email) { this.email = email; }
 
@@ -53,9 +67,10 @@ public class UserItem implements Parcelable {
     }
     @Override
     public void writeToParcel(Parcel parcel, int i) {
+
         parcel.writeInt(idUser);
         parcel.writeString(name);
-        parcel.writeString(image);
+        parcel.writeString(imageUrl);
         parcel.writeString(email);
     }
 

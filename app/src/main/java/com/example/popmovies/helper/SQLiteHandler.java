@@ -205,7 +205,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             UserItem user = new UserItem();
             user.setName(cursor.getString(cursor.getColumnIndex(KEY_NAME)));
             user.setIdUser(idUser);
-            user.setImage(cursor.getString(cursor.getColumnIndex(KEY_IMAGE)));
+            user.setImage(cursor.getBlob(cursor.getColumnIndex(KEY_IMAGE)));
             user.setEmail(cursor.getString(cursor.getColumnIndex(KEY_EMAIL)));
 
             return user;
