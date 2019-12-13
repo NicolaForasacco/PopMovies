@@ -61,6 +61,8 @@ public class UserItem implements Parcelable {
 
     public void setEmail(String email) { this.email = email; }
 
+    //endregion
+
     @Override
     public int describeContents() {
         return 0;
@@ -86,5 +88,15 @@ public class UserItem implements Parcelable {
         }
     };
 
-    //endregion
+    public String getHeaderValue(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    public String getHeaderName(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    public int headersNumber() {
+        throw new UnsupportedOperationException();
+    }
 }
