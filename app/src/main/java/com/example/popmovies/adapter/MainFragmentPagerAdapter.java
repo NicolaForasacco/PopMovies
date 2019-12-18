@@ -10,11 +10,13 @@ import com.example.popmovies.R;
 import com.example.popmovies.fragment.FeedFragment;
 import com.example.popmovies.fragment.WatchListFragment;
 
-public class SimpleFragmentPagerAdapter extends FragmentPagerAdapter {
+public class MainFragmentPagerAdapter extends FragmentPagerAdapter {
 
     private Context mContext;
+    private FeedFragment feedFragment;
+    private WatchListFragment watchListFragment;
 
-    public SimpleFragmentPagerAdapter(Context context, FragmentManager fm) {
+    public MainFragmentPagerAdapter(Context context, FragmentManager fm) {
         super(fm);
         mContext = context;
     }
@@ -23,9 +25,13 @@ public class SimpleFragmentPagerAdapter extends FragmentPagerAdapter {
     @Override
     public Fragment getItem(int position) {
         if (position == 0) {
-            return new FeedFragment();
+            if(feedFragment == null)
+                feedFragment = new FeedFragment();
+            return feedFragment;
         } else {
-            return new WatchListFragment();
+            if (watchListFragment == null)
+                watchListFragment = new WatchListFragment();
+            return watchListFragment;
         }
     }
 

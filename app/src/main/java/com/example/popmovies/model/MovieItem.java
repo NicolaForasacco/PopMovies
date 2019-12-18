@@ -9,6 +9,7 @@ public class MovieItem implements Parcelable {
     private String posterUrl;
     private int id;
     private String director;
+    private byte[] poster;
 
     private int year, runtime;
 
@@ -104,4 +105,12 @@ public class MovieItem implements Parcelable {
             return new MovieItem[size];
         }
     };
+
+    public byte[] getPoster() {
+        return poster;
+    }
+
+    public void setPoster(byte[] poster) {
+        this.poster = poster;
+    }
 }

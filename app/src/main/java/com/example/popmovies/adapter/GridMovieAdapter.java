@@ -23,6 +23,7 @@ public class GridMovieAdapter extends BaseAdapter {
         this.context = context;
         this.movies = movies;
     }
+
     @Override
     public int getCount() {
         return movies.size();

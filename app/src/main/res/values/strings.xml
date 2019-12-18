@@ -32,6 +32,7 @@
     <string name="KeyMovieTable">movies</string>
     <string name="KeyMovieId">idMovie</string>
     <string name="KeyMovieTitle">title</string>
+    <string name="KeyMoviePosterUrl">posterUrl</string>
     <string name="KeyMovieDirector">director</string>
     <string name="KeyMovieYear">year</string>
     <string name="KeyMovieRunTime">runtime</string>

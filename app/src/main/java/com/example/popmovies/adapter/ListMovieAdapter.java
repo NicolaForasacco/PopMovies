@@ -11,6 +11,7 @@ import android.widget.TextView;
 
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.utils.DbBitmapUtility;
 import com.example.popmovies.utils.DownloadImage;
 
 import java.util.ArrayList;
@@ -77,7 +78,11 @@ public class ListMovieAdapter extends BaseAdapter {
         });
 
         title.setText(movie.getTitle());
-        new DownloadImage(poster).execute(movie.getPosterUrl());
+
+        if(movie.getPoster()!= null)
+            poster.setImageBitmap(DbBitmapUtility.getImage(movie.getPoster()));
+        else
+            new DownloadImage(poster).execute(movie.getPosterUrl());
 
         return view;
     }

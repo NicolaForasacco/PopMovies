@@ -4,14 +4,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.viewpager.widget.ViewPager;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.GridView;
 import android.widget.SearchView;
 
 import com.android.volley.Request;
@@ -19,10 +16,7 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.popmovies.R;
-import com.example.popmovies.activity.MovieActivity;
-import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.adapter.SearchFragmentAdapter;
-import com.example.popmovies.adapter.SimpleFragmentPagerAdapter;
 import com.example.popmovies.fragment.MovieSearchFragment;
 import com.example.popmovies.fragment.UserSearchFragment;
 import com.example.popmovies.model.MovieItem;

@@ -30,6 +30,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             KEY_MOVIE_YEAR,
             KEY_MOVIE_RUNTIME,
             KEY_MOVIE_DIRECTOR,
+            KEY_MOVIE_POSTER_URL,
             WATCHLIST_TABLE;
 
     public SQLiteHandler(Context context) {
@@ -45,6 +46,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         KEY_MOVIE_TITLE = context.getString(R.string.KeyMovieTitle);
         KEY_MOVIE_YEAR = context.getString(R.string.KeyMovieYear);
         KEY_MOVIE_RUNTIME = context.getString(R.string.KeyMovieRunTime);
+        KEY_MOVIE_POSTER_URL = context.getString(R.string.KeyMoviePosterUrl);
         KEY_MOVIE_DIRECTOR = context.getString(R.string.KeyMovieDirector);
         WATCHLIST_TABLE = context.getString(R.string.KeyWatchlistTable);
     }
@@ -63,6 +65,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
                 + KEY_MOVIE_TITLE + " TEXT, "
                 + KEY_MOVIE_YEAR + " INTEGER, "
                 + KEY_MOVIE_RUNTIME + " INTEGER, "
+                + KEY_MOVIE_POSTER_URL + " TEXT, "
                 + KEY_MOVIE_DIRECTOR + " TEXT " + ")";
 
         String CREATE_WATCHLIST_TABLE = "CREATE TABLE " + WATCHLIST_TABLE + "("
@@ -145,6 +148,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_MOVIE_YEAR, movie.getYear());
             values.put(KEY_MOVIE_RUNTIME, movie.getRuntime());
             values.put(KEY_MOVIE_DIRECTOR, movie.getDirector());
+            values.put(KEY_MOVIE_POSTER_URL, movie.getPosterUrl());
 
             db.insert(MOVIES_TABLE,null, values);
             db.close();
@@ -182,6 +186,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_MOVIE_YEAR, movie.getYear());
             values.put(KEY_MOVIE_RUNTIME, movie.getRuntime());
             values.put(KEY_MOVIE_DIRECTOR, movie.getDirector());
+            values.put(KEY_MOVIE_POSTER_URL, movie.getPosterUrl());
 
             db.update(MOVIES_TABLE, values, KEY_MOVIE_ID + "=?", new String[]{Integer.toString(movie.getId())});
 
@@ -227,11 +232,13 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         if(cursor.getCount() > 0) {
 
             MovieItem movie = new MovieItem();
+
             movie.setId(idMovie);
             movie.setTitle(cursor.getString(cursor.getColumnIndex(KEY_MOVIE_TITLE)));
             movie.setRuntime(cursor.getInt(cursor.getColumnIndex(KEY_MOVIE_RUNTIME)));
             movie.setYear(cursor.getInt(cursor.getColumnIndex(KEY_MOVIE_YEAR)));
             movie.setDirector(cursor.getString(cursor.getColumnIndex(KEY_MOVIE_DIRECTOR)));
+            movie.setPosterUrl(cursor.getString(cursor.getColumnIndexOrThrow(KEY_MOVIE_POSTER_URL)));
 
             return movie;
         }

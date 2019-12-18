@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import com.example.popmovies.R;
-import com.example.popmovies.adapter.SimpleFragmentPagerAdapter;
+import com.example.popmovies.adapter.MainFragmentPagerAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
@@ -28,7 +28,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.viewpager.widget.ViewPager;
 
-
 import android.view.Menu;
 import android.widget.Toast;
 
@@ -38,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     private PreferencesManager pref;
     private SQLiteHandler db;
     private UserItem user;
+    private MainFragmentPagerAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,7 +54,6 @@ public class MainActivity extends AppCompatActivity {
             finish();
         }
         else {
-
             user = db.getUserDetails(pref.loggedUser());
             userInterfaceInit();
         }
@@ -128,7 +127,7 @@ public class MainActivity extends AppCompatActivity {
         ViewPager viewPager = (ViewPager) findViewById(R.id.viewPager);
 
         // Create an adapter that knows which fragment should be shown on each page
-        SimpleFragmentPagerAdapter adapter = new SimpleFragmentPagerAdapter(this, getSupportFragmentManager());
+        adapter = new MainFragmentPagerAdapter(this, getSupportFragmentManager());
 
         // Set the adapter onto the view pager
         viewPager.setAdapter(adapter);
@@ -136,7 +135,6 @@ public class MainActivity extends AppCompatActivity {
         // Give the TabLayout the ViewPager
         TabLayout tabLayout = (TabLayout) findViewById(R.id.tab_slides);
         tabLayout.setupWithViewPager(viewPager);
-
     }
 
     @Override
