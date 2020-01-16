@@ -4,14 +4,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.DialogFragment;
 
-import android.media.Image;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -23,6 +20,7 @@ import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
+import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.DownloadImage;
 import com.example.popmovies.utils.RequestController;
 
@@ -44,6 +42,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private PreferencesManager pref;
     private ImageView seenBtn;
 
+    private ReviewItem myReview, bestReview, worstReview;
+    private UserItem user;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,6 +60,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         movie = getIntent().getParcelableExtra("movie");
 
         movie.setInWatchList(db.isMovieInWatchList(pref.loggedUser(), movie.getId()));
+        myReview = db.getReview(pref.loggedUser(),movie.getId());
+
+        if(myReview != null)
+            movie.setSeen(true);
 
         movieText = findViewById(R.id.movieTitle);
         posterImageView = findViewById(R.id.app_bar_image);
@@ -74,15 +79,15 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             @Override
             public void onClick(View view) {
 
-                //TODO richiesta al server per rimuovere il film anche lì ?
-
                 if(movie.isInWatchList()) {
+                    //TODO richiesta al server per rimuovere il film anche lì e quindi eseguire le operazioni in locale dopo la risposta del server
                     movie.setInWatchList(false);
-                    //db.removeFromWatchList(pref.loggedUser(),movie.getId());
+                    db.removeFromWatchList(pref.loggedUser(), movie.getId());
                 } else {
+                    //TODO richiesta al sever per aggiungere il film e quindi eseguire le operazioni in locale dopo la risposta del server
                     movie.setInWatchList(true);
-                    //db.addMovie(movie);
-                    //db.addMovieToWatchList(pref.loggedUser(), movie.getId());
+                    db.addMovie(movie);
+                    db.addMovieToWatchList(pref.loggedUser(), movie.getId());
                 }
                 showMovieDetails(movie);
             }
@@ -94,7 +99,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 if(!movie.isSeen()){
                     showReviewForm();
                 }else {
-                    // TODO
+                    // TODO richiesta server eliminazione review e quindi eseguire le operazioni in locale dopo la risposta del server
+
                 }
             }
         });
@@ -125,7 +131,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         }catch (JSONException e){}
 
                         movie = parseJsonToMovie(response);
+                        parseReviews(response);
                         showMovieDetails(movie);
+                        showReviews();
                     }
                 }, new Response.ErrorListener() {
 
@@ -142,7 +150,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         MovieItem movie = new MovieItem();
         try{
 
-            //movie.setId(Integer.parseInt(response.getString("id")));
+            //movie.setId(Integer.parseInt(response.getString("id")));  //TODO da togliere il commento una volta funzionanti le richieste e risposte dal server
             movie.setTitle(response.getString("title"));
             movie.setDirector(response.getString("director"));
             movie.setYear(Integer.parseInt(response.getString("year")));
@@ -155,13 +163,53 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             movie.setPopScore(response.getInt("popScore"));
 
             movie.setSeen(response.getBoolean("seen"));
-            movie.setMyPopScore(response.getInt("myPopScore"));
-            movie.setMyReview(response.getString("myReview"));
             movie.setInWatchList(response.getBoolean("inWatchList"));
-
         }catch (JSONException e){}
 
         return movie;
+    }
+
+    private void parseReviews(JSONObject response){
+        try {
+            if (movie.isSeen())
+                myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
+                        movie,
+                        response.getString("myReview"),
+                        response.getInt("myPopScore"),
+                        response.getInt("likes"));
+
+            JSONObject bestReviewObject = response.getJSONObject("bestReview");
+
+            if (bestReview != null) {
+                UserItem user = new UserItem();
+                user.setIdUser(bestReviewObject.getInt("userId"));
+                user.setName(bestReviewObject.getString("name"));
+                user.setImageUrl(bestReviewObject.getString("avatar"));
+
+                bestReview = new ReviewItem(user,
+                        movie,
+                        bestReviewObject.getString("text"),
+                        bestReviewObject.getInt("popScore"),
+                        bestReviewObject.getInt("likes"));
+            }
+            JSONObject worstReviewObject = response.getJSONObject("worstReview");
+
+            if (worstReview != null) {
+
+                UserItem user = new UserItem();
+                user.setIdUser(bestReviewObject.getInt("userId"));
+                user.setName(bestReviewObject.getString("name"));
+                user.setImageUrl(bestReviewObject.getString("avatar"));
+
+                worstReview = new ReviewItem(user,
+                        movie,
+                        worstReviewObject.getString("text"),
+                        worstReviewObject.getInt("popScore"),
+                        worstReviewObject.getInt("likes"));
+            }
+        }catch (JSONException e){}
+
+        return;
     }
 
     private void showMovieDetails(MovieItem movie){
@@ -191,6 +239,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_visibility_off_black_24dp));
     }
 
+    private void showReviews(){
+
+    }
+
     private void showReviewForm(){
         ReviewDialogFragment reviewDialog = new ReviewDialogFragment();
         reviewDialog.show(getSupportFragmentManager(),"ReviewDialog");
@@ -209,16 +261,17 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     @Override
     public void onDialogPositiveClick(DialogFragment dialog) {
 
-        ReviewItem reviewItem = new ReviewItem();
+        myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
+                                            movie,
+                                            dialog.getDialog().findViewById(R.id.reviewEdit).toString(),
+                                            ((ReviewDialogFragment)dialog).getPopScore(),
+                                            0);
 
-        reviewItem.setReview(dialog.getDialog().findViewById(R.id.reviewEdit).toString());
-        reviewItem.setPopScore(((ReviewDialogFragment)dialog).getPopScore());
-        reviewItem.setUser(db.getUserDetails(pref.loggedUser()));
-        reviewItem.setMovieReviewed(movie);
+        sendReview(myReview);
+
+        //TODO eseguire le operazioni in locale dopo la risposta del server
         movie.setSeen(true);
-
-        //TODO aggiungere review al db locale
-        sendReview(reviewItem);
+        db.addReview(myReview);
 
         showMovieDetails(movie);
     }

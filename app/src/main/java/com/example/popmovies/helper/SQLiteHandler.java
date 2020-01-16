@@ -9,6 +9,7 @@ import android.renderscript.Sampler;
 
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
 
 import java.util.ArrayList;
@@ -24,6 +25,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             KEY_NAME,
             KEY_EMAIL,
             KEY_IMAGE,
+
             MOVIES_TABLE,
             KEY_MOVIE_ID,
             KEY_MOVIE_TITLE,
@@ -31,7 +33,13 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             KEY_MOVIE_RUNTIME,
             KEY_MOVIE_DIRECTOR,
             KEY_MOVIE_POSTER_URL,
-            WATCHLIST_TABLE;
+
+            WATCHLIST_TABLE,
+
+            SEEN_TABLE,
+            KEY_POPSCORE,
+            KEY_REVIEW,
+            KEY_LIKES;
 
     public SQLiteHandler(Context context) {
         super(context, DATABASE_NAME,null, DATABASE_VERSION);
@@ -41,6 +49,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         KEY_NAME = context.getString(R.string.KeyUserName);
         KEY_EMAIL = context.getString(R.string.KeyUserEmail);
         KEY_IMAGE = context.getString(R.string.KeyUserImage);
+
         MOVIES_TABLE = context.getString(R.string.KeyMovieTable);
         KEY_MOVIE_ID = context.getString(R.string.KeyMovieId);
         KEY_MOVIE_TITLE = context.getString(R.string.KeyMovieTitle);
@@ -48,7 +57,13 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         KEY_MOVIE_RUNTIME = context.getString(R.string.KeyMovieRunTime);
         KEY_MOVIE_POSTER_URL = context.getString(R.string.KeyMoviePosterUrl);
         KEY_MOVIE_DIRECTOR = context.getString(R.string.KeyMovieDirector);
+
         WATCHLIST_TABLE = context.getString(R.string.KeyWatchlistTable);
+
+        SEEN_TABLE = context.getString(R.string.KeySeenTable);
+        KEY_POPSCORE = context.getString(R.string.KeyPopScore);
+        KEY_REVIEW = context.getString(R.string.KeyReview);
+        KEY_LIKES = context.getString(R.string.KeyLikes);
     }
 
     @Override
@@ -75,10 +90,21 @@ public class SQLiteHandler extends SQLiteOpenHelper {
                 + " FOREIGN KEY "+"("+KEY_MOVIE_ID+")"+" REFERENCES "+MOVIES_TABLE+"("+KEY_MOVIE_ID+"),"
                 + " PRIMARY KEY "+"("+KEY_USER_ID+","+KEY_MOVIE_ID+")" + ")";
 
+        String CREATE_SEEN_TABLE = "CREATE TABLE " + SEEN_TABLE + "("
+                + KEY_USER_ID + " INTEGER, "
+                + KEY_MOVIE_ID + " INTEGER, "
+                + KEY_POPSCORE + " INTEGER, "
+                + KEY_REVIEW + " TEXT, "
+                + KEY_LIKES + " INTEGER, "
+                + " FOREIGN KEY "+"("+KEY_USER_ID+")"+" REFERENCES "+USERS_TABLE+"("+KEY_USER_ID+"),"
+                + " FOREIGN KEY "+"("+KEY_MOVIE_ID+")"+" REFERENCES "+MOVIES_TABLE+"("+KEY_MOVIE_ID+"),"
+                + " PRIMARY KEY "+"("+KEY_USER_ID+","+KEY_MOVIE_ID+")" + ")";
+
 
         sqLiteDatabase.execSQL(CREATE_USERS_TABLE);
         sqLiteDatabase.execSQL(CREATE_MOVIE_TABLE);
         sqLiteDatabase.execSQL(CREATE_WATCHLIST_TABLE);
+        sqLiteDatabase.execSQL(CREATE_SEEN_TABLE);
     }
 
     @Override
@@ -86,6 +112,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         sqLiteDatabase.execSQL("DROP TABLE IF EXISTS" + USERS_TABLE);
         sqLiteDatabase.execSQL("DROP TABLE IF EXISTS" + MOVIES_TABLE);
         sqLiteDatabase.execSQL("DROP TABLE IF EXISTS" + WATCHLIST_TABLE);
+        sqLiteDatabase.execSQL("DROP TABLE IF EXISTS" + SEEN_TABLE);
 
         onCreate(sqLiteDatabase);
     }
@@ -305,5 +332,84 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return false;
     }
 
-    //TODO aggiungere tabella per review e film visto?
+    public boolean addReview(ReviewItem review){
+        if(MovieExist(review.getMovie().getId())){
+
+            SQLiteDatabase db = getReadableDatabase();
+
+            ContentValues values = new ContentValues();
+            values.put(KEY_USER_ID, review.getUser().getIdUser());
+            values.put(KEY_MOVIE_ID, review.getMovie().getId());
+            values.put(KEY_REVIEW,review.getReview());
+            values.put(KEY_POPSCORE, review.getPopScore());
+            values.put(KEY_LIKES, review.getLikes());
+
+            db.insert(SEEN_TABLE,null, values);
+            db.close();
+
+            return true;
+        }else
+            return  false;
+    }
+
+    public ReviewItem getReview(int idUser, int idMovie){
+        SQLiteDatabase db = getReadableDatabase();
+
+        String selection = KEY_USER_ID + " =?" + " AND " + KEY_MOVIE_ID + "=?";
+        String[] selectionArgs = {String.valueOf(idUser), String.valueOf(idMovie)};
+        Cursor cursor = db.query(SEEN_TABLE, null, selection, selectionArgs,null,null,null);
+
+        if (cursor.getCount() > 0) {
+            MovieItem movie = getMovieDetails(idMovie);
+            UserItem user = getUserDetails(idUser);
+
+            ReviewItem reviewItem = new ReviewItem(user,
+                    movie,
+                    cursor.getString(cursor.getColumnIndex(KEY_REVIEW)),
+                    cursor.getInt(cursor.getColumnIndex(KEY_POPSCORE)),
+                    cursor.getInt(cursor.getColumnIndex(KEY_LIKES)));
+
+            return reviewItem;
+        }
+
+        db.close();
+        return null;
+    }
+
+    public boolean isMovieSeen(int idUser, int idMovie){
+
+        SQLiteDatabase db = getReadableDatabase();
+
+        String selection = KEY_USER_ID + " =?" + " AND " + KEY_MOVIE_ID + "=?";
+        String[] selectionArgs = {String.valueOf(idUser), String.valueOf(idMovie)};
+        Cursor cursor = db.query(SEEN_TABLE, null, selection, selectionArgs,null,null,null);
+
+        if (cursor.getCount() > 0)
+            return true;
+        else
+            return false;
+    }
+
+    public boolean updateReview(ReviewItem review){
+
+        if(MovieExist(review.getMovie().getId())) {
+            SQLiteDatabase db = getWritableDatabase();
+            ContentValues values = new ContentValues();
+
+            values.put(KEY_USER_ID, review.getUser().getIdUser());
+            values.put(KEY_MOVIE_ID, review.getMovie().getId());
+            values.put(KEY_REVIEW,review.getReview());
+            values.put(KEY_POPSCORE, review.getPopScore());
+            values.put(KEY_LIKES, review.getLikes());
+
+            db.update(MOVIES_TABLE,
+                    values,
+                    KEY_USER_ID + "=?" + " AND " + KEY_MOVIE_ID + "=?",
+                    new String[]{String.valueOf(review.getUser().getIdUser()), String.valueOf(review.getMovie().getId())});
+
+            db.close();
+            return true;
+        }else
+            return false;
+    }
 }

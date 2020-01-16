@@ -17,8 +17,6 @@ import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.FollowFeedItem;
 import com.example.popmovies.model.ReviewItem;
 
-import org.w3c.dom.Text;
-
 import java.util.ArrayList;
 
 public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -95,14 +93,14 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         public void setDetails(final FeedItem item){
 
             user1.setText(((ReviewItem)item).getUser().getName());
-            movietitle.setText(((ReviewItem)item).getMovieReviewed().getTitle());
+            movietitle.setText(((ReviewItem)item).getMovie().getTitle());
             review.setText(((ReviewItem)item).getReview());
 
             movietitle.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     Intent intent = new Intent(context, MovieActivity.class);
-                    intent.putExtra("movie", ((ReviewItem) item).getMovieReviewed());
+                    intent.putExtra("movie", ((ReviewItem) item).getMovie());
                     context.startActivity(intent);
                 }
             });

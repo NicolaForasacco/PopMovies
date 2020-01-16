@@ -126,11 +126,21 @@ public class FeedFragment extends Fragment {
 
         items.add(new ReviewItem(new UserItem(2,"gian","",null),
                 new MovieItem(3,"film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",""),
-                "molto bello"));
+                "molto bello",
+                4,
+                10));
+
+        items.add(new ReviewItem(new UserItem(2,"gian","",null),
+                new MovieItem(4,"film4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",""),
+                "molto bello",
+                4,
+                10));
 
         items.add(new ReviewItem(new UserItem(2,"gian","",null),
                 new MovieItem(3,"film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",""),
-                "molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello"));
+                "molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello",
+                4,
+                50));
 
         items.add(new FollowFeedItem( new UserItem(2,"enrico","",null),
                 new UserItem(2,"nico","",null)));

@@ -20,8 +20,6 @@ public class MovieItem implements Parcelable {
     private byte[] poster;
 
     private boolean seen;
-    private int myPopScore;
-    private String myReview;
     private boolean inWatchList = false;
 
            /* // le due review visibili da subito, la migliore e la peggiore
@@ -179,22 +177,6 @@ public class MovieItem implements Parcelable {
 
     public void setSeen(boolean seen) {
         this.seen = seen;
-    }
-
-    public int getMyPopScore() {
-        return myPopScore;
-    }
-
-    public void setMyPopScore(int myPopScore) {
-        this.myPopScore = myPopScore;
-    }
-
-    public String getMyReview() {
-        return myReview;
-    }
-
-    public void setMyReview(String myReview) {
-        this.myReview = myReview;
     }
 
     public boolean isInWatchList() {

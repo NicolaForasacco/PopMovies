@@ -3,17 +3,19 @@ package com.example.popmovies.model;
 public class ReviewItem extends FeedItem {
 
     private UserItem user;
-    private MovieItem movieReviewed;
+    private MovieItem movie;
     private String review;
     private int popScore;
     private int likes;
 
     public ReviewItem(){}
 
-    public ReviewItem(UserItem user, MovieItem movieReviewed, String review){
+    public ReviewItem(UserItem user, MovieItem movieReviewed, String review, int popScore, int likes){
         this.user = user;
-        this.movieReviewed = movieReviewed;
+        this.movie = movieReviewed;
         this.review = review;
+        this.popScore = popScore;
+        this.likes = likes;
     }
 
     public UserItem getUser() {
@@ -24,12 +26,12 @@ public class ReviewItem extends FeedItem {
         this.user = user;
     }
 
-    public MovieItem getMovieReviewed() {
-        return movieReviewed;
+    public MovieItem getMovie() {
+        return movie;
     }
 
-    public void setMovieReviewed(MovieItem movieReviewed) {
-        this.movieReviewed = movieReviewed;
+    public void setMovie(MovieItem movie) {
+        this.movie = movie;
     }
 
     public String getReview() {

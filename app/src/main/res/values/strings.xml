@@ -38,6 +38,11 @@
     <string name="KeyMovieRunTime">runtime</string>
     <string name="KeyWatchlistTable">watchlist</string>
 
+    <string name="KeySeenTable">seen</string>
+    <string name="KeyReview">review</string>
+    <string name="KeyPopScore">popScore</string>
+    <string name="KeyLikes">likes</string>
+
     <string name="test">{
     \"id\": \"tt2278388\",
     \"title\": \"The Grand Budapest Hotel\",
@@ -96,6 +101,7 @@
     \"myPopScore\": 0,
     \"myReview\": \"\",
     \"inWatchlist\": false,
+    \"likes\": 0,
     \"bestReview\": {
         \"userId\": 0,
         \"name\": \"Mario Rossi\",
