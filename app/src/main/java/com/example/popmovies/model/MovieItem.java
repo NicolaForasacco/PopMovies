@@ -3,6 +3,8 @@ package com.example.popmovies.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import java.util.ArrayList;
+
 public class MovieItem implements Parcelable {
 
     private int id;
@@ -21,6 +23,8 @@ public class MovieItem implements Parcelable {
 
     private boolean seen;
     private boolean inWatchList = false;
+
+    private ArrayList<CastItem> cast;
 
            /* // le due review visibili da subito, la migliore e la peggiore
             "bestReview": {
@@ -201,5 +205,13 @@ public class MovieItem implements Parcelable {
 
     public void setRottenTomatoes(int rottenTomatoes) {
         this.rottenTomatoes = rottenTomatoes;
+    }
+
+    public ArrayList<CastItem> getCast() {
+        return cast;
+    }
+
+    public void setCast(ArrayList<CastItem> cast) {
+        this.cast = cast;
     }
 }

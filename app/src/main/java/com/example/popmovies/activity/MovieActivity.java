@@ -3,6 +3,7 @@ package com.example.popmovies.activity;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.DialogFragment;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
 import android.view.MenuItem;
@@ -15,21 +16,31 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.popmovies.R;
+import com.example.popmovies.adapter.CastAdapter;
 import com.example.popmovies.fragment.ReviewDialogFragment;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
+import com.example.popmovies.model.CastItem;
+import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.DownloadImage;
 import com.example.popmovies.utils.RequestController;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.ArrayList;
 
 public class MovieActivity extends AppCompatActivity implements ReviewDialogFragment.NoticeDialogListener {
 
     private MovieItem movie;
+    private ArrayList<CastItem> castItems = new ArrayList<CastItem>();
+    private ReviewItem myReview, bestReview, worstReview;
+    private UserItem user;
+
     private TextView movieText;
     private ImageView posterImageView;
     private TextView movieDirector;
@@ -42,8 +53,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private PreferencesManager pref;
     private ImageView seenBtn;
 
-    private ReviewItem myReview, bestReview, worstReview;
-    private UserItem user;
+    private RecyclerView castRecyclerView;
+    private CastAdapter castAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -74,6 +85,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         metaRating = findViewById(R.id.metaRating);
         watchListBtn = findViewById(R.id.watchlistButton);
         seenBtn = findViewById(R.id.seenButton);
+
+        castRecyclerView = findViewById(R.id.castList);
+        castAdapter = new CastAdapter(castItems);
+        castRecyclerView.setAdapter(castAdapter);
 
         watchListBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -131,8 +146,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         }catch (JSONException e){}
 
                         movie = parseJsonToMovie(response);
-                        parseReviews(response);
                         showMovieDetails(movie);
+
+                        parseReviews(response);
                         showReviews();
                     }
                 }, new Response.ErrorListener() {
@@ -164,6 +180,15 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
             movie.setSeen(response.getBoolean("seen"));
             movie.setInWatchList(response.getBoolean("inWatchList"));
+
+            JSONArray mainCast = response.getJSONArray("mainCast");
+
+            castItems.clear();
+            for(int i = 0; i < mainCast.length(); i++){
+                JSONObject castMember = mainCast.getJSONObject(i);
+                castItems.add(new CastItem(castMember.getString("name"), castMember.getString("pic")));
+            }
+
         }catch (JSONException e){}
 
         return movie;
@@ -237,6 +262,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_visibility_green_24dp));
         else
             seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_visibility_off_black_24dp));
+
+        castAdapter.notifyDataSetChanged();
     }
 
     private void showReviews(){
