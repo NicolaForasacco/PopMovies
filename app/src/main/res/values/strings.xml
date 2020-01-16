@@ -38,6 +38,82 @@
     <string name="KeyMovieRunTime">runtime</string>
     <string name="KeyWatchlistTable">watchlist</string>
 
+    <string name="test">{
+    \"id\": \"tt2278388\",
+    \"title\": \"The Grand Budapest Hotel\",
+    \"year\": \"2014\",
+    \"rated\": \"R\",
+    \"runtime\": \"99\",
+    \"director\": \"Wes Anderson\",
+    \"imdbRating\": \"8.1\",
+    \"metacritic\": \"88\",
+    \"popScore\": 4,
+    \"plot\": \"The Grand Budapest Hotel tells of a legendary concierge at a famous European hotel between the wars and his friendship with a young employee who becomes his trusted protégé. The story involves the theft and recovery of a priceless Renaissance painting, the battle for an enormous family fortune and the slow and then sudden upheavals that transformed Europe during the first half of the 20th century.\",
+    \"poster\": \"https://image.tmdb.org/t/p/w500/nX5XotM9yprCKarRH4fzOq1VM1J.jpg\",
+    \"mainCast\": [
+        {
+            \"name\": \"Ralph Fiennes\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/kBU6oM3Olh396AkxgnT0gICiQmu.jpg\"
+        },
+        {
+            \"name\": \"Saoirse Ronan\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/wTTvT0GeVjzyUQG9ydX7XaAZKNr.jpg\"
+        },
+        {
+            \"name\": \"Bill Murray\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg\"
+        },
+        {
+            \"name\": \"Jude Law\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/4077Cyuo1mw53u1gNjLyQkqeZN0.jpg\"
+        },
+        {
+            \"name\": \"Edward Norton\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/5XBzD5WuTyVQZeS4VI25z2moMeY.jpg\"
+        },
+        {
+            \"name\": \"Owen Wilson\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/j7oYgvfDiO34VcFdSB7GhM2CSle.jpg\"
+        },
+        {
+            \"name\": \"Willem Dafoe\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/xM5lhOR5tWWdIlFpBDeZJx9opIP.jpg\"
+        },
+        {
+            \"name\": \"Adrien Brody\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/x2TGskd6bnRcfDST4I2b6irwQVG.jpg\"
+        },
+        {
+            \"name\": \"Tilda Swinton\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/gWbX3a7V2MgRMRzekfITNcb27xV.jpg\"
+        },
+        {
+            \"name\": \"Jeff Goldblum\",
+            \"pic\": \"https://image.tmdb.org/t/p/w500/m8p62pvkVtPxkfAIJhb5AgGw8kA.jpg\"
+        }
+    ],
+    \"seen\": false,
+    \"myPopScore\": 0,
+    \"myReview\": \"\",
+    \"inWatchlist\": false,
+    \"bestReview\": {
+        \"userId\": 0,
+        \"name\": \"Mario Rossi\",
+        \"avatar\": null,
+        \"popScore\": 4,
+        \"text\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris bibendum tellus lectus, vel varius est venenatis eget. Mauris nulla odio, sagittis quis lobortis quis, laoreet eu metus. Phasellus et tellus tristique, malesuada tortor ut, finibus lectus.\",
+        \"likes\": 420
+    },
+    \"worstReview\": {
+        \"userId\": 1,
+        \"name\": \"Marco Togni\",
+        \"avatar\": null,
+        \"popScore\": 1,
+        \"text\": \"That film is absolute shit\",
+        \"likes\": 0
+    }
+}</string>
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

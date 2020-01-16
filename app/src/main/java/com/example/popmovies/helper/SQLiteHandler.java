@@ -256,7 +256,9 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         Cursor cursor = db.query(WATCHLIST_TABLE, null, selection,selectionArgs,null,null,null);
 
         while (cursor.moveToNext()){
-            movies.add(getMovieDetails(cursor.getInt(cursor.getColumnIndex(KEY_MOVIE_ID))));
+            MovieItem movie = getMovieDetails(cursor.getInt(cursor.getColumnIndex(KEY_MOVIE_ID)));
+            movie.setInWatchList(true);
+            movies.add(movie);
         }
 
         return movies;
@@ -288,4 +290,20 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
         return false;
     }
+
+    public boolean isMovieInWatchList(int idUser, int idMovie){
+
+        SQLiteDatabase db = getReadableDatabase();
+
+        String selection = KEY_USER_ID + " =?" + " AND " + KEY_MOVIE_ID + "=?";
+        String[] selectionArgs = {String.valueOf(idUser), String.valueOf(idMovie)};
+        Cursor cursor = db.query(WATCHLIST_TABLE, null, selection, selectionArgs,null,null,null);
+
+        if (cursor.getCount() > 0)
+            return true;
+        else
+            return false;
+    }
+
+    //TODO aggiungere tabella per review e film visto?
 }

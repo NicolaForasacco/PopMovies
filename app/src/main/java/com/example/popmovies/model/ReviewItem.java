@@ -5,6 +5,10 @@ public class ReviewItem extends FeedItem {
     private UserItem user;
     private MovieItem movieReviewed;
     private String review;
+    private int popScore;
+    private int likes;
+
+    public ReviewItem(){}
 
     public ReviewItem(UserItem user, MovieItem movieReviewed, String review){
         this.user = user;
@@ -34,5 +38,21 @@ public class ReviewItem extends FeedItem {
 
     public void setReview(String review) {
         this.review = review;
+    }
+
+    public int getPopScore() {
+        return popScore;
+    }
+
+    public void setPopScore(int popScore) {
+        this.popScore = popScore;
+    }
+
+    public int getLikes() {
+        return likes;
+    }
+
+    public void setLikes(int likes) {
+        this.likes = likes;
     }
 }
