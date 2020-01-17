@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.popmovies.R;
 import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.activity.UserActivity;
+import com.example.popmovies.model.AddToWatchListFeedItem;
 import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.FollowFeedItem;
 import com.example.popmovies.model.ReviewItem;
@@ -29,6 +30,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private final static int TYPE_FOLLOW = 1;
     private final static int TYPE_NEW_REVIEW = 2;
+    private final static int TYPE_ADD_TO_WATCHLIST = 3;
 
     @Override
     public int getItemViewType(int position) {
@@ -36,6 +38,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             return TYPE_FOLLOW;
         else if(items.get(position) instanceof ReviewItem)
             return TYPE_NEW_REVIEW;
+        else if(items.get(position) instanceof AddToWatchListFeedItem)
+            return TYPE_ADD_TO_WATCHLIST;
         else
             return super.getItemViewType(position);
     }
@@ -82,7 +86,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public static class NewReviewViewHolder extends RecyclerView.ViewHolder {
         // each data item is just a string in this case
-        public TextView user1, movietitle, text;
+        public TextView user1, movietitle, reviewTxt;
         public ImageView poster, popScore, userImage;
 
         private Context context;
@@ -92,7 +96,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             user1 = (TextView)v.findViewById(R.id.user1);
             movietitle = (TextView)v.findViewById(R.id.movieTitle);
-            text = (TextView)v.findViewById(R.id.review);
+            reviewTxt = (TextView)v.findViewById(R.id.review);
             popScore = (ImageView)v.findViewById(R.id.popScore);
             poster = (ImageView)v.findViewById(R.id.moviePoster);
             userImage = (ImageView)v.findViewById(R.id.userImage);
@@ -106,7 +110,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             user1.setText(review.getUser().getName());
             movietitle.setText(review.getMovie().getTitle());
-            text.setText(review.getReview());
+            reviewTxt.setText(review.getReview());
 
             new DownloadImage(userImage).execute(review.getUser().getImageUrl());
             new DownloadImage(poster).execute(review.getMovie().getPosterUrl());
@@ -133,7 +137,56 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
-    // Provide a suitable constructor (depends on the kind of dataset)
+    public static class AddToWatchlist extends RecyclerView.ViewHolder {
+        // each data item is just a string in this case
+        public TextView user1, movietitle, plotTxt;
+        public ImageView poster, userImage;
+
+        private Context context;
+
+        public AddToWatchlist(View v, Context context) {
+            super(v);
+
+            user1 = (TextView)v.findViewById(R.id.user1);
+            movietitle = (TextView)v.findViewById(R.id.movieTitle);
+            plotTxt = (TextView)v.findViewById(R.id.moviePlot);
+            poster = (ImageView)v.findViewById(R.id.moviePoster);
+            userImage = (ImageView)v.findViewById(R.id.userImage);
+
+            this.context = context;
+        }
+
+        public void setDetails(final FeedItem item){
+
+            AddToWatchListFeedItem review = (AddToWatchListFeedItem) item;
+
+            user1.setText(review.getUser().getName());
+            movietitle.setText(review.getMovieItem().getTitle());
+            plotTxt.setText(review.getMovieItem().getPlot());
+
+            new DownloadImage(userImage).execute(review.getUser().getImageUrl());
+            new DownloadImage(poster).execute(review.getMovieItem().getPosterUrl());
+
+            movietitle.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent intent = new Intent(context, MovieActivity.class);
+                    intent.putExtra("movie", ((AddToWatchListFeedItem) item).getMovieItem());
+                    context.startActivity(intent);
+                }
+            });
+
+            user1.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent intent = new Intent(context, UserActivity.class);
+                    intent.putExtra("user", ((AddToWatchListFeedItem) item).getUser());
+                    context.startActivity(intent);
+                }
+            });
+        }
+    }
+
     public FeedAdapter(ArrayList<FeedItem> items) {
         this.items = items;
     }
@@ -151,10 +204,17 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 viewHolder = new FollowViewHolder(view, parent.getContext());
                 break;
             case TYPE_NEW_REVIEW:
-            default:
+
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.itemlist_newreview_layout, parent, false);
                 viewHolder = new NewReviewViewHolder(view, parent.getContext());
                 break;
+            case TYPE_ADD_TO_WATCHLIST:
+            default:
+
+                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.itemlist_addtowatchlist_layout, parent, false);
+                viewHolder = new AddToWatchlist(view, parent.getContext());
+                break;
+
         }
 
         return  viewHolder;
@@ -163,8 +223,10 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int position) {
         if (getItemViewType(position) == TYPE_FOLLOW) {
             ((FollowViewHolder) viewHolder).setDetails(items.get(position));
-        } else {
+        } else if(getItemViewType(position) == TYPE_NEW_REVIEW){
             ((NewReviewViewHolder) viewHolder).setDetails(items.get(position));
+        } else {
+            ((AddToWatchlist) viewHolder).setDetails(items.get(position));
         }
     }
 
