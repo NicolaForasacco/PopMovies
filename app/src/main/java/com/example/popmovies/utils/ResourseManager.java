@@ -11,19 +11,19 @@ public class ResourseManager {
         Drawable image;
         switch (popScore){
             case 1:
-                image = context.getResources().getDrawable(R.drawable.ic_visibility_green_24dp);
+                image = context.getResources().getDrawable(R.drawable.bleah);
                 break;
             case 2:
-                image = context.getResources().getDrawable(R.drawable.ic_visibility_green_24dp);
+                image = context.getResources().getDrawable(R.drawable.meh);
                 break;
             case 3:
-                image = context.getResources().getDrawable(R.drawable.ic_visibility_green_24dp);
+                image = context.getResources().getDrawable(R.drawable.happy);
                 break;
             case 4:
-                image = context.getResources().getDrawable(R.drawable.ic_visibility_green_24dp);
+                image = context.getResources().getDrawable(R.drawable.love);
                 break;
             default:
-                image = context.getResources().getDrawable(R.drawable.ic_visibility_green_24dp);
+                image = context.getResources().getDrawable(R.drawable.happy);
                 break;
         }
         return image;

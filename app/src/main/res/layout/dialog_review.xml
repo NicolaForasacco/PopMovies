@@ -23,11 +23,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:alpha="0.4">
+            android:alpha="0.4"
+            android:gravity="center">
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_menu_share"/>
+                android:src="@drawable/bleah"
+                android:adjustViewBounds="true"
+                android:scaleType="fitStart"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -41,11 +44,15 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:alpha="0.4">
+            android:alpha="0.4"
+            android:gravity="center">
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_menu_share"/>
+                android:src="@drawable/meh"
+
+                android:adjustViewBounds="true"
+                android:scaleType="fitStart"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -59,11 +66,15 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:alpha="0.4">
+            android:alpha="0.4"
+            android:gravity="center">
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_menu_share"/>
+                android:src="@drawable/happy"
+
+                android:adjustViewBounds="true"
+                android:scaleType="fitStart"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -76,11 +87,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:alpha="0.4">
+            android:alpha="0.4"
+            android:gravity="center">
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_menu_share"/>
+                android:adjustViewBounds="true"
+                android:scaleType="fitStart"
+                android:src="@drawable/love"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

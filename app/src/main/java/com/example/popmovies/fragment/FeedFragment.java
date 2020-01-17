@@ -124,18 +124,17 @@ public class FeedFragment extends Fragment {
         items.add(new FollowFeedItem( new UserItem(2,"luca","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null),
                 new UserItem(2,"nico","",null)));
 
-        UserItem gian = new UserItem(2,"gian","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
-        UserItem enrico = new UserItem(2,"enrico","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
-        UserItem nico = new UserItem(2,"nico","",null);
-        UserItem silvio = new UserItem(2,"silvio","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
+        UserItem gian = new UserItem(2,"Gianluca","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
+        UserItem enrico = new UserItem(2,"Enrico","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
+        UserItem nico = new UserItem(2,"Nicola","",null);
+        UserItem silvio = new UserItem(2,"Silvio","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
 
-        MovieItem film1 = new MovieItem(3,"film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","");
-        MovieItem film4 = new MovieItem(4,"film4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","");
-        film4.setPlot("film d'azione a Miami");
+        MovieItem film1 = new MovieItem(3,"Film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
+        MovieItem film4 = new MovieItem(4,"Film3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
 
         items.add(new ReviewItem(gian, film1, "molto bello", 4, 10));
         items.add(new ReviewItem(gian, film4, "molto bello", 4, 10));
-        items.add(new ReviewItem(gian,film1,"molto bello molto bello molto bello molto bello molto bello molto bello", 4, 50));
+        items.add(new ReviewItem(gian, film1,"molto bello molto bello molto bello molto bello molto bello molto bello", 4, 50));
 
         items.add(new FollowFeedItem(enrico, nico));
         items.add(new FollowFeedItem( silvio, nico));
