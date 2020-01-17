@@ -2,9 +2,12 @@ package com.example.popmovies.adapter;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
+import android.media.Image;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,6 +19,8 @@ import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.FollowFeedItem;
 import com.example.popmovies.model.ReviewItem;
+import com.example.popmovies.utils.DownloadImage;
+import com.example.popmovies.utils.ResourseManager;
 
 import java.util.ArrayList;
 
@@ -77,24 +82,36 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public static class NewReviewViewHolder extends RecyclerView.ViewHolder {
         // each data item is just a string in this case
-        public TextView user1;
-        public TextView movietitle;
-        public TextView review;
+        public TextView user1, movietitle, text;
+        public ImageView poster, popScore, userImage;
+
         private Context context;
 
         public NewReviewViewHolder(View v, Context context) {
             super(v);
+
             user1 = (TextView)v.findViewById(R.id.user1);
             movietitle = (TextView)v.findViewById(R.id.movieTitle);
-            review = (TextView)v.findViewById(R.id.review);
+            text = (TextView)v.findViewById(R.id.review);
+            popScore = (ImageView)v.findViewById(R.id.popScore);
+            poster = (ImageView)v.findViewById(R.id.moviePoster);
+            userImage = (ImageView)v.findViewById(R.id.userImage);
+
             this.context = context;
         }
 
         public void setDetails(final FeedItem item){
 
-            user1.setText(((ReviewItem)item).getUser().getName());
-            movietitle.setText(((ReviewItem)item).getMovie().getTitle());
-            review.setText(((ReviewItem)item).getReview());
+            ReviewItem review = (ReviewItem) item;
+
+            user1.setText(review.getUser().getName());
+            movietitle.setText(review.getMovie().getTitle());
+            text.setText(review.getReview());
+
+            new DownloadImage(userImage).execute(review.getUser().getImageUrl());
+            new DownloadImage(poster).execute(review.getMovie().getPosterUrl());
+
+            popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(),context));
 
             movietitle.setOnClickListener(new View.OnClickListener() {
                 @Override

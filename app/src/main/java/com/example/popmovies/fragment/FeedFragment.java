@@ -68,8 +68,7 @@ public class FeedFragment extends Fragment {
         db = new SQLiteHandler(getContext());
 
         feedList = getView().findViewById(R.id.feedList);
-        feedList.addItemDecoration(new DividerItemDecoration(getContext(),
-                DividerItemDecoration.VERTICAL));
+        //feedList.addItemDecoration(new DividerItemDecoration(getContext(), DividerItemDecoration.VERTICAL));
 
         refreshLayout = getView().findViewById(R.id.refreshLayout);
 
@@ -121,31 +120,31 @@ public class FeedFragment extends Fragment {
 
         ArrayList<FeedItem> items = new ArrayList<FeedItem>();
         items.clear();
-        items.add(new FollowFeedItem( new UserItem(2,"luca","",null),
+        items.add(new FollowFeedItem( new UserItem(2,"luca","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null),
                 new UserItem(2,"nico","",null)));
 
-        items.add(new ReviewItem(new UserItem(2,"gian","",null),
+        items.add(new ReviewItem(new UserItem(2,"gian","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null),
                 new MovieItem(3,"film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",""),
                 "molto bello",
                 4,
                 10));
 
-        items.add(new ReviewItem(new UserItem(2,"gian","",null),
+        items.add(new ReviewItem(new UserItem(2,"gian","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null),
                 new MovieItem(4,"film4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",""),
                 "molto bello",
                 4,
                 10));
 
-        items.add(new ReviewItem(new UserItem(2,"gian","",null),
+        items.add(new ReviewItem(new UserItem(2,"gian","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null),
                 new MovieItem(3,"film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",""),
                 "molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello molto bello",
                 4,
                 50));
 
-        items.add(new FollowFeedItem( new UserItem(2,"enrico","",null),
+        items.add(new FollowFeedItem( new UserItem(2,"enrico","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null),
                 new UserItem(2,"nico","",null)));
 
-        items.add(new FollowFeedItem( new UserItem(2,"silvio","",null),
+        items.add(new FollowFeedItem( new UserItem(2,"silvio","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null),
                 new UserItem(2,"nico","",null)));
 
         return  items;

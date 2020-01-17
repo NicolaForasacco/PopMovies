@@ -263,6 +263,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         else
             seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_visibility_off_black_24dp));
 
+
         castAdapter.notifyDataSetChanged();
     }
 
