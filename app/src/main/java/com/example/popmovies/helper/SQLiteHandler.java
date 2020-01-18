@@ -333,6 +333,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
     }
 
     public boolean addReview(ReviewItem review){
+
         if(MovieExist(review.getMovie().getId())){
 
             SQLiteDatabase db = getReadableDatabase();
@@ -340,7 +341,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             ContentValues values = new ContentValues();
             values.put(KEY_USER_ID, review.getUser().getIdUser());
             values.put(KEY_MOVIE_ID, review.getMovie().getId());
-            values.put(KEY_REVIEW,review.getReview());
+            values.put(KEY_REVIEW, review.getReview());
             values.put(KEY_POPSCORE, review.getPopScore());
             values.put(KEY_LIKES, review.getLikes());
 
@@ -353,6 +354,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
     }
 
     public ReviewItem getReview(int idUser, int idMovie){
+
         SQLiteDatabase db = getReadableDatabase();
 
         String selection = KEY_USER_ID + " =?" + " AND " + KEY_MOVIE_ID + "=?";

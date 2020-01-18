@@ -8,7 +8,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.android.volley.Request;
@@ -27,10 +29,12 @@ import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.DownloadImage;
 import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.utils.ResourseManager;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.w3c.dom.Text;
 
 import java.util.ArrayList;
 
@@ -55,6 +59,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
     private RecyclerView castRecyclerView;
     private CastAdapter castAdapter;
+    private LinearLayout bestReviewLyt, myReviewLyt, worstReviewLyt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -71,7 +76,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         movie = getIntent().getParcelableExtra("movie");
 
         movie.setInWatchList(db.isMovieInWatchList(pref.loggedUser(), movie.getId()));
-        myReview = db.getReview(pref.loggedUser(),movie.getId());
+        myReview = db.getReview(pref.loggedUser(), movie.getId());
 
         if(myReview != null)
             movie.setSeen(true);
@@ -85,6 +90,14 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         metaRating = findViewById(R.id.metaRating);
         watchListBtn = findViewById(R.id.watchlistButton);
         seenBtn = findViewById(R.id.seenButton);
+
+        myReviewLyt = findViewById(R.id.myReviewLyt);
+        bestReviewLyt = findViewById(R.id.bestReviewLyt);
+        worstReviewLyt = findViewById(R.id.worstReviewLyt);
+
+        myReviewLyt.setVisibility(View.GONE);
+        bestReviewLyt.setVisibility(View.GONE);
+        worstReviewLyt.setVisibility(View.GONE);
 
         castRecyclerView = findViewById(R.id.castList);
         castAdapter = new CastAdapter(castItems);
@@ -115,7 +128,6 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                     showReviewForm();
                 }else {
                     // TODO richiesta server eliminazione review e quindi eseguire le operazioni in locale dopo la risposta del server
-
                 }
             }
         });
@@ -150,6 +162,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
                         parseReviews(response);
                         showReviews();
+
                     }
                 }, new Response.ErrorListener() {
 
@@ -195,7 +208,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     }
 
     private void parseReviews(JSONObject response){
+
         try {
+
             if (movie.isSeen())
                 myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
                         movie,
@@ -204,8 +219,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         response.getInt("likes"));
 
             JSONObject bestReviewObject = response.getJSONObject("bestReview");
+            if (bestReviewObject != null) {
 
-            if (bestReview != null) {
                 UserItem user = new UserItem();
                 user.setIdUser(bestReviewObject.getInt("userId"));
                 user.setName(bestReviewObject.getString("name"));
@@ -217,14 +232,14 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         bestReviewObject.getInt("popScore"),
                         bestReviewObject.getInt("likes"));
             }
-            JSONObject worstReviewObject = response.getJSONObject("worstReview");
 
-            if (worstReview != null) {
+            JSONObject worstReviewObject = response.getJSONObject("worstReview");
+            if (worstReviewObject != null) {
 
                 UserItem user = new UserItem();
-                user.setIdUser(bestReviewObject.getInt("userId"));
-                user.setName(bestReviewObject.getString("name"));
-                user.setImageUrl(bestReviewObject.getString("avatar"));
+                user.setIdUser(worstReviewObject.getInt("userId"));
+                user.setName(worstReviewObject.getString("name"));
+                user.setImageUrl(worstReviewObject.getString("avatar"));
 
                 worstReview = new ReviewItem(user,
                         movie,
@@ -269,6 +284,42 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
     private void showReviews(){
 
+        if(myReview != null){
+            myReviewLyt.setVisibility(View.VISIBLE);
+
+            ((TextView)myReviewLyt.findViewById(R.id.myReview)).setText(myReview.getReview());
+            ((ImageView)myReviewLyt.findViewById(R.id.myPopScore)).setImageDrawable(ResourseManager.getPopScoreImage(myReview.getPopScore(),getApplicationContext()));
+        }
+
+        if(bestReview != null){
+            bestReviewLyt.setVisibility(View.VISIBLE);
+
+            new DownloadImage(((ImageView)bestReviewLyt.findViewById(R.id.userImageBest))).execute(bestReview.getUser().getImageUrl());
+            ((TextView)bestReviewLyt.findViewById(R.id.userNameBest)).setText(bestReview.getUser().getName());
+            ((TextView)bestReviewLyt.findViewById(R.id.reviewBest)).setText(bestReview.getReview());
+            ((ImageView)bestReviewLyt.findViewById(R.id.popScoreBest)).setImageDrawable(ResourseManager.getPopScoreImage(bestReview.getPopScore(),getApplicationContext()));
+
+            if(bestReview.getLikes() > 0) {
+                bestReviewLyt.findViewById(R.id.bestLikes).setVisibility(View.VISIBLE);
+                ((TextView) bestReviewLyt.findViewById(R.id.bestLikes)).setText(String.valueOf(bestReview.getLikes()));
+            }else
+                bestReviewLyt.findViewById(R.id.bestLikes).setVisibility(View.GONE);
+        }
+
+        if(worstReview != null){
+            worstReviewLyt.setVisibility(View.VISIBLE);
+
+            new DownloadImage(((ImageView)worstReviewLyt.findViewById(R.id.userImageWorst))).execute(worstReview.getUser().getImageUrl());
+            ((TextView)worstReviewLyt.findViewById(R.id.userNameWorst)).setText(worstReview.getUser().getName());
+            ((TextView)worstReviewLyt.findViewById(R.id.reviewWorst)).setText(worstReview.getReview());
+            ((ImageView)worstReviewLyt.findViewById(R.id.popScoreWorst)).setImageDrawable(ResourseManager.getPopScoreImage(worstReview.getPopScore(),getApplicationContext()));
+
+            if(worstReview.getLikes() > 0) {
+                worstReviewLyt.findViewById(R.id.worstLikes).setVisibility(View.VISIBLE);
+                ((TextView)worstReviewLyt.findViewById(R.id.worstLikes)).setText(String.valueOf(worstReview.getLikes()));
+            }else
+                worstReviewLyt.findViewById(R.id.worstLikes).setVisibility(View.GONE);
+        }
     }
 
     private void showReviewForm(){
@@ -291,17 +342,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
         myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
                                             movie,
-                                            dialog.getDialog().findViewById(R.id.reviewEdit).toString(),
+                                            ((EditText)dialog.getDialog().findViewById(R.id.reviewEdit)).getText().toString(),
                                             ((ReviewDialogFragment)dialog).getPopScore(),
                                             0);
-
         sendReview(myReview);
-
-        //TODO eseguire le operazioni in locale dopo la risposta del server
-        movie.setSeen(true);
-        db.addReview(myReview);
-
-        showMovieDetails(movie);
     }
 
     @Override
@@ -310,6 +354,12 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     }
 
     private void sendReview(ReviewItem review){
-        //TODO inviare review al server
+
+        //TODO inviare review al server ed eseguire le operazioni in locale dopo la risposta del server
+        movie.setSeen(true);
+        db.addReview(myReview);
+
+        showMovieDetails(movie);
+        showReviews();
     }
 }

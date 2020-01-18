@@ -33,7 +33,6 @@ import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
 
-    private AppBarConfiguration mAppBarConfiguration;
     private PreferencesManager pref;
     private SQLiteHandler db;
     private UserItem user;
