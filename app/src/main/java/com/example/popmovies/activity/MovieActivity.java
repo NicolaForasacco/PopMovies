@@ -34,7 +34,6 @@ import com.example.popmovies.utils.ResourseManager;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.w3c.dom.Text;
 
 import java.util.ArrayList;
 
@@ -45,17 +44,11 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private ReviewItem myReview, bestReview, worstReview;
     private UserItem user;
 
-    private TextView movieText;
-    private ImageView posterImageView;
-    private TextView movieDirector;
-    private TextView moviePlot;
-    private TextView imdbRating;
-    private TextView tomatoesRating;
-    private TextView metaRating;
-    private ImageView watchListBtn;
+    private ImageView posterImageView, watchListBtn, seenBtn;
+    private TextView movieText, movieDirector, moviePlot, imdbRating, tomatoesRating, metaRating;
+
     private SQLiteHandler db;
     private PreferencesManager pref;
-    private ImageView seenBtn;
 
     private RecyclerView castRecyclerView;
     private CastAdapter castAdapter;

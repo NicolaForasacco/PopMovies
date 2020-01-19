@@ -31,7 +31,11 @@
             android:id="@+id/tab_slides"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_anchor="@+id/appBarLayout"/>
+            android:background="?attr/colorPrimary"
+            app:layout_anchor="@+id/appBarLayout"
+            app:tabTextColor="@android:color/darker_gray"
+            app:tabIndicatorColor="@android:color/white"
+            app:tabSelectedTextColor="@android:color/white"/>
 
         <LinearLayout
             android:id="@+id/progress"

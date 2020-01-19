@@ -65,12 +65,27 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
         myActionMenuItem = menu.findItem( R.id.search);
         myActionMenuItem.expandActionView();
+
         searchView = (SearchView) myActionMenuItem.getActionView();
         searchView.setQueryHint(getString(R.string.globalSearch));
         searchView.setIconified(false);
         searchView.setOnQueryTextListener(this);
+        searchView.setOnCloseListener(new SearchView.OnCloseListener() {
+            @Override
+            public boolean onClose() {
+                searchView.setQuery("",false);
+                return false;
+            }
+        });
 
         return true;
+    }
+
+    @Override
+    public void onBackPressed() {
+
+        finish();
+        super.onBackPressed();
     }
 
     @Override

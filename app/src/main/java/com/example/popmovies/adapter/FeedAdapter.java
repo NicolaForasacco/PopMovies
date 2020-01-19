@@ -2,8 +2,6 @@ package com.example.popmovies.adapter;
 
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.drawable.Drawable;
-import android.media.Image;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -211,7 +209,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             case TYPE_ADD_TO_WATCHLIST:
             default:
 
-                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.itemlist_addtowatchlist_layout, parent, false);
+                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.itemlist_newaddtowatchlist_layout, parent, false);
                 viewHolder = new AddToWatchlist(view, parent.getContext());
                 break;
 
