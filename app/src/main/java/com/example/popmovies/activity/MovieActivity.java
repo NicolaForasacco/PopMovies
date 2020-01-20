@@ -15,7 +15,6 @@ import android.widget.TextView;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.bumptech.glide.Glide;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.CastAdapter;
 import com.example.popmovies.fragment.ReviewDialogFragment;

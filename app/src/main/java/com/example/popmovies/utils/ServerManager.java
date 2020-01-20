@@ -11,6 +11,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.HurlStack;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.popmovies.R;
 
 import org.json.JSONObject;
 
@@ -18,14 +19,15 @@ import java.util.Map;
 
 public class ServerManager {
 
-    private final static String BASE_URL = "https://localhost:8000"; // TODO: spostarlo nelle stringhe
+    private final static String BASE_URL = App.getContext().getString(R.string.server);
 
     public static void movies(String id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
         jsonRequest(BASE_URL + "/movies/" + id, success, error);
     }
 
     private static void jsonRequest(String url, Response.Listener<JSONObject> success, Response.ErrorListener error) {
-        RequestQueue requestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext())));
+        // RequestQueue requestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext())));
+        RequestQueue requestQueue = Volley.newRequestQueue(App.getContext());
         JsonObjectRequest request = new JsonObjectRequest(url, null, success, error) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
