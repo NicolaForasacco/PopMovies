@@ -29,7 +29,6 @@ public class DownloadImage extends AsyncTask<String,Void, Bitmap> {
         String urlOfImage = urls[0];
         Bitmap logo = null;
         try{
-            int a;
             InputStream is = new URL(urlOfImage).openStream();
                 /*
                     decodeStream(InputStream is)

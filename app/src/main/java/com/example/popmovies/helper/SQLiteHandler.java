@@ -5,7 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.renderscript.Sampler;
 
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
@@ -76,7 +75,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
                 + KEY_IMAGE + " BLOB "+ ")";
 
         String CREATE_MOVIE_TABLE = "CREATE TABLE " + MOVIES_TABLE + "("
-                + KEY_MOVIE_ID + " INTEGER PRIMARY KEY, "
+                + KEY_MOVIE_ID + " TEXT PRIMARY KEY, "
                 + KEY_MOVIE_TITLE + " TEXT, "
                 + KEY_MOVIE_YEAR + " INTEGER, "
                 + KEY_MOVIE_RUNTIME + " INTEGER, "
@@ -85,14 +84,14 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
         String CREATE_WATCHLIST_TABLE = "CREATE TABLE " + WATCHLIST_TABLE + "("
                 + KEY_USER_ID + " INTEGER, "
-                + KEY_MOVIE_ID + " INTEGER, "
+                + KEY_MOVIE_ID + " TEXT, "
                 + " FOREIGN KEY "+"("+KEY_USER_ID+")"+" REFERENCES "+USERS_TABLE+"("+KEY_USER_ID+"),"
                 + " FOREIGN KEY "+"("+KEY_MOVIE_ID+")"+" REFERENCES "+MOVIES_TABLE+"("+KEY_MOVIE_ID+"),"
                 + " PRIMARY KEY "+"("+KEY_USER_ID+","+KEY_MOVIE_ID+")" + ")";
 
         String CREATE_SEEN_TABLE = "CREATE TABLE " + SEEN_TABLE + "("
                 + KEY_USER_ID + " INTEGER, "
-                + KEY_MOVIE_ID + " INTEGER, "
+                + KEY_MOVIE_ID + " TEXT, "
                 + KEY_POPSCORE + " INTEGER, "
                 + KEY_REVIEW + " TEXT, "
                 + KEY_LIKES + " INTEGER, "
@@ -131,7 +130,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return true;
     }
 
-    public boolean MovieExist(int movieId){
+    public boolean MovieExist(String movieId){
         SQLiteDatabase db = getWritableDatabase();
 
         String selection = KEY_MOVIE_ID + "=?";
@@ -215,7 +214,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_MOVIE_DIRECTOR, movie.getDirector());
             values.put(KEY_MOVIE_POSTER_URL, movie.getPosterUrl());
 
-            db.update(MOVIES_TABLE, values, KEY_MOVIE_ID + "=?", new String[]{Integer.toString(movie.getId())});
+            db.update(MOVIES_TABLE, values, KEY_MOVIE_ID + "=?", new String[]{movie.getId()});
 
             db.close();
             return true;
@@ -247,7 +246,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
     }
 
-    public MovieItem getMovieDetails(int idMovie){
+    public MovieItem getMovieDetails(String idMovie){
         SQLiteDatabase db = getReadableDatabase();
 
         String selection = KEY_MOVIE_ID + " = ?";
@@ -258,7 +257,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         cursor.moveToFirst();
         if(cursor.getCount() > 0) {
 
-            MovieItem movie = new MovieItem();
+            MovieItem movie = new MovieItem("1", "test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1", null);
 
             movie.setId(idMovie);
             movie.setTitle(cursor.getString(cursor.getColumnIndex(KEY_MOVIE_TITLE)));
@@ -283,7 +282,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         Cursor cursor = db.query(WATCHLIST_TABLE, null, selection,selectionArgs,null,null,null);
 
         while (cursor.moveToNext()){
-            MovieItem movie = getMovieDetails(cursor.getInt(cursor.getColumnIndex(KEY_MOVIE_ID)));
+            MovieItem movie = getMovieDetails(cursor.getString(cursor.getColumnIndex(KEY_MOVIE_ID)));
             movie.setInWatchList(true);
             movies.add(movie);
         }
@@ -291,7 +290,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         return movies;
     }
 
-    public boolean addMovieToWatchList(int idUser, int idMovie){
+    public boolean addMovieToWatchList(int idUser, String idMovie){
         if(MovieExist(idMovie)){
 
             SQLiteDatabase db = getReadableDatabase();
@@ -308,17 +307,18 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return  false;
     }
 
-    public boolean removeFromWatchList(int idUser, int idMovie){
+    public boolean removeFromWatchList(int idUser, String idMovie){
 
         SQLiteDatabase db = getWritableDatabase();
         String selection = KEY_USER_ID + "=? AND " + KEY_MOVIE_ID + "=?";
-        String[] selectionArgs = {Integer.toString(idUser), Integer.toString(idUser, idMovie)};
+        // String[] selectionArgs = {Integer.toString(idUser), Integer.toString(idUser, idMovie)};
+        String[] selectionArgs = {Integer.toString(idUser), idMovie};
         db.delete(WATCHLIST_TABLE, selection, selectionArgs);
 
         return false;
     }
 
-    public boolean isMovieInWatchList(int idUser, int idMovie){
+    public boolean isMovieInWatchList(int idUser, String idMovie){
 
         SQLiteDatabase db = getReadableDatabase();
 
@@ -353,7 +353,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return  false;
     }
 
-    public ReviewItem getReview(int idUser, int idMovie){
+    public ReviewItem getReview(int idUser, String idMovie){
 
         SQLiteDatabase db = getReadableDatabase();
 

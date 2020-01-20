@@ -129,8 +129,8 @@ public class FeedFragment extends Fragment {
         UserItem nico = new UserItem(2,"Nicola","",null);
         UserItem silvio = new UserItem(2,"Silvio","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
 
-        MovieItem film1 = new MovieItem(3,"Film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
-        MovieItem film4 = new MovieItem(4,"Film3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
+        MovieItem film1 = new MovieItem("3","Film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
+        MovieItem film4 = new MovieItem("4","Film3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
 
         items.add(new ReviewItem(gian, film1, "molto bello", 4, 10));
         items.add(new ReviewItem(gian, film4, "molto bello", 4, 10));

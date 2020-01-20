@@ -48,10 +48,8 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     protected void onStart() {
         super.onStart();
 
-        if (LoginManager.logged()) {
-            test();
-            // startActivity(new Intent(this, MainActivity.class));
-        }
+        if (LoginManager.logged())
+            next();
 
         boolean logged = LoginManager.googleLogged();
         findViewById(R.id.logout).setVisibility(logged ? View.VISIBLE : View.INVISIBLE);
@@ -100,17 +98,12 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         mCallbackManager.onActivityResult(requestCode, resultCode, data);
 
         if (LoginManager.logged())
-            test();
+            next();
         else
             Toast.makeText(getApplicationContext(), "Errore", Toast.LENGTH_SHORT).show();
     }
 
-    private void test() {
-        ServerManager.movies("tt2278388", new Response.Listener<JSONObject>() {
-            @Override
-            public void onResponse(JSONObject response) {
-                Log.d("volley", response.toString());
-            }
-        }, null);
+    private void next() {
+        startActivity(new Intent(this, MainActivity.class));
     }
 }

@@ -7,8 +7,8 @@ import java.util.ArrayList;
 
 public class MovieItem implements Parcelable {
 
-    private int id, year, runtime, metacritic, rottenTomatoes, popScore;
-    private String title, director, plot, rated, posterUrl;
+    private int year, runtime, metacritic, rottenTomatoes, popScore;
+    private String id, title, director, plot, rated, posterUrl;
     private float imdbRating;
 
     private byte[] poster;
@@ -18,13 +18,13 @@ public class MovieItem implements Parcelable {
     private ArrayList<CastItem> cast;
 
     protected  MovieItem(Parcel in){
-        id = in.readInt();
+        id = in.readString();
         title = in.readString();
         posterUrl = in.readString();
         director = in.readString();
     }
 
-    public MovieItem(int id, String title, String posterUrl, String director, String plot){
+    public MovieItem(String id, String title, String posterUrl, String director, String plot){
         this.id = id;
         this.title = title;
         this.posterUrl = posterUrl;
@@ -32,7 +32,7 @@ public class MovieItem implements Parcelable {
         this.plot = plot;
     }
 
-    public MovieItem(){}
+    public MovieItem(String s, String test1, String posterUrl, String director1, Object plot){}
 
     @Override
     public int describeContents() {
@@ -41,7 +41,7 @@ public class MovieItem implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(id);
+        parcel.writeString(id);
         parcel.writeString(title);
         parcel.writeString(posterUrl);
         parcel.writeString(director);
@@ -75,11 +75,11 @@ public class MovieItem implements Parcelable {
         this.runtime = runtime;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 

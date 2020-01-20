@@ -143,10 +143,10 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     // TODO: da fare i parser
     private ArrayList<MovieItem> parseMovieListFromJson(JSONObject response){
         ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
-        movies.add(new MovieItem(1,"test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1",null));
-        movies.add(new MovieItem(2,"test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2",null));
-        movies.add(new MovieItem(3,"test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3",null));
-        movies.add(new MovieItem(4,"test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4",null));
+        movies.add(new MovieItem("1","test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1",null));
+        movies.add(new MovieItem("2","test2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2",null));
+        movies.add(new MovieItem("3","test3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director3",null));
+        movies.add(new MovieItem("4","test4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director4",null));
         return movies;
     }
 

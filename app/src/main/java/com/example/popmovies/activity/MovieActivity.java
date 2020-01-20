@@ -13,23 +13,21 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonObjectRequest;
+import com.bumptech.glide.Glide;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.CastAdapter;
 import com.example.popmovies.fragment.ReviewDialogFragment;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.CastItem;
-import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.DownloadImage;
-import com.example.popmovies.utils.RequestController;
 import com.example.popmovies.utils.ResourseManager;
+import com.example.popmovies.utils.ServerManager;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -129,50 +127,35 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         getMovieDetailsFromServer(movie.getId());
     }
 
-    private void getMovieDetailsFromServer(final int movieId){
+    private void getMovieDetailsFromServer(final String movieId){
 
-        String url = "https://jsonplaceholder.typicode.com/todos/1";
+        // andrebbe movieId ovviamente
+        ServerManager.movies("tt2278388", new Response.Listener<JSONObject>() {
 
-        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest
-                (Request.Method.GET, url, null, new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
 
-                    @Override
-                    public void onResponse(JSONObject response) {
+                movie = parseJsonToMovie(response);
+                showMovieDetails(movie);
 
-                        try {
+                parseReviews(response);
+                showReviews();
 
-                            {
-                                //TODO da togliere quando la funzione effettuerà una vera richiesta al server
-                                response = new JSONObject(getResources().getString(R.string.test));
-                                response.put("inWatchList", movie.isInWatchList());
-                                response.put("seen", movie.isSeen());
-                            }
+            }
+        }, new Response.ErrorListener() {
 
-                        }catch (JSONException e){}
-
-                        movie = parseJsonToMovie(response);
-                        showMovieDetails(movie);
-
-                        parseReviews(response);
-                        showReviews();
-
-                    }
-                }, new Response.ErrorListener() {
-
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        // TODO: Handle error
-                    }
-                });
-
-        RequestController.getInstance(this).addToRequestQueue(jsonObjectRequest);
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                // TODO: Handle error
+            }
+        });
     }
 
     private MovieItem parseJsonToMovie(JSONObject response){
-        MovieItem movie = new MovieItem();
+        MovieItem movie = new MovieItem("1", "test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1", null);
         try{
 
-            //movie.setId(Integer.parseInt(response.getString("id")));  //TODO da togliere il commento una volta funzionanti le richieste e risposte dal server
+            movie.setId(response.getString("id"));
             movie.setTitle(response.getString("title"));
             movie.setDirector(response.getString("director"));
             movie.setYear(Integer.parseInt(response.getString("year")));
@@ -180,12 +163,13 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             movie.setPlot(response.getString("plot"));
             movie.setImdbRating(Float.parseFloat(response.getString("imdbRating")));
             movie.setMetacritic(Integer.parseInt(response.getString("metacritic")));
+            movie.setRottenTomatoes(Integer.parseInt(response.getString("rottenTomatoes")));
             movie.setPosterUrl(response.getString("poster"));
             movie.setRated(response.getString("rated"));
             movie.setPopScore(response.getInt("popScore"));
 
             movie.setSeen(response.getBoolean("seen"));
-            movie.setInWatchList(response.getBoolean("inWatchList"));
+            movie.setInWatchList(response.getBoolean("inWatchlist"));
 
             JSONArray mainCast = response.getJSONArray("mainCast");
 
