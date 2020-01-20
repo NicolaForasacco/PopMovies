@@ -1,6 +1,7 @@
 package com.example.popmovies.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import android.content.Intent;
 import android.database.Cursor;
@@ -9,6 +10,7 @@ import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -21,10 +23,11 @@ import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.DbBitmapUtility;
 import com.example.popmovies.utils.PermissionController;
+import com.google.android.material.textfield.TextInputEditText;
 
 public class EditProfileActivity extends AppCompatActivity {
 
-    private EditText editName;
+    private TextInputEditText editName;
     private ImageView imageView;
 
     private static int RESULT_LOAD_IMG = 1;
@@ -38,6 +41,10 @@ public class EditProfileActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edit_profile);
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         editName = findViewById(R.id.editName);
         imageView = findViewById(R.id.editImage);
@@ -101,7 +108,6 @@ public class EditProfileActivity extends AppCompatActivity {
 
     void confirmSendChanges(){
 
-
         String newName = editName.getText().toString();
 
         if(!newName.equalsIgnoreCase(user.getName()))
@@ -115,5 +121,15 @@ public class EditProfileActivity extends AppCompatActivity {
         finish();
 
         return;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home:
+                super.onBackPressed();
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

@@ -1,7 +1,6 @@
 package com.example.popmovies.adapter;
 
 import android.content.Context;
-import android.hardware.usb.UsbRequest;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,10 +8,10 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
-import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
-import com.example.popmovies.utils.DownloadImage;
+import com.example.popmovies.utils.RequestController;
 
 import java.util.ArrayList;
 
@@ -52,7 +51,9 @@ public class GridUserAdapter extends BaseAdapter {
         ImageView image = view.findViewById(R.id.userImage);
 
         name.setText(user.getName());
-        new DownloadImage(image).execute(user.getImageUrl());
+        RequestController.getInstance(context).getImageLoader()
+                .get(user.getImageUrl(),
+                        ImageLoader.getImageListener(image, R.drawable.tomatoes, R.drawable.tomatoes));
 
         return view;
     }

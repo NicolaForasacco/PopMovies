@@ -49,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
         RobePerTestareTuttoDaCommentareModificarePerFareCoseCiaooo();
 
         if(!pref.isLoggedIn()){
-            startActivity(new Intent(getApplicationContext(),SignUpActivity.class));
+            startActivity(new Intent(getApplicationContext(), LoginActivity.class));
             finish();
         }
         else {

@@ -35,6 +35,7 @@ public class RequestController {
                         cache.put(url, bitmap);
                     }
                 });
+
     }
 
     public static synchronized RequestController getInstance(Context context) {

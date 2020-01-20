@@ -10,9 +10,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
 import com.example.popmovies.model.CastItem;
-import com.example.popmovies.utils.DownloadImage;
+import com.example.popmovies.utils.RequestController;
 
 import java.util.ArrayList;
 
@@ -36,7 +37,11 @@ public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         public void setDetails(final CastItem item){
 
             name.setText(item.getName());
-            new DownloadImage(image).execute(item.getImgUrl());
+            RequestController.getInstance(context).getImageLoader()
+                    .get(item.getImgUrl(),
+                            ImageLoader.getImageListener(image, R.drawable.tomatoes, R.drawable.tomatoes));
+
+            //new DownloadImage(image).execute(item.getImgUrl());
         }
     }
 

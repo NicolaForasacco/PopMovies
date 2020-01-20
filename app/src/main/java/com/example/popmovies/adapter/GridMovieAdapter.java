@@ -8,9 +8,10 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.example.popmovies.utils.DownloadImage;
+import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.utils.RequestController;
 
 import java.util.ArrayList;
 
@@ -52,7 +53,9 @@ public class GridMovieAdapter extends BaseAdapter {
         ImageView poster = view.findViewById(R.id.moviePoster);
 
         title.setText(movie.getTitle());
-        new DownloadImage(poster).execute(movie.getPosterUrl());
+        RequestController.getInstance(context).getImageLoader()
+                .get(movie.getPosterUrl(),
+                        ImageLoader.getImageListener(poster, R.drawable.tomatoes, R.drawable.tomatoes));
 
         return view;
     }

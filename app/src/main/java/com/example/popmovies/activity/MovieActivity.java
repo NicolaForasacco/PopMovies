@@ -15,7 +15,7 @@ import android.widget.TextView;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.bumptech.glide.Glide;
+import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.CastAdapter;
 import com.example.popmovies.fragment.ReviewDialogFragment;
@@ -25,7 +25,7 @@ import com.example.popmovies.model.CastItem;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
-import com.example.popmovies.utils.DownloadImage;
+import com.example.popmovies.utils.RequestController;
 import com.example.popmovies.utils.ResourseManager;
 import com.example.popmovies.utils.ServerManager;
 
@@ -230,7 +230,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     }
 
     private void showMovieDetails(MovieItem movie){
-        new DownloadImage(posterImageView).execute(movie.getPosterUrl());
+        RequestController.getInstance(getApplicationContext()).getImageLoader()
+                .get(movie.getPosterUrl(),
+                        ImageLoader.getImageListener(posterImageView, R.id.tomatoesIcon, R.id.tomatoesIcon));
 
         movieText.setText(movie.getTitle());
 
@@ -271,7 +273,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         if(bestReview != null){
             bestReviewLyt.setVisibility(View.VISIBLE);
 
-            new DownloadImage(((ImageView)bestReviewLyt.findViewById(R.id.userImageBest))).execute(bestReview.getUser().getImageUrl());
+            RequestController.getInstance(getApplicationContext()).getImageLoader()
+                    .get(bestReview.getUser().getImageUrl(),
+                            ImageLoader.getImageListener((ImageView)bestReviewLyt.findViewById(R.id.userImageBest), R.drawable.tomatoes, R.drawable.tomatoes));
+
             ((TextView)bestReviewLyt.findViewById(R.id.userNameBest)).setText(bestReview.getUser().getName());
             ((TextView)bestReviewLyt.findViewById(R.id.reviewBest)).setText(bestReview.getReview());
             ((ImageView)bestReviewLyt.findViewById(R.id.popScoreBest)).setImageDrawable(ResourseManager.getPopScoreImage(bestReview.getPopScore(),getApplicationContext()));
@@ -286,7 +291,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         if(worstReview != null){
             worstReviewLyt.setVisibility(View.VISIBLE);
 
-            new DownloadImage(((ImageView)worstReviewLyt.findViewById(R.id.userImageWorst))).execute(worstReview.getUser().getImageUrl());
+            RequestController.getInstance(getApplicationContext()).getImageLoader()
+                    .get(worstReview.getUser().getImageUrl(),
+                            ImageLoader.getImageListener((ImageView)worstReviewLyt.findViewById(R.id.userImageWorst), R.drawable.tomatoes, R.drawable.tomatoes));
+
             ((TextView)worstReviewLyt.findViewById(R.id.userNameWorst)).setText(worstReview.getUser().getName());
             ((TextView)worstReviewLyt.findViewById(R.id.reviewWorst)).setText(worstReview.getReview());
             ((ImageView)worstReviewLyt.findViewById(R.id.popScoreWorst)).setImageDrawable(ResourseManager.getPopScoreImage(worstReview.getPopScore(),getApplicationContext()));

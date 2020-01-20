@@ -125,9 +125,9 @@ public class FeedFragment extends Fragment {
                 new UserItem(2,"nico","",null)));
 
         UserItem gian = new UserItem(2,"Gianluca","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
-        UserItem enrico = new UserItem(2,"Enrico","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
+        UserItem enrico = new UserItem(2,"Enrico","https://image.tmdb.org/t/p/w500/kBU6oM3Olh396AkxgnT0gICiQmu.jpg",null);
         UserItem nico = new UserItem(2,"Nicola","",null);
-        UserItem silvio = new UserItem(2,"Silvio","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
+        UserItem silvio = new UserItem(2,"Silvio","https://image.tmdb.org/t/p/w500/wTTvT0GeVjzyUQG9ydX7XaAZKNr.jpg",null);
 
         MovieItem film1 = new MovieItem("3","Film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
         MovieItem film4 = new MovieItem("4","Film3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
