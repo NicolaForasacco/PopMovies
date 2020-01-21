@@ -9,6 +9,10 @@ import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.LoginManager;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -100,6 +104,14 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     case R.id.nav_logout:
                         Toast.makeText(MainActivity.this, "Logout", Toast.LENGTH_SHORT).show();
+                        LoginManager.logout(new OnCompleteListener() {
+                            @Override
+                            public void onComplete(@NonNull Task task) {
+                                Intent intent = new Intent(App.getContext(), LoginActivity.class);
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                                startActivity(intent);
+                            }
+                        });
                         break;
                     case R.id.nav_settings:
                         startActivity(new Intent(getApplicationContext(), SettingsActivity.class));

@@ -9,11 +9,18 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 
 import java.security.acl.AclEntry;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.Executor;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 public class LoginManager {
 
@@ -73,6 +80,21 @@ public class LoginManager {
         GoogleSignInClient googleSignInClient = GoogleSignIn.getClient(activity, mGoogleSignInOptions);
         Intent signInIntent = googleSignInClient.getSignInIntent();
         activity.startActivityForResult(signInIntent, REQUEST_CODE);
+    }
+
+    public static void logout(OnCompleteListener onCompleteListener) {
+        if (googleLogged())
+            googleLogout().addOnCompleteListener(onCompleteListener);
+
+        if (fbLogged()) {
+            fbLogout();
+            onCompleteListener.onComplete(null);
+        }
+    }
+
+    private static void fbLogout() {
+        com.facebook.login.LoginManager manager = com.facebook.login.LoginManager.getInstance();
+        manager.logOut();
     }
 
     // Codice usato per ottenere le informazioni dell'utente da facebook
