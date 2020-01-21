@@ -18,6 +18,7 @@ import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.utils.App;
 
 import java.util.ArrayList;
 
@@ -58,8 +59,7 @@ public class MovieSearchFragment extends Fragment implements AdapterView.OnItemC
 
     @Override
     public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
-        Intent intent = new Intent(getContext(), MovieActivity.class);
-        intent.putExtra("movie", gridMovieAdapter.getItem(position));
-        startActivity(intent);
+
+        App.openMovieActivity(gridMovieAdapter.getItem(position));
     }
 }

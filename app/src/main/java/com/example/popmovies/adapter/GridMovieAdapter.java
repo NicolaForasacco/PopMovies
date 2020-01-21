@@ -12,6 +12,7 @@ import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.utils.ResourseManager;
 
 import java.util.ArrayList;
 
@@ -49,13 +50,23 @@ public class GridMovieAdapter extends BaseAdapter {
             view = layoutInflater.inflate(R.layout.gridmovie_layout, null);
         }
 
-        TextView title = (TextView) view.findViewById(R.id.movieTitle);
         ImageView poster = view.findViewById(R.id.moviePoster);
+        ImageView movieStatus = view.findViewById(R.id.movieStatus);
 
-        title.setText(movie.getTitle());
         RequestController.getInstance(context).getImageLoader()
                 .get(movie.getPosterUrl(),
                         ImageLoader.getImageListener(poster, R.drawable.tomatoes, R.drawable.tomatoes));
+
+        if(movie.isInWatchList())
+            movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_playlist_add_black_24dp));
+
+        if(movie.isSeen()) {
+            if (movie.getPopScore() != 0)
+                movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getPopScore(), context));
+            else
+                movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_visibility_black_24dp));
+        }
+
 
         return view;
     }

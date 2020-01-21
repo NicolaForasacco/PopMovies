@@ -29,7 +29,7 @@ public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         public CastHolder(View v, Context context) {
             super(v);
-            name = (TextView) v.findViewById(R.id.castName);
+            name = v.findViewById(R.id.castName);
             image = v.findViewById(R.id.castImage);
             this.context = context;
         }
@@ -41,7 +41,6 @@ public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     .get(item.getImgUrl(),
                             ImageLoader.getImageListener(image, R.drawable.tomatoes, R.drawable.tomatoes));
 
-            //new DownloadImage(image).execute(item.getImgUrl());
         }
     }
 

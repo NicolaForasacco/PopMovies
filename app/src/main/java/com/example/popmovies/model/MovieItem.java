@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class MovieItem implements Parcelable {
 
-    private int year, runtime, metacritic, rottenTomatoes, popScore;
+    private int year, runtime, metacritic, rottenTomatoes, popScore = 0;
     private String id, title, director, plot, rated, posterUrl;
     private float imdbRating;
 

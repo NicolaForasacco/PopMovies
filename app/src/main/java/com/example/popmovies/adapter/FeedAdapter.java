@@ -18,7 +18,10 @@ import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.model.AddToWatchListFeedItem;
 import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.FollowFeedItem;
+import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
+import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.RequestController;
 import com.example.popmovies.utils.ResourseManager;
 
@@ -49,14 +52,13 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public static class FollowViewHolder extends RecyclerView.ViewHolder {
         private final Context context;
         // each data item is just a string in this case
-        public TextView user1;
-        public TextView user2;
+        public TextView user1, user2;
         public ImageView user1Image;
 
         public FollowViewHolder(View v, Context context) {
             super(v);
-            user1 = (TextView)v.findViewById(R.id.user1);
-            user2 = (TextView)v.findViewById(R.id.user2);
+            user1 = v.findViewById(R.id.user1);
+            user2 = v.findViewById(R.id.user2);
             user1Image = v.findViewById(R.id.user1Image);
 
             this.context = context;
@@ -70,26 +72,25 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     .get(((FollowFeedItem)item).getUserFollowing().getImageUrl(),
                             ImageLoader.getImageListener(user1Image, R.drawable.tomatoes, R.drawable.tomatoes));
 
-
-            user1.setOnClickListener(new View.OnClickListener() {
+            View.OnClickListener userFollowingClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Intent intent = new Intent(context, UserActivity.class);
-                    intent.putExtra("user", ((FollowFeedItem) item).getUserFollowing());
-                    context.startActivity(intent);
+                    App.openUserActivity(((FollowFeedItem) item).getUserFollowing());
                 }
-            });
+            };
+
+            user1.setOnClickListener(userFollowingClick);
+            user1Image.setOnClickListener(userFollowingClick);
 
             user2.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Intent intent = new Intent(context, UserActivity.class);
-                    intent.putExtra("user", ((FollowFeedItem) item).getUserFollowed());
-                    context.startActivity(intent);
+                    App.openUserActivity(((FollowFeedItem) item).getUserFollowed());
                 }
             });
         }
     }
+
 
     public static class NewReviewViewHolder extends RecyclerView.ViewHolder {
         // each data item is just a string in this case
@@ -129,23 +130,25 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(),context));
 
-            movietitle.setOnClickListener(new View.OnClickListener() {
+            View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Intent intent = new Intent(context, MovieActivity.class);
-                    intent.putExtra("movie", ((ReviewItem) item).getMovie());
-                    context.startActivity(intent);
+                    App.openMovieActivity(((ReviewItem) item).getMovie());
                 }
-            });
+            };
 
-            user1.setOnClickListener(new View.OnClickListener() {
+            movietitle.setOnClickListener(movieClick);
+            poster.setOnClickListener(movieClick);
+
+            View.OnClickListener userClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Intent intent = new Intent(context, UserActivity.class);
-                    intent.putExtra("user", ((ReviewItem) item).getUser());
-                    context.startActivity(intent);
+                    App.openUserActivity(((ReviewItem) item).getUser());
                 }
-            });
+            };
+
+            user1.setOnClickListener(userClick);
+            userImage.setOnClickListener(userClick);
         }
     }
 
@@ -159,11 +162,11 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         public AddToWatchlist(View v, Context context) {
             super(v);
 
-            user1 = (TextView)v.findViewById(R.id.user1);
-            movietitle = (TextView)v.findViewById(R.id.movieTitle);
-            plotTxt = (TextView)v.findViewById(R.id.moviePlot);
-            poster = (ImageView)v.findViewById(R.id.moviePoster);
-            userImage = (ImageView)v.findViewById(R.id.userImage);
+            user1 = v.findViewById(R.id.user1);
+            movietitle = v.findViewById(R.id.movieTitle);
+            plotTxt = v.findViewById(R.id.moviePlot);
+            poster = v.findViewById(R.id.moviePoster);
+            userImage = v.findViewById(R.id.userImage);
 
             this.context = context;
         }
@@ -184,23 +187,26 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     .get(review.getMovieItem().getPosterUrl(),
                             ImageLoader.getImageListener(poster, R.drawable.tomatoes, R.drawable.tomatoes));
 
-            movietitle.setOnClickListener(new View.OnClickListener() {
+            View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Intent intent = new Intent(context, MovieActivity.class);
-                    intent.putExtra("movie", ((AddToWatchListFeedItem) item).getMovieItem());
-                    context.startActivity(intent);
+                    App.openMovieActivity(((AddToWatchListFeedItem) item).getMovieItem());
                 }
-            });
+            };
 
-            user1.setOnClickListener(new View.OnClickListener() {
+            movietitle.setOnClickListener(movieClick);
+            plotTxt.setOnClickListener(movieClick);
+            poster.setOnClickListener(movieClick);
+
+            View.OnClickListener userClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Intent intent = new Intent(context, UserActivity.class);
-                    intent.putExtra("user", ((AddToWatchListFeedItem) item).getUser());
-                    context.startActivity(intent);
+                    App.openUserActivity(((AddToWatchListFeedItem) item).getUser());
                 }
-            });
+            };
+
+            user1.setOnClickListener(userClick);
+            userImage.setOnClickListener(userClick);
         }
     }
 

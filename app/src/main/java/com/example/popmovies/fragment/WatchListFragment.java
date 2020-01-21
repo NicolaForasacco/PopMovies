@@ -19,6 +19,7 @@ import com.example.popmovies.adapter.ListMovieAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.utils.App;
 
 import java.util.ArrayList;
 
@@ -61,9 +62,7 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
 
     @Override
     public void onSelectItemClick(View view, int position){
-        Intent intent = new Intent(getContext(), MovieActivity.class);
-        intent.putExtra("movie", lisMovieAdapter.getItem(position));
-        startActivity(intent);
+        App.openMovieActivity(lisMovieAdapter.getItem(position));
     }
 
     @Override
@@ -71,6 +70,7 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
 
         //Click sulla x del film lo rimuove dalla watchlist
         MovieItem m = movies.remove(position);
+        //TODO richiesta al server
         db.removeFromWatchList(pref.loggedUser(), m.getId());
         lisMovieAdapter.notifyDataSetChanged();
     }

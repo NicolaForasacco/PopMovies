@@ -69,7 +69,6 @@ public class FeedFragment extends Fragment {
         db = new SQLiteHandler(getContext());
 
         feedList = getView().findViewById(R.id.feedList);
-        //feedList.addItemDecoration(new DividerItemDecoration(getContext(), DividerItemDecoration.VERTICAL));
 
         refreshLayout = getView().findViewById(R.id.refreshLayout);
 
@@ -120,9 +119,6 @@ public class FeedFragment extends Fragment {
         //TODO tutto da fare
 
         ArrayList<FeedItem> items = new ArrayList<FeedItem>();
-        items.clear();
-        items.add(new FollowFeedItem( new UserItem(2,"luca","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null),
-                new UserItem(2,"nico","",null)));
 
         UserItem gian = new UserItem(2,"Gianluca","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
         UserItem enrico = new UserItem(2,"Enrico","https://image.tmdb.org/t/p/w500/kBU6oM3Olh396AkxgnT0gICiQmu.jpg",null);
@@ -136,8 +132,8 @@ public class FeedFragment extends Fragment {
         items.add(new ReviewItem(gian, film4, "molto bello", 4, 10));
         items.add(new ReviewItem(gian, film1,"molto bello molto bello molto bello molto bello molto bello molto bello", 4, 50));
 
-        items.add(new FollowFeedItem(enrico, nico));
-        items.add(new FollowFeedItem( silvio, nico));
+        items.add(new FollowFeedItem(enrico, silvio));
+        items.add(new FollowFeedItem(silvio, nico));
 
         items.add(new AddToWatchListFeedItem(silvio, film4));
 

@@ -58,6 +58,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         setContentView(R.layout.activity_movie);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle("");
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
@@ -232,7 +233,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private void showMovieDetails(MovieItem movie){
         RequestController.getInstance(getApplicationContext()).getImageLoader()
                 .get(movie.getPosterUrl(),
-                        ImageLoader.getImageListener(posterImageView, R.id.tomatoesIcon, R.id.tomatoesIcon));
+                        ImageLoader.getImageListener(posterImageView, R.drawable.tomatoes, R.drawable.tomatoes));
 
         movieText.setText(movie.getTitle());
 

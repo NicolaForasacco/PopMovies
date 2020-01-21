@@ -20,6 +20,7 @@ import com.example.popmovies.adapter.GridUserAdapter;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 
 import java.util.ArrayList;
 
@@ -30,9 +31,7 @@ public class UserSearchFragment extends Fragment implements AdapterView.OnItemCl
     private GridUserAdapter gridUserAdapter;
 
 
-    public UserSearchFragment() {
-
-    }
+    public UserSearchFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -49,7 +48,6 @@ public class UserSearchFragment extends Fragment implements AdapterView.OnItemCl
         gridUserAdapter = new GridUserAdapter(getContext(), users);
         gridUser.setAdapter(gridUserAdapter);
         gridUser.setOnItemClickListener(this);
-
     }
 
     /*
@@ -64,9 +62,6 @@ public class UserSearchFragment extends Fragment implements AdapterView.OnItemCl
 
     @Override
     public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
-        Intent intent = new Intent(getContext(), UserActivity.class);
-        intent.putExtra("user", gridUserAdapter.getItem(position));
-        startActivity(intent);
-
+        App.openUserActivity(gridUserAdapter.getItem(position));
     }
 }

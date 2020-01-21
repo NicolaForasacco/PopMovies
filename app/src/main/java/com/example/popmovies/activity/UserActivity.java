@@ -30,7 +30,7 @@ public class UserActivity extends AppCompatActivity {
     private Button editBtn;
     private SQLiteHandler db;
     private Button followBtn;
-    private boolean following;
+    private boolean following = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -74,8 +74,7 @@ public class UserActivity extends AppCompatActivity {
             RequestController.getInstance(getApplicationContext()).getImageLoader()
                     .get(user.getImageUrl(),
                             ImageLoader.getImageListener(userImage, R.drawable.tomatoes, R.drawable.tomatoes));
-
-            following = true;
+            //TODO ricevere dati dal server sull'utente corrente
 
             showFollowBtn(following);
 
