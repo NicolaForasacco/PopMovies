@@ -107,9 +107,8 @@ public class MainActivity extends AppCompatActivity {
                         LoginManager.logout(new OnCompleteListener() {
                             @Override
                             public void onComplete(@NonNull Task task) {
-                                Intent intent = new Intent(App.getContext(), LoginActivity.class);
-                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                startActivity(intent);
+                                startActivity(new Intent(App.getContext(), LoginActivity.class));
+                                finish();
                             }
                         });
                         break;
