@@ -105,5 +105,6 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
     private void next() {
         startActivity(new Intent(this, MainActivity.class));
+        finish();
     }
 }
