@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.GridView;
 import android.widget.ListView;
 
 import com.example.popmovies.R;
@@ -30,7 +31,7 @@ import java.util.ArrayList;
 public class WatchListFragment extends Fragment implements ListMovieAdapter.OnItemClick {
 
     private SQLiteHandler db;
-    private ListView movieList;
+    private GridView movieList;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private ListMovieAdapter lisMovieAdapter;
     private PreferencesManager pref;
@@ -51,7 +52,7 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
         db = new SQLiteHandler(getContext());
         pref = new PreferencesManager(getContext());
 
-        movieList = getView().findViewById(R.id.movieList);
+        movieList = getView().findViewById(R.id.movieWatchList);
         lisMovieAdapter = new ListMovieAdapter(getContext(), movies, this );
         movieList.setAdapter(lisMovieAdapter);
 

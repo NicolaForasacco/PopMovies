@@ -178,43 +178,92 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clickable="false"
-                android:text="TextView"
+                android:text="Plot"
                 android:textColor="#000000"
                 android:textSize="18sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:orientation="horizontal">
+                android:layout_height="80dp"
+                android:orientation="horizontal"
+                android:weightSum="3">
 
-                <ImageButton
-                    android:id="@+id/seenButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:background="#00FFFFFF"
-                    android:scaleType="fitCenter"
-                    android:tag="Not seen"
-                    app:srcCompat="@drawable/ic_visibility_off_black_24dp" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
 
-                <ImageButton
-                    android:id="@+id/watchlistButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="#00AAAAAA"
-                    android:scaleType="fitCenter"
-                    app:srcCompat="@drawable/ic_playlist_add_black_24dp" />
+                    <ImageButton
+                        android:id="@+id/seenButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="#00FFFFFF"
+                        android:scaleType="fitCenter"
+                        android:tag="Not seen"
+                        app:srcCompat="@drawable/ic_visibility_off_black_24dp" />
 
-                <ImageButton
-                    android:id="@+id/shareButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                    <TextView
+                        android:id="@+id/seenTxt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/not_seen"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:background="#00FFFFFF"
-                    android:scaleType="fitCenter"
-                    app:srcCompat="@drawable/ic_share_black_24dp"
-                    android:contentDescription="Share" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
+
+                    <ImageButton
+                        android:id="@+id/watchlistButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="#00AAAAAA"
+                        android:scaleType="fitCenter"
+                        app:srcCompat="@drawable/ic_playlist_add_black_24dp" />
+
+                    <TextView
+                        android:id="@+id/watchListTxt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/add_to_watchlist"/>
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
+
+                    <ImageButton
+                        android:id="@+id/shareButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="#00FFFFFF"
+                        android:scaleType="fitCenter"
+                        app:srcCompat="@drawable/ic_share_black_24dp"
+                        android:contentDescription="Share" />
+
+                    <TextView
+                        android:id="@+id/shareTxt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Share"/>
+
+                </LinearLayout>
+
+
             </LinearLayout>
 
             <TextView

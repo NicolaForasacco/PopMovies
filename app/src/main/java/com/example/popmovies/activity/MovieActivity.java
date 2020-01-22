@@ -119,6 +119,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                     showReviewForm();
                 }else {
                     // TODO richiesta server eliminazione review e quindi eseguire le operazioni in locale dopo la risposta del server
+                    movie.setSeen(false);
+                    myReview = null;
+
+                    showMovieDetails(movie);
                 }
             }
         });
@@ -247,16 +251,21 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         tomatoesRating.setText(String.valueOf(movie.getRottenTomatoes()));
         metaRating.setText(String.valueOf(movie.getMetacritic()));
 
-        if(movie.isInWatchList())
+        if(movie.isInWatchList()) {
             watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_playlist_add_blue_24dp));
-        else
+            ((TextView)findViewById(R.id.watchListTxt)).setText(getString(R.string.in_watchlist));
+        }else {
             watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_playlist_add_black_24dp));
+            ((TextView)findViewById(R.id.watchListTxt)).setText(getString(R.string.add_to_watchlist));
+        }
 
-        if(movie.isSeen())
+        if(movie.isSeen()) {
+            ((TextView)findViewById(R.id.seenTxt)).setText(getString(R.string.seen));
             seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_visibility_green_24dp));
-        else
+        }else {
+            ((TextView)findViewById(R.id.seenTxt)).setText(getString(R.string.not_seen));
             seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_visibility_off_black_24dp));
-
+        }
 
         castAdapter.notifyDataSetChanged();
     }
@@ -343,6 +352,11 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         //TODO inviare review al server ed eseguire le operazioni in locale dopo la risposta del server
         movie.setSeen(true);
         db.addReview(myReview);
+
+        if(movie.isInWatchList()) {
+            movie.setInWatchList(false);
+            db.removeFromWatchList(pref.loggedUser(), movie.getId());
+        }
 
         showMovieDetails(movie);
         showReviews();

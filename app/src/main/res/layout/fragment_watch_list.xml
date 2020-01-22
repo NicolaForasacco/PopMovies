@@ -5,11 +5,12 @@
     android:layout_height="match_parent"
     tools:context=".fragment.WatchListFragment">
 
-    <ListView
-        android:id="@+id/movieList"
+    <GridView
+        android:id="@+id/movieWatchList"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:numColumns="3">
 
-    </ListView>
+    </GridView>
 
 </FrameLayout>

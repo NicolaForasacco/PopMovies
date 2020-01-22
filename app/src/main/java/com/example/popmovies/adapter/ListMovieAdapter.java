@@ -56,7 +56,7 @@ public class ListMovieAdapter extends BaseAdapter {
 
         if (view == null) {
             final LayoutInflater layoutInflater = LayoutInflater.from(context);
-            view = layoutInflater.inflate(R.layout.itemlist_movie_layout, null);
+            view = layoutInflater.inflate(R.layout.gridmovie_layout, null);
         }
 
         view.setOnClickListener(new View.OnClickListener() {
@@ -66,18 +66,7 @@ public class ListMovieAdapter extends BaseAdapter {
             }
         });
 
-        TextView title = view.findViewById(R.id.movieTitle);
         ImageView poster = view.findViewById(R.id.moviePoster);
-
-        ImageButton remove = view.findViewById(R.id.removeMovieBtn);
-        remove.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                onItemClick.onRemoveItemClick(view, position);
-            }
-        });
-
-        title.setText(movie.getTitle());
 
         if(movie.getPoster()!= null)
             poster.setImageBitmap(DbBitmapUtility.getImage(movie.getPoster()));

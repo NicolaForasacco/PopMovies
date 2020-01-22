@@ -131,5 +131,9 @@
     <!-- Per il login con facebook -->
     <string name="facebook_app_id">YOUR_FACEBOOK_APP_ID</string>
     <string name="fb_login_protocol_scheme">fbYOUR_FACEBOOK_APP_ID</string>
+    <string name="add_to_watchlist">Add to watchlist</string>
+    <string name="in_watchlist">In watchlist</string>
+    <string name="not_seen">Not seen</string>
+    <string name="seen">Seen</string>
 
 </resources>

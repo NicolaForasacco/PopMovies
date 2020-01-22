@@ -2,19 +2,24 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:padding="10dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Rate this film!"/>
+        android:text="Rate this film!"
+        android:textStyle="bold"
+        android:textSize="20dp"
+        android:textColor="@android:color/black"/>
 
     <LinearLayout
         android:id="@+id/reviewScore"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:weightSum="4">
+        android:weightSum="4"
+        android:padding="5dp">
 
         <LinearLayout
             android:id="@+id/score1"
@@ -24,17 +29,22 @@
             android:orientation="vertical"
             android:layout_weight="1"
             android:alpha="0.4"
-            android:gravity="center">
+            android:gravity="center"
+            android:padding="5dp">
+
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/bleah"
                 android:adjustViewBounds="true"
                 android:scaleType="fitStart"/>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Awful" />
+                android:text="Awful"
+                android:textColor="@android:color/black"/>
+
         </LinearLayout>
 
         <LinearLayout
@@ -45,7 +55,9 @@
             android:orientation="vertical"
             android:layout_weight="1"
             android:alpha="0.4"
-            android:gravity="center">
+            android:gravity="center"
+            android:padding="5dp">
+
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -56,7 +68,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Meh" />
+                android:text="Meh"
+                android:textColor="@android:color/black"/>
         </LinearLayout>
 
         <LinearLayout
@@ -67,7 +80,9 @@
             android:orientation="vertical"
             android:layout_weight="1"
             android:alpha="0.4"
-            android:gravity="center">
+            android:gravity="center"
+            android:padding="5dp">
+
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -78,7 +93,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Good" />
+                android:text="Good"
+                android:textColor="@android:color/black"/>
         </LinearLayout>
 
         <LinearLayout
@@ -88,7 +104,9 @@
             android:orientation="vertical"
             android:layout_weight="1"
             android:alpha="0.4"
-            android:gravity="center">
+            android:gravity="center"
+            android:padding="5dp">
+
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -98,7 +116,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Beautiful" />
+                android:text="Beautiful"
+                android:textColor="@android:color/black"/>
         </LinearLayout>
 
     </LinearLayout>
@@ -107,7 +126,7 @@
         android:id="@+id/reviewEdit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Your review(optional)">
+        android:hint="Your review (optional)">
 
     </EditText>
 </LinearLayout>
