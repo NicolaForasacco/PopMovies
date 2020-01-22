@@ -2,15 +2,38 @@ package com.example.popmovies.model;
 
 public class ReviewItem extends FeedItem {
 
+    public enum PopScore{
+        NONE(0), AWFUL(1), MEH(2), GOOD(3), BEAUTIFUL(4);
+
+        private final int id;
+        
+        PopScore(int id){
+            this.id = id;
+        }
+
+        public static PopScore of(int id) {
+            for (PopScore e : values()) {
+                if (id == e.id) {
+                    return e;
+                }
+            }
+            return null;
+        }
+
+        public int getId(){
+            return id;
+        }
+    }
+
     private UserItem user;
     private MovieItem movie;
     private String review;
-    private int popScore;
+    private PopScore popScore;
     private int likes;
 
     public ReviewItem(){}
 
-    public ReviewItem(UserItem user, MovieItem movieReviewed, String review, int popScore, int likes){
+    public ReviewItem(UserItem user, MovieItem movieReviewed, String review, PopScore popScore, int likes){
         this.user = user;
         this.movie = movieReviewed;
         this.review = review;
@@ -42,11 +65,11 @@ public class ReviewItem extends FeedItem {
         this.review = review;
     }
 
-    public int getPopScore() {
+    public PopScore getPopScore() {
         return popScore;
     }
 
-    public void setPopScore(int popScore) {
+    public void setPopScore(PopScore popScore) {
         this.popScore = popScore;
     }
 

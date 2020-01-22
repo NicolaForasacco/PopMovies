@@ -1,7 +1,6 @@
 package com.example.popmovies.adapter;
 
 import android.content.Context;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,28 +10,23 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
-import com.example.popmovies.activity.MovieActivity;
-import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.model.AddToWatchListFeedItem;
 import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.FollowFeedItem;
-import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
-import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.RequestController;
 import com.example.popmovies.utils.ResourseManager;
+import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
 public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private ArrayList<FeedItem> items;
 
-    private final static int TYPE_FOLLOW = 1;
-    private final static int TYPE_NEW_REVIEW = 2;
-    private final static int TYPE_ADD_TO_WATCHLIST = 3;
+    private final static int TYPE_FOLLOW = 1,
+            TYPE_NEW_REVIEW = 2,
+            TYPE_ADD_TO_WATCHLIST = 3;
 
     @Override
     public int getItemViewType(int position) {
@@ -68,9 +62,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             user1.setText(((FollowFeedItem)item).getUserFollowing().getName());
             user2.setText(((FollowFeedItem)item).getUserFollowed().getName());
 
-            RequestController.getInstance(context).getImageLoader()
-                    .get(((FollowFeedItem)item).getUserFollowing().getImageUrl(),
-                            ImageLoader.getImageListener(user1Image, R.drawable.tomatoes, R.drawable.tomatoes));
+            ServerManager.getImage(((FollowFeedItem)item).getUserFollowing().getImageUrl(), user1Image, R.drawable.tomatoes);
 
             View.OnClickListener userFollowingClick = new View.OnClickListener() {
                 @Override
@@ -120,15 +112,10 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             movietitle.setText(review.getMovie().getTitle());
             reviewTxt.setText(review.getReview());
 
-            RequestController.getInstance(context).getImageLoader()
-                    .get(review.getUser().getImageUrl(),
-                            ImageLoader.getImageListener(userImage, R.drawable.tomatoes, R.drawable.tomatoes));
+            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.tomatoes);
+            ServerManager.getImage(review.getMovie().getPosterUrl(), poster, R.drawable.tomatoes);
 
-            RequestController.getInstance(context).getImageLoader()
-                    .get(review.getMovie().getPosterUrl(),
-                            ImageLoader.getImageListener(poster, R.drawable.tomatoes, R.drawable.tomatoes));
-
-            popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(),context));
+            popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(), context));
 
             View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override
@@ -179,13 +166,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             movietitle.setText(review.getMovieItem().getTitle());
             plotTxt.setText(review.getMovieItem().getPlot());
 
-            RequestController.getInstance(context).getImageLoader()
-                    .get(review.getUser().getImageUrl(),
-                            ImageLoader.getImageListener(userImage, R.drawable.tomatoes, R.drawable.tomatoes));
-
-            RequestController.getInstance(context).getImageLoader()
-                    .get(review.getMovieItem().getPosterUrl(),
-                            ImageLoader.getImageListener(poster, R.drawable.tomatoes, R.drawable.tomatoes));
+            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.tomatoes);
+            ServerManager.getImage(review.getMovieItem().getPosterUrl(), poster, R.drawable.tomatoes);
 
             View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override
@@ -237,9 +219,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.itemlist_newaddtowatchlist_layout, parent, false);
                 viewHolder = new AddToWatchlist(view, parent.getContext());
                 break;
-
         }
-
         return  viewHolder;
     }
     @Override

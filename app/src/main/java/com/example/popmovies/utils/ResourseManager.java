@@ -4,22 +4,23 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 
 import com.example.popmovies.R;
+import com.example.popmovies.model.ReviewItem;
 
 public class ResourseManager {
 
-    public static Drawable getPopScoreImage(int popScore, Context context){
+    public static Drawable getPopScoreImage(ReviewItem.PopScore popScore, Context context){
         Drawable image;
         switch (popScore){
-            case 1:
+            case AWFUL:
                 image = context.getResources().getDrawable(R.drawable.bleah);
                 break;
-            case 2:
+            case MEH:
                 image = context.getResources().getDrawable(R.drawable.meh);
                 break;
-            case 3:
+            case GOOD:
                 image = context.getResources().getDrawable(R.drawable.happy);
                 break;
-            case 4:
+            case BEAUTIFUL:
                 image = context.getResources().getDrawable(R.drawable.love);
                 break;
             default:

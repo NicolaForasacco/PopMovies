@@ -1,7 +1,6 @@
 package com.example.popmovies.fragment;
 
 
-import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -12,10 +11,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.GridView;
-import android.widget.ListView;
 
 import com.example.popmovies.R;
-import com.example.popmovies.activity.MovieActivity;
 import com.example.popmovies.adapter.ListMovieAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
@@ -56,9 +53,7 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
         lisMovieAdapter = new ListMovieAdapter(getContext(), movies, this );
         movieList.setAdapter(lisMovieAdapter);
 
-        movies.clear();
-        movies.addAll(db.getWatchList(pref.loggedUser()));
-        lisMovieAdapter.notifyDataSetChanged();
+        updateMoviesList();
     }
 
     @Override
@@ -67,12 +62,14 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
     }
 
     @Override
-    public void onRemoveItemClick(View view, int position) {
+    public void onResume() {
+        super.onResume();
+        updateMoviesList();
+    }
 
-        //Click sulla x del film lo rimuove dalla watchlist
-        MovieItem m = movies.remove(position);
-        //TODO richiesta al server
-        db.removeFromWatchList(pref.loggedUser(), m.getId());
+    private void updateMoviesList(){
+        movies.clear();
+        movies.addAll(db.getWatchList(pref.loggedUser()));
         lisMovieAdapter.notifyDataSetChanged();
     }
 }

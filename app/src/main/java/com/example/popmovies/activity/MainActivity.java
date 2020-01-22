@@ -36,7 +36,6 @@ public class MainActivity extends AppCompatActivity {
     private PreferencesManager pref;
     private SQLiteHandler db;
     private UserItem user;
-    private MainFragmentPagerAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -100,7 +99,6 @@ public class MainActivity extends AppCompatActivity {
                         startActivity(intent);
                         break;
                     case R.id.nav_logout:
-                        // Toast.makeText(MainActivity.this, "Logout", Toast.LENGTH_SHORT).show();
                         LoginManager.logout(new OnCompleteListener() {
                             @Override
                             public void onComplete(@NonNull Task task) {
@@ -123,16 +121,16 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        ViewPager viewPager = (ViewPager) findViewById(R.id.viewPager);
+        ViewPager viewPager = findViewById(R.id.viewPager);
 
         // Create an adapter that knows which fragment should be shown on each page
-        adapter = new MainFragmentPagerAdapter(this, getSupportFragmentManager());
+        MainFragmentPagerAdapter adapter = new MainFragmentPagerAdapter(this, getSupportFragmentManager());
 
         // Set the adapter onto the view pager
         viewPager.setAdapter(adapter);
 
         // Give the TabLayout the ViewPager
-        TabLayout tabLayout = (TabLayout) findViewById(R.id.tab_slides);
+        TabLayout tabLayout = findViewById(R.id.tab_slides);
         tabLayout.setupWithViewPager(viewPager);
     }
 

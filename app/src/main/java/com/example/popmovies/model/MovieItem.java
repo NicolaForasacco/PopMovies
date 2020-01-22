@@ -7,7 +7,8 @@ import java.util.ArrayList;
 
 public class MovieItem implements Parcelable {
 
-    private int year, runtime, metacritic, rottenTomatoes, popScore = 0;
+    private int year, runtime, metacritic, rottenTomatoes;
+    private ReviewItem.PopScore popScore = ReviewItem.PopScore.NONE;
     private String id, title, director, plot, rated, posterUrl;
     private float imdbRating;
 
@@ -132,11 +133,11 @@ public class MovieItem implements Parcelable {
         this.metacritic = metacritic;
     }
 
-    public int getPopScore() {
+    public ReviewItem.PopScore getPopScore() {
         return popScore;
     }
 
-    public void setPopScore(int popScore) {
+    public void setPopScore(ReviewItem.PopScore popScore) {
         this.popScore = popScore;
     }
 

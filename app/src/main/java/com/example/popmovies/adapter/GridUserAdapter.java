@@ -8,10 +8,9 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
 import com.example.popmovies.model.UserItem;
-import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
@@ -51,9 +50,7 @@ public class GridUserAdapter extends BaseAdapter {
         ImageView image = view.findViewById(R.id.userImage);
 
         name.setText(user.getName());
-        RequestController.getInstance(context).getImageLoader()
-                .get(user.getImageUrl(),
-                        ImageLoader.getImageListener(image, R.drawable.tomatoes, R.drawable.tomatoes));
+        ServerManager.getImage(user.getImageUrl(),image,R.drawable.tomatoes);
 
         return view;
     }

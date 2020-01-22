@@ -342,7 +342,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_USER_ID, review.getUser().getIdUser());
             values.put(KEY_MOVIE_ID, review.getMovie().getId());
             values.put(KEY_REVIEW, review.getReview());
-            values.put(KEY_POPSCORE, review.getPopScore());
+            values.put(KEY_POPSCORE, review.getPopScore().getId());
             values.put(KEY_LIKES, review.getLikes());
 
             db.insert(SEEN_TABLE,null, values);
@@ -368,7 +368,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             ReviewItem reviewItem = new ReviewItem(user,
                     movie,
                     cursor.getString(cursor.getColumnIndex(KEY_REVIEW)),
-                    cursor.getInt(cursor.getColumnIndex(KEY_POPSCORE)),
+                    ReviewItem.PopScore.of(cursor.getInt(cursor.getColumnIndex(KEY_POPSCORE))),
                     cursor.getInt(cursor.getColumnIndex(KEY_LIKES)));
 
             return reviewItem;
@@ -401,7 +401,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_USER_ID, review.getUser().getIdUser());
             values.put(KEY_MOVIE_ID, review.getMovie().getId());
             values.put(KEY_REVIEW,review.getReview());
-            values.put(KEY_POPSCORE, review.getPopScore());
+            values.put(KEY_POPSCORE, review.getPopScore().getId());
             values.put(KEY_LIKES, review.getLikes());
 
             db.update(MOVIES_TABLE,

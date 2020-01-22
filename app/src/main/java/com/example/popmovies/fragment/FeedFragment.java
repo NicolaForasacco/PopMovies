@@ -6,16 +6,12 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.DividerItemDecoration;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -24,7 +20,6 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.FeedAdapter;
 import com.example.popmovies.helper.PreferencesManager;
-import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.AddToWatchListFeedItem;
 import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.FollowFeedItem;
@@ -34,7 +29,6 @@ import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.RequestController;
 
 import org.json.JSONObject;
-
 import java.util.ArrayList;
 
 
@@ -47,7 +41,6 @@ public class FeedFragment extends Fragment {
     private ArrayList<FeedItem> feedItems = new ArrayList<FeedItem>();
     private FeedAdapter feedAdapter;
     private PreferencesManager pref;
-    private SQLiteHandler db;
     private SwipeRefreshLayout refreshLayout;
 
     public FeedFragment() {
@@ -66,7 +59,6 @@ public class FeedFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         pref = new PreferencesManager(getContext());
-        db = new SQLiteHandler(getContext());
 
         feedList = getView().findViewById(R.id.feedList);
 
@@ -78,14 +70,14 @@ public class FeedFragment extends Fragment {
         refreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
             public void onRefresh() {
-                updateFeed(db.getUserDetails(pref.loggedUser()));
+                updateFeed(pref.loggedUser());
             }
         });
 
-        updateFeed(db.getUserDetails(pref.loggedUser()));
+        updateFeed(pref.loggedUser());
     }
 
-    public void updateFeed(UserItem user){
+    public void updateFeed(int userId){
 
         //TODO effettuare richiesta del feed al server
 
@@ -116,7 +108,7 @@ public class FeedFragment extends Fragment {
 
     private ArrayList<FeedItem> parseFeedItemsFromJson( JSONObject response){
 
-        //TODO tutto da fare
+        //TODO parser da fare
 
         ArrayList<FeedItem> items = new ArrayList<FeedItem>();
 
@@ -128,9 +120,9 @@ public class FeedFragment extends Fragment {
         MovieItem film1 = new MovieItem("3","Film1","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
         MovieItem film4 = new MovieItem("4","Film3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
 
-        items.add(new ReviewItem(gian, film1, "molto bello", 4, 10));
-        items.add(new ReviewItem(gian, film4, "molto bello", 4, 10));
-        items.add(new ReviewItem(gian, film1,"molto bello molto bello molto bello molto bello molto bello molto bello", 4, 50));
+        items.add(new ReviewItem(gian, film1, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
+        items.add(new ReviewItem(gian, film4, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
+        items.add(new ReviewItem(gian, film1,"molto bello molto bello molto bello molto bello molto bello molto bello", ReviewItem.PopScore.GOOD, 50));
 
         items.add(new FollowFeedItem(enrico, silvio));
         items.add(new FollowFeedItem(silvio, nico));

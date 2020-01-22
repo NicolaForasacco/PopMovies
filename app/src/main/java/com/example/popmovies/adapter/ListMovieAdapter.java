@@ -5,15 +5,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
-import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.TextView;
-
-import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.utils.DbBitmapUtility;
-import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
@@ -31,7 +27,6 @@ public class ListMovieAdapter extends BaseAdapter {
     }
 
     public interface OnItemClick {
-        public void onRemoveItemClick(View view, int position);
         public void onSelectItemClick(View view, int position);
     }
 
@@ -71,10 +66,7 @@ public class ListMovieAdapter extends BaseAdapter {
         if(movie.getPoster()!= null)
             poster.setImageBitmap(DbBitmapUtility.getImage(movie.getPoster()));
         else
-            RequestController.getInstance(context).getImageLoader()
-                    .get(movie.getPosterUrl(),
-                            ImageLoader.getImageListener(poster, R.drawable.tomatoes, R.drawable.tomatoes));
-
+            ServerManager.getImage(movie.getPosterUrl(), poster, R.drawable.tomatoes);
 
         return view;
     }

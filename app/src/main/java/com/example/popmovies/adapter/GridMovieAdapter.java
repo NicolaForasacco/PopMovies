@@ -6,13 +6,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
-import android.widget.TextView;
-
-import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
-import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.utils.ResourseManager;
+import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
@@ -53,15 +51,13 @@ public class GridMovieAdapter extends BaseAdapter {
         ImageView poster = view.findViewById(R.id.moviePoster);
         ImageView movieStatus = view.findViewById(R.id.movieStatus);
 
-        RequestController.getInstance(context).getImageLoader()
-                .get(movie.getPosterUrl(),
-                        ImageLoader.getImageListener(poster, R.drawable.tomatoes, R.drawable.tomatoes));
+        ServerManager.getImage(movie.getPosterUrl(), poster, R.drawable.tomatoes);
 
         if(movie.isInWatchList())
             movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_playlist_add_black_24dp));
 
         if(movie.isSeen()) {
-            if (movie.getPopScore() != 0)
+            if (movie.getPopScore() != ReviewItem.PopScore.NONE)
                 movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getPopScore(), context));
             else
                 movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_visibility_black_24dp));

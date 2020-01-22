@@ -13,13 +13,12 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.android.volley.toolbox.ImageLoader;
 import com.example.popmovies.R;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.DbBitmapUtility;
-import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.utils.ServerManager;
 
 public class UserActivity extends AppCompatActivity {
 
@@ -27,9 +26,8 @@ public class UserActivity extends AppCompatActivity {
     private UserItem user;
     private TextView userName;
     private ImageView userImage;
-    private Button editBtn;
+    private Button editBtn, followBtn;
     private SQLiteHandler db;
-    private Button followBtn;
     private boolean following = false;
 
     @Override
@@ -71,9 +69,8 @@ public class UserActivity extends AppCompatActivity {
 
             //mostra il bottone segui o segui già
             userName.setText(user.getName());
-            RequestController.getInstance(getApplicationContext()).getImageLoader()
-                    .get(user.getImageUrl(),
-                            ImageLoader.getImageListener(userImage, R.drawable.tomatoes, R.drawable.tomatoes));
+            ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.tomatoes);
+
             //TODO ricevere dati dal server sull'utente corrente
 
             showFollowBtn(following);

@@ -20,6 +20,7 @@ import com.example.popmovies.adapter.SearchFragmentAdapter;
 import com.example.popmovies.fragment.MovieSearchFragment;
 import com.example.popmovies.fragment.UserSearchFragment;
 import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.RequestController;
 import com.google.android.material.tabs.TabLayout;
@@ -34,7 +35,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     private MenuItem myActionMenuItem;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private ArrayList<UserItem> users = new ArrayList<UserItem>();
-    private SearchFragmentAdapter adapter;
     private MovieSearchFragment movieSearchFragment;
     private UserSearchFragment userSearchFragment;
     private View progressBar;
@@ -48,11 +48,13 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        ViewPager viewPager =  findViewById(R.id.viewPager);
-        adapter = new SearchFragmentAdapter(this, getSupportFragmentManager());
-        viewPager.setAdapter(adapter);
         TabLayout tabLayout = findViewById(R.id.tab_slides);
+        ViewPager viewPager =  findViewById(R.id.viewPager);
         tabLayout.setupWithViewPager(viewPager);
+
+        SearchFragmentAdapter adapter = new SearchFragmentAdapter(this, getSupportFragmentManager());
+        viewPager.setAdapter(adapter);
+
         movieSearchFragment = (MovieSearchFragment) adapter.getItem(0);
         userSearchFragment = (UserSearchFragment) adapter.getItem(1);
         progressBar = findViewById(R.id.progress);
@@ -143,7 +145,8 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     private ArrayList<MovieItem> parseMovieListFromJson(JSONObject response){
 
-        // TODO: da fare i parser
+        // TODO: parser da fare
+
         ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
         MovieItem movie1 = new MovieItem("1",
                 "Movie1",
@@ -173,7 +176,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
         movie2.setInWatchList(true);
 
-        movie3.setPopScore(2);
+        movie3.setPopScore(ReviewItem.PopScore.MEH);
         movie3.setSeen(true);
 
         movies.add(movie1);
@@ -186,7 +189,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     private ArrayList<UserItem> parseUserListFromJson(JSONObject response){
 
-        // TODO: da fare i parser
+        // TODO: parser da fare
         ArrayList<UserItem> users = new ArrayList<UserItem>();
         users.add(new UserItem(2,"Utente2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
         users.add(new UserItem(3,"Utente3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));

@@ -1,6 +1,5 @@
 package com.example.popmovies.fragment;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,12 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.popmovies.R;
-import com.example.popmovies.activity.MovieActivity;
-import com.example.popmovies.activity.UserActivity;
-import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.adapter.GridUserAdapter;
-import com.example.popmovies.helper.SQLiteHandler;
-import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
 
