@@ -3,10 +3,15 @@ package com.example.popmovies.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 
 public class MovieItem implements Parcelable {
 
+    private ReviewItem.PopScore myPopScore;
     private int year, runtime, metacritic, rottenTomatoes;
     private ReviewItem.PopScore popScore = ReviewItem.PopScore.NONE;
     private String id, title, director, plot, rated, posterUrl;
@@ -34,6 +39,24 @@ public class MovieItem implements Parcelable {
     }
 
     public MovieItem(String s, String test1, String posterUrl, String director1, Object plot){}
+
+    public MovieItem(JSONObject json) throws JSONException {
+        this.id = json.getString("id");
+        this.title = json.getString("title");
+        this.director = json.getString("director");
+        this.year = Integer.parseInt(json.getString("year"));
+        this.runtime = Integer.parseInt(json.getString("runtime"));
+        this.plot = json.getString("plot");
+        this.imdbRating = Float.parseFloat(json.getString("imdbRating"));
+        this.metacritic = Integer.parseInt(json.getString("metacritic"));
+        this.rottenTomatoes = Integer.parseInt(json.getString("rottenTomatoes"));
+        this.posterUrl = json.getString("poster");
+        this.rated = json.getString("rated");
+        this.popScore = ReviewItem.PopScore.of(json.getInt("popScore"));
+        this.myPopScore = ReviewItem.PopScore.of(json.getInt("myPopScore"));
+        this.seen = json.getBoolean("seen");
+        this.inWatchList = json.getBoolean("inWatchlist");
+    }
 
     @Override
     public int describeContents() {
@@ -187,5 +210,13 @@ public class MovieItem implements Parcelable {
 
     public void setCast(ArrayList<CastItem> cast) {
         this.cast = cast;
+    }
+
+    public ReviewItem.PopScore getMyPopScore() {
+        return myPopScore;
+    }
+
+    public void setMyPopScore(ReviewItem.PopScore myPopScore) {
+        this.myPopScore = myPopScore;
     }
 }
