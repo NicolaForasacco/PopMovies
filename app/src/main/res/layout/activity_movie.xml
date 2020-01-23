@@ -51,7 +51,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginLeft="15dp"
+            android:layout_marginRight="15dp">
 
             <TextView
                 android:id="@+id/movieTitle"
@@ -71,107 +73,134 @@
                 android:textSize="18sp"
                 app:fontFamily="sans-serif-light" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/linearLayout"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="left">
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="20dp"
+                android:gravity="center"
+                android:weightSum="13">
 
-                <ImageView
-                    android:id="@+id/imdbIcon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="20dp"
-                    android:layout_marginTop="7dp"
-                    android:adjustViewBounds="true"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/imdb" />
-
-                <TextView
-                    android:id="@+id/imdbRating"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="8.1"
-                    android:textColor="#000000"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toEndOf="@+id/imdbIcon"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/imdbMax"
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="/10"
-                    android:textSize="24dp"
-                    app:layout_constraintStart_toEndOf="@+id/imdbRating"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    android:layout_weight="4"
+                    android:gravity="center">
 
-                <ImageView
-                    android:id="@+id/tomatoesIcon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="20dp"
-                    android:layout_marginStart="40dp"
-                    android:layout_marginLeft="40dp"
-                    android:layout_marginTop="4dp"
-                    android:adjustViewBounds="true"
-                    app:layout_constraintStart_toEndOf="@+id/imdbMax"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/tomatoes" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PopScore:  "
+                        android:textColor="#000000"
+                        android:textSize="15dp"
+                        android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tomatoesRating"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="000"
-                    android:textColor="#000000"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toEndOf="@+id/tomatoesIcon"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/popScore"
+                        android:layout_width="30dp"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        app:srcCompat="@drawable/love" />
 
-                <TextView
-                    android:id="@+id/tomatoesMax"
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="%"
-                    android:textSize="24dp"
-                    app:layout_constraintStart_toEndOf="@+id/tomatoesRating"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    android:layout_weight="3"
+                    android:gravity="center">
 
-                <ImageView
-                    android:id="@+id/metaIcon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="20dp"
-                    android:layout_marginStart="40dp"
-                    android:layout_marginLeft="40dp"
-                    android:layout_marginTop="4dp"
-                    android:adjustViewBounds="true"
-                    app:layout_constraintStart_toEndOf="@+id/tomatoesMax"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/meta" />
+                    <ImageView
+                        android:id="@+id/imdbIcon"
+                        android:layout_width="25dp"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        app:srcCompat="@drawable/imdb"
+                        android:layout_margin="5dp" />
 
-                <TextView
-                    android:id="@+id/metaRating"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="000"
-                    android:textColor="#000000"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toEndOf="@+id/metaIcon"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/imdbRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="8.1"
+                        android:textColor="#000000"
+                        android:textSize="20dp"
+                        android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/metaMax"
+                    <TextView
+                        android:id="@+id/imdbMax"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="/10"
+                        android:textSize="15dp" />
+
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="/100"
-                    android:textSize="24dp"
-                    app:layout_constraintStart_toEndOf="@+id/metaRating"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    android:layout_weight="3"
+                    android:gravity="center">
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    <ImageView
+                        android:id="@+id/tomatoesIcon"
+                        android:layout_width="25dp"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        app:srcCompat="@drawable/tomatoes" />
+
+                    <TextView
+                        android:id="@+id/tomatoesRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="000"
+                        android:textColor="#000000"
+                        android:textSize="20dp"
+                        android:layout_margin="5dp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/tomatoesMax"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="%"
+                        android:textSize="15dp"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/metaIcon"
+                        android:layout_width="25dp"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:layout_margin="5dp"
+                        app:srcCompat="@drawable/meta" />
+
+                    <TextView
+                        android:id="@+id/metaRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="000"
+                        android:textColor="#000000"
+                        android:textSize="20dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/metaMax"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="%"
+                        android:textSize="15dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/moviePlot"
@@ -186,7 +215,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="80dp"
                 android:orientation="horizontal"
-                android:weightSum="3">
+                android:weightSum="3"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -266,10 +297,18 @@
 
             </LinearLayout>
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"/>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Cast" />
+                android:text="Cast"
+                android:textColor="@android:color/black"/>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/castList"
@@ -278,45 +317,53 @@
                 android:orientation="horizontal"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"/>
+
             <LinearLayout
                 android:id="@+id/myReviewLyt"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="10dp">
+                android:layout_marginTop="10dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="La tua recensione"/>
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:id="@+id/myPopScore"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/love"
-                        android:layout_alignParentRight="true"/>
-
-                </RelativeLayout>
+                    android:text="La tua recensione"
+                    android:textColor="@android:color/black"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingTop="10dp">
+                    android:orientation="vertical"
+                    android:layout_margin="10dp">
 
-                    <TextView
-                        android:id="@+id/myReview"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="15dp"
-                        android:text="Review review review review review review review review review review review "/>
+                        android:orientation="horizontal"
+                        android:paddingTop="10dp">
 
+                        <ImageView
+                            android:id="@+id/myPopScore"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/love"/>
+
+                        <TextView
+                            android:id="@+id/myReview"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:layout_marginLeft="10dp"
+                            android:text="Review review review review review review review review review review review "/>
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
@@ -327,71 +374,86 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="10dp">
+                android:layout_marginTop="10dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Recensione più positiva"/>
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <de.hdodenhof.circleimageview.CircleImageView
-                        xmlns:app="http://schemas.android.com/apk/res-auto"
-                        android:id="@+id/userImageBest"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/tomatoes"
-                        app:civ_border_width="0dp"
-                        app:civ_border_color="#FFFFFF"
-                        android:layout_alignParentTop="true"
-                        android:layout_alignParentLeft="true"/>
-
-                    <TextView
-                        android:id="@+id/userNameBest"
-                        android:text="User 1"
-
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:textSize="20dp"
-                        android:layout_toRightOf="@id/userImageBest"
-                        android:layout_marginLeft="10dp"/>
-
-                    <ImageView
-                        android:id="@+id/popScoreBest"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/love"
-                        android:layout_alignParentRight="true"/>
-
-                </RelativeLayout>
-
-                <TextView
-                    android:id="@+id/reviewBest"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="15dp"
-                    android:text="Review review review review review review review review review review review "/>
+                    android:text="Recensione più positiva"
+                    android:textColor="@android:color/black"/>
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical"
+                    android:layout_margin="10dp">
 
-                    <ImageView
-                        android:layout_width="wrap_content"
+                    <RelativeLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:srcCompat="@drawable/ic_thumb_up_black_24dp"/>
+                        android:orientation="horizontal">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            xmlns:app="http://schemas.android.com/apk/res-auto"
+                            android:id="@+id/userImageBest"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/tomatoes"
+                            app:civ_border_width="0dp"
+                            app:civ_border_color="#FFFFFF"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentLeft="true"/>
+
+                        <TextView
+                            android:id="@+id/userNameBest"
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="10dp"
+                            android:layout_toRightOf="@id/userImageBest"
+                            android:text="User 1"
+                            android:textColor="@android:color/black"
+                            android:textSize="20dp"
+                            android:textStyle="normal" />
+
+                        <ImageView
+                            android:id="@+id/popScoreBest"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/love"
+                            android:layout_alignParentRight="true"/>
+
+                    </RelativeLayout>
 
                     <TextView
-                        android:id="@+id/bestLikes"
-                        android:visibility="gone"
+                        android:id="@+id/reviewBest"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content"
+                        android:textSize="15dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="Review review review review review review review review review review review "/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:srcCompat="@drawable/ic_thumb_up_black_24dp"/>
+
+                        <TextView
+                            android:id="@+id/bestLikes"
+                            android:text="30"
+                            android:layout_marginLeft="10dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
@@ -402,73 +464,86 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="10dp">
+                android:layout_marginTop="10dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Recensione più negativa"/>
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <de.hdodenhof.circleimageview.CircleImageView
-                        xmlns:app="http://schemas.android.com/apk/res-auto"
-                        android:id="@+id/userImageWorst"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/tomatoes"
-                        app:civ_border_width="0dp"
-                        app:civ_border_color="#FFFFFF"
-                        android:layout_alignParentTop="true"
-                        android:layout_alignParentLeft="true"/>
-
-                    <TextView
-                        android:id="@+id/userNameWorst"
-                        android:text="User 1"
-
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:textSize="20dp"
-                        android:layout_toRightOf="@id/userImageWorst"
-                        android:layout_marginLeft="10dp"/>
-
-                    <ImageView
-                        android:id="@+id/popScoreWorst"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/love"
-                        android:layout_alignParentRight="true"/>
-
-                </RelativeLayout>
-
-
-                <TextView
-                    android:id="@+id/reviewWorst"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="15dp"
-                    android:text="Review review review review review review review review review review review "/>
-
+                    android:text="Recensione più negativa"
+                    android:textColor="@android:color/black"/>
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical"
+                    android:layout_margin="10dp">
 
-                    <ImageView
-                        android:layout_width="wrap_content"
+                    <RelativeLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:srcCompat="@drawable/ic_thumb_up_black_24dp"/>
+                        android:orientation="horizontal">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            xmlns:app="http://schemas.android.com/apk/res-auto"
+                            android:id="@+id/userImageWorst"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/tomatoes"
+                            app:civ_border_width="0dp"
+                            app:civ_border_color="#FFFFFF"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentLeft="true"/>
+
+                        <TextView
+                            android:id="@+id/userNameWorst"
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="10dp"
+                            android:layout_toRightOf="@id/userImageWorst"
+                            android:text="User 1"
+                            android:textColor="@android:color/black"
+                            android:textSize="20dp"
+                            android:textStyle="normal" />
+
+                        <ImageView
+                            android:id="@+id/popScoreWorst"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_alignParentRight="true"
+                            android:src="@drawable/love" />
+
+                    </RelativeLayout>
 
                     <TextView
-                        android:id="@+id/worstLikes"
-                        android:visibility="gone"
+                        android:id="@+id/reviewWorst"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content"
+                        android:textSize="15dp"
+                        android:text="Review review review review review review review review review review review "
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:srcCompat="@drawable/ic_thumb_up_black_24dp"/>
+
+                        <TextView
+                            android:id="@+id/worstLikes"
+                            android:text="10"
+                            android:layout_marginLeft="10dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </LinearLayout>
 
                 </LinearLayout>
 

@@ -127,6 +127,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         });
 
         showMovieDetails(movie);
+        showReviews();
+
         getMovieDetailsFromServer(movie.getId());
     }
 
@@ -143,7 +145,6 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
                 parseReviews(response);
                 showReviews();
-
             }
         }, new Response.ErrorListener() {
 
@@ -243,6 +244,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
         moviePlot.setText(movie.getPlot());
 
+        ((ImageView)findViewById(R.id.popScore)).setImageDrawable(ResourseManager.getPopScoreImage(movie.getPopScore(),getApplicationContext()));
         imdbRating.setText(String.valueOf(movie.getImdbRating()));
         tomatoesRating.setText(String.valueOf(movie.getRottenTomatoes()));
         metaRating.setText(String.valueOf(movie.getMetacritic()));

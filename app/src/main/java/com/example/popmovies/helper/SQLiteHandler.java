@@ -239,6 +239,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             user.setImage(cursor.getBlob(cursor.getColumnIndex(KEY_IMAGE)));
             user.setEmail(cursor.getString(cursor.getColumnIndex(KEY_EMAIL)));
 
+            db.close();
             return user;
         }
         db.close();
@@ -266,6 +267,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             movie.setDirector(cursor.getString(cursor.getColumnIndex(KEY_MOVIE_DIRECTOR)));
             movie.setPosterUrl(cursor.getString(cursor.getColumnIndexOrThrow(KEY_MOVIE_POSTER_URL)));
 
+            db.close();
             return movie;
         }
         db.close();
@@ -287,6 +289,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             movies.add(movie);
         }
 
+        db.close();
         return movies;
     }
 
@@ -301,7 +304,6 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
             db.insert(WATCHLIST_TABLE,null, values);
             db.close();
-
             return true;
         }else
             return  false;
@@ -314,7 +316,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         // String[] selectionArgs = {Integer.toString(idUser), Integer.toString(idUser, idMovie)};
         String[] selectionArgs = {Integer.toString(idUser), idMovie};
         db.delete(WATCHLIST_TABLE, selection, selectionArgs);
-
+        db.close();
         return false;
     }
 
@@ -346,8 +348,8 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_LIKES, review.getLikes());
 
             db.insert(SEEN_TABLE,null, values);
-            db.close();
 
+            db.close();
             return true;
         }else
             return  false;
@@ -357,10 +359,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
         SQLiteDatabase db = getReadableDatabase();
 
-        String selection = KEY_USER_ID + " =?" + " AND " + KEY_MOVIE_ID + "=?";
-        String[] selectionArgs = {String.valueOf(idUser), String.valueOf(idMovie)};
+        String selection = KEY_USER_ID + "=?" + " AND " + KEY_MOVIE_ID + "=?";
+        String[] selectionArgs = {String.valueOf(idUser), idMovie};
         Cursor cursor = db.query(SEEN_TABLE, null, selection, selectionArgs,null,null,null);
 
+        cursor.moveToFirst();
         if (cursor.getCount() > 0) {
             MovieItem movie = getMovieDetails(idMovie);
             UserItem user = getUserDetails(idUser);
@@ -371,6 +374,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
                     ReviewItem.PopScore.of(cursor.getInt(cursor.getColumnIndex(KEY_POPSCORE))),
                     cursor.getInt(cursor.getColumnIndex(KEY_LIKES)));
 
+            db.close();
             return reviewItem;
         }
 
@@ -400,7 +404,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
             values.put(KEY_USER_ID, review.getUser().getIdUser());
             values.put(KEY_MOVIE_ID, review.getMovie().getId());
-            values.put(KEY_REVIEW,review.getReview());
+            values.put(KEY_REVIEW, review.getReview());
             values.put(KEY_POPSCORE, review.getPopScore().getId());
             values.put(KEY_LIKES, review.getLikes());
 
