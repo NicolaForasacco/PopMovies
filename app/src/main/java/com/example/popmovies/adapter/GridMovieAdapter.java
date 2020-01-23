@@ -57,8 +57,8 @@ public class GridMovieAdapter extends BaseAdapter {
             movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
 
         if(movie.isSeen()) {
-            if (movie.getPopScore() != ReviewItem.PopScore.NONE)
-                movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getPopScore(), context));
+            if (movie.getMyPopScore() != ReviewItem.PopScore.NONE)
+                movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getMyPopScore(), context));
             else
                 movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
         }
