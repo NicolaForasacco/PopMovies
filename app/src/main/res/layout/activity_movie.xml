@@ -436,18 +436,20 @@
                         android:text="Review review review review review review review review review review review "/>
 
                     <LinearLayout
+                        android:id="@+id/bestLikesLyt"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center">
 
                         <ImageView
+                            android:id="@+id/bestLikesImg"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             app:srcCompat="@drawable/ic_thumb_up_black_24dp"/>
 
                         <TextView
-                            android:id="@+id/bestLikes"
+                            android:id="@+id/bestLikesTxt"
                             android:text="30"
                             android:layout_marginLeft="10dp"
                             android:layout_width="wrap_content"
@@ -526,18 +528,20 @@
                         android:layout_marginBottom="10dp"/>
 
                     <LinearLayout
+                        android:id="@+id/worstLikesLyt"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center">
 
                         <ImageView
+                            android:id="@+id/worstLikesImg"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             app:srcCompat="@drawable/ic_thumb_up_black_24dp"/>
 
                         <TextView
-                            android:id="@+id/worstLikes"
+                            android:id="@+id/worstLikesTxt"
                             android:text="10"
                             android:layout_marginLeft="10dp"
                             android:layout_width="wrap_content"

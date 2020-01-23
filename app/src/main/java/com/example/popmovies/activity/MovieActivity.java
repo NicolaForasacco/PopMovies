@@ -5,6 +5,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.DialogFragment;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -129,7 +130,19 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         showMovieDetails(movie);
         showReviews();
 
-        getMovieDetailsFromServer(movie.getId());
+        JSONObject response = new JSONObject();
+try {
+
+
+     response = new JSONObject(getResources().getString(R.string.test));
+}catch(JSONException e){}
+        movie = parseJsonToMovie(response);
+        showMovieDetails(movie);
+
+        parseReviews(response);
+        showReviews();
+
+        //getMovieDetailsFromServer(movie.getId());
     }
 
     private void getMovieDetailsFromServer(final String movieId){
@@ -211,6 +224,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         bestReviewObject.getString("text"),
                         ReviewItem.PopScore.of(bestReviewObject.getInt("popScore")),
                         bestReviewObject.getInt("likes"));
+                bestReview.setMyLike(bestReviewObject.getBoolean("myLike"));
             }
 
             JSONObject worstReviewObject = response.getJSONObject("worstReview");
@@ -226,6 +240,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         worstReviewObject.getString("text"),
                         ReviewItem.PopScore.of(worstReviewObject.getInt("popScore")),
                         worstReviewObject.getInt("likes"));
+
+                worstReview.setMyLike(worstReviewObject.getBoolean("myLike"));
             }
         }catch (JSONException e){}
 
@@ -278,6 +294,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                     showReviewForm(myReview);
                 }
             });
+
             ((TextView)myReviewLyt.findViewById(R.id.myReview)).setText(myReview.getReview());
             ((ImageView)myReviewLyt.findViewById(R.id.myPopScore)).setImageDrawable(ResourseManager.getPopScoreImage(myReview.getPopScore(), getApplicationContext()));
         }
@@ -291,11 +308,42 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             ((TextView)bestReviewLyt.findViewById(R.id.reviewBest)).setText(bestReview.getReview());
             ((ImageView)bestReviewLyt.findViewById(R.id.popScoreBest)).setImageDrawable(ResourseManager.getPopScoreImage(bestReview.getPopScore(),getApplicationContext()));
 
+            bestReviewLyt.findViewById(R.id.bestReviewLyt).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if(bestReview.isMyLike()){
+                        //tolgo il like dalla review
+                        bestReview.setLikes(bestReview.getLikes() - 1);
+                        bestReview.setMyLike(false);
+                    }else{
+                        //metto il like alla review
+                        bestReview.setLikes(bestReview.getLikes() + 1);
+                        bestReview.setMyLike(true);
+                    }
+
+                    sendLikes(bestReview);
+                }
+            });
+
+            ImageView bestLikesImg = bestReviewLyt.findViewById(R.id.bestLikesImg);
+            TextView bestLikesTxt = bestReviewLyt.findViewById(R.id.bestLikesTxt);
+
             if(bestReview.getLikes() > 0) {
-                bestReviewLyt.findViewById(R.id.bestLikes).setVisibility(View.VISIBLE);
-                ((TextView) bestReviewLyt.findViewById(R.id.bestLikes)).setText(String.valueOf(bestReview.getLikes()));
-            }else
-                bestReviewLyt.findViewById(R.id.bestLikes).setVisibility(View.GONE);
+                bestReviewLyt.findViewById(R.id.bestLikesTxt).setVisibility(View.VISIBLE);
+                bestLikesTxt.setText(String.valueOf(bestReview.getLikes()));
+
+                if(bestReview.isMyLike()){
+                    bestLikesTxt.setTextColor(Color.BLUE);
+                    bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_blue_24dp));
+                }else {
+                    bestLikesTxt.setTextColor(Color.BLACK);
+                    bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
+                }
+            }else {
+                bestLikesTxt.setTextColor(Color.BLACK);
+                bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
+                bestLikesTxt.setVisibility(View.GONE);
+            }
         }
 
         if(worstReview != null){
@@ -307,12 +355,48 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             ((TextView)worstReviewLyt.findViewById(R.id.reviewWorst)).setText(worstReview.getReview());
             ((ImageView)worstReviewLyt.findViewById(R.id.popScoreWorst)).setImageDrawable(ResourseManager.getPopScoreImage(worstReview.getPopScore(),getApplicationContext()));
 
+            worstReviewLyt.findViewById(R.id.worstLikesLyt).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if(worstReview.isMyLike()){
+                        //tolgo il like dalla review
+                        worstReview.setLikes(worstReview.getLikes() - 1);
+                        worstReview.setMyLike(false);
+                    }else{
+                        //metto il like alla review
+                        worstReview.setLikes(worstReview.getLikes() + 1);
+                        worstReview.setMyLike(true);
+                    }
+
+                    sendLikes(worstReview);
+                }
+            });
+
+            ImageView worstLikesImg = worstReviewLyt.findViewById(R.id.worstLikesImg);
+            TextView worstLikesTxt = worstReviewLyt.findViewById(R.id.worstLikesTxt);
+
             if(worstReview.getLikes() > 0) {
-                worstReviewLyt.findViewById(R.id.worstLikes).setVisibility(View.VISIBLE);
-                ((TextView)worstReviewLyt.findViewById(R.id.worstLikes)).setText(String.valueOf(worstReview.getLikes()));
-            }else
-                worstReviewLyt.findViewById(R.id.worstLikes).setVisibility(View.GONE);
+                worstReviewLyt.findViewById(R.id.worstLikesTxt).setVisibility(View.VISIBLE);
+                worstLikesTxt.setText(String.valueOf(worstReview.getLikes()));
+
+                if(worstReview.isMyLike()){
+                    worstLikesTxt.setTextColor(Color.BLUE);
+                    worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_blue_24dp));
+                }else {
+                    worstLikesTxt.setTextColor(Color.BLACK);
+                    worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
+                }
+            }else {
+                worstLikesTxt.setTextColor(Color.BLACK);
+                worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
+                worstReviewLyt.findViewById(R.id.worstLikesTxt).setVisibility(View.GONE);
+            }
         }
+    }
+
+    private void sendLikes(ReviewItem reviewItem){
+        //TODO inviare il like messo o tolto e poi ?
+        showReviews();
     }
 
     private void showReviewForm(ReviewItem review){

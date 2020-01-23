@@ -2,6 +2,8 @@ package com.example.popmovies.model;
 
 public class ReviewItem extends FeedItem {
 
+
+
     public enum PopScore{
         NONE(0), AWFUL(1), MEH(2), GOOD(3), BEAUTIFUL(4);
 
@@ -30,6 +32,7 @@ public class ReviewItem extends FeedItem {
     private String review;
     private PopScore popScore = PopScore.NONE;
     private int likes = 0;
+    private boolean myLike = false;
 
     public ReviewItem(){}
 
@@ -79,5 +82,13 @@ public class ReviewItem extends FeedItem {
 
     public void setLikes(int likes) {
         this.likes = likes;
+    }
+
+    public boolean isMyLike() {
+        return myLike;
+    }
+
+    public void setMyLike(boolean myLike) {
+        this.myLike = myLike;
     }
 }

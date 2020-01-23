@@ -109,7 +109,8 @@
         \"avatar\": null,
         \"popScore\": 4,
         \"text\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris bibendum tellus lectus, vel varius est venenatis eget. Mauris nulla odio, sagittis quis lobortis quis, laoreet eu metus. Phasellus et tellus tristique, malesuada tortor ut, finibus lectus.\",
-        \"likes\": 420
+        \"likes\": 420,
+        \"myLike\": false
     },
     \"worstReview\": {
         \"userId\": 1,
@@ -117,7 +118,9 @@
         \"avatar\": null,
         \"popScore\": 1,
         \"text\": \"That film is absolute shit\",
-        \"likes\": 0
+        \"likes\": 2,
+        \"myLike\": true
+
     }
 }</string>
 
