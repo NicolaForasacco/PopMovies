@@ -382,12 +382,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         return null;
     }
 
-    public boolean isMovieSeen(int idUser, int idMovie){
+    public boolean isMovieSeen(int idUser, String idMovie){
 
         SQLiteDatabase db = getReadableDatabase();
 
         String selection = KEY_USER_ID + " =?" + " AND " + KEY_MOVIE_ID + "=?";
-        String[] selectionArgs = {String.valueOf(idUser), String.valueOf(idMovie)};
+        String[] selectionArgs = {String.valueOf(idUser), idMovie};
         Cursor cursor = db.query(SEEN_TABLE, null, selection, selectionArgs,null,null,null);
 
         if (cursor.getCount() > 0)
@@ -408,10 +408,9 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_POPSCORE, review.getPopScore().getId());
             values.put(KEY_LIKES, review.getLikes());
 
-            db.update(MOVIES_TABLE,
-                    values,
-                    KEY_USER_ID + "=?" + " AND " + KEY_MOVIE_ID + "=?",
-                    new String[]{String.valueOf(review.getUser().getIdUser()), String.valueOf(review.getMovie().getId())});
+            String selection = KEY_USER_ID + " =?" + " AND " + KEY_MOVIE_ID + "=?";
+            String[] selectionArgs = new String[]{String.valueOf(review.getUser().getIdUser()), review.getMovie().getId()};
+            db.update(SEEN_TABLE, values, selection, selectionArgs);
 
             db.close();
             return true;

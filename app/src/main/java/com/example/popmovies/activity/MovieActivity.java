@@ -115,7 +115,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             @Override
             public void onClick(View view) {
                 if(!movie.isSeen()){
-                    showReviewForm();
+                    showReviewForm(null);
                 }else {
                     // TODO richiesta server eliminazione review e quindi eseguire le operazioni in locale dopo la risposta del server
                     movie.setSeen(false);
@@ -272,7 +272,12 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
         if(myReview != null){
             myReviewLyt.setVisibility(View.VISIBLE);
-
+            myReviewLyt.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    showReviewForm(myReview);
+                }
+            });
             ((TextView)myReviewLyt.findViewById(R.id.myReview)).setText(myReview.getReview());
             ((ImageView)myReviewLyt.findViewById(R.id.myPopScore)).setImageDrawable(ResourseManager.getPopScoreImage(myReview.getPopScore(), getApplicationContext()));
         }
@@ -310,8 +315,14 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         }
     }
 
-    private void showReviewForm(){
-        ReviewDialogFragment reviewDialog = new ReviewDialogFragment();
+    private void showReviewForm(ReviewItem review){
+        ReviewDialogFragment reviewDialog;
+
+        if(review != null)
+            reviewDialog = new ReviewDialogFragment(review);
+        else
+            reviewDialog = new ReviewDialogFragment();
+
         reviewDialog.show(getSupportFragmentManager(),"ReviewDialog");
     }
 
@@ -331,8 +342,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
                                             movie,
                                             ((EditText)dialog.getDialog().findViewById(R.id.reviewEdit)).getText().toString(),
-                                            ((ReviewDialogFragment)dialog).getPopScore(),
-                                            0);
+                                            ((ReviewDialogFragment)dialog).getReview().getPopScore(),
+                                            ((ReviewDialogFragment)dialog).getReview().getLikes());
         sendReview(myReview);
     }
 
@@ -344,13 +355,17 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private void sendReview(ReviewItem review){
 
         //TODO inviare review al server ed eseguire le operazioni in locale dopo la risposta del server
-        movie.setSeen(true);
-        db.addReview(myReview);
 
         if(movie.isInWatchList()) {
             movie.setInWatchList(false);
             db.removeFromWatchList(pref.loggedUser(), movie.getId());
         }
+
+        if(db.isMovieSeen(pref.loggedUser(), movie.getId()))
+            db.updateReview(myReview);
+        else
+            db.addReview(myReview);
+        movie.setSeen(true);
 
         showMovieDetails(movie);
         showReviews();

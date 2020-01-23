@@ -6,6 +6,7 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -19,8 +20,8 @@ import com.example.popmovies.model.ReviewItem;
 public class ReviewDialogFragment extends DialogFragment {
 
     private LinearLayout score1Btn, score2Btn, score3Btn, score4Btn;
-    private ReviewItem.PopScore popScore = ReviewItem.PopScore.NONE;
     private float alpha = 0.4f;
+    private ReviewItem review = new ReviewItem();
 
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
@@ -49,6 +50,11 @@ public class ReviewDialogFragment extends DialogFragment {
         return d;
     }
 
+    public ReviewDialogFragment(){}
+
+    public ReviewDialogFragment(ReviewItem reviewItem){
+        this.review = reviewItem;
+    }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -62,51 +68,79 @@ public class ReviewDialogFragment extends DialogFragment {
         score1Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                score1Btn.setAlpha(1);
-                score2Btn.setAlpha(alpha);
-                score3Btn.setAlpha(alpha);
-                score4Btn.setAlpha(alpha);
-                popScore = ReviewItem.PopScore.AWFUL;
+                review.setPopScore(ReviewItem.PopScore.AWFUL);
+                setPopScoreAlpha(review.getPopScore());
             }
         });
 
         score2Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                score1Btn.setAlpha(alpha);
-                score2Btn.setAlpha(1f);
-                score3Btn.setAlpha(alpha);
-                score4Btn.setAlpha(alpha);
-                popScore = ReviewItem.PopScore.MEH;
+                review.setPopScore(ReviewItem.PopScore.MEH);
+                setPopScoreAlpha(review.getPopScore());
             }
         });
 
         score3Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                score1Btn.setAlpha(alpha);
-                score2Btn.setAlpha(alpha);
-                score3Btn.setAlpha(1f);
-                score4Btn.setAlpha(alpha);
-                popScore = ReviewItem.PopScore.GOOD;
+                review.setPopScore(ReviewItem.PopScore.GOOD);
+                setPopScoreAlpha(review.getPopScore());
             }
         });
 
         score4Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                review.setPopScore(ReviewItem.PopScore.BEAUTIFUL);
+                setPopScoreAlpha(review.getPopScore());
+            }
+        });
+
+        if(review != null) {
+            setPopScoreAlpha(review.getPopScore());
+            ((EditText) view.findViewById(R.id.reviewEdit)).setText(review.getReview());
+        }
+    }
+
+    private void setPopScoreAlpha(ReviewItem.PopScore score){
+        switch (score){
+            case AWFUL:
+                score1Btn.setAlpha(1);
+                score2Btn.setAlpha(alpha);
+                score3Btn.setAlpha(alpha);
+                score4Btn.setAlpha(alpha);
+                break;
+            case MEH:
+                score1Btn.setAlpha(alpha);
+                score2Btn.setAlpha(1f);
+                score3Btn.setAlpha(alpha);
+                score4Btn.setAlpha(alpha);
+                break;
+            case GOOD:
+                score1Btn.setAlpha(alpha);
+                score2Btn.setAlpha(alpha);
+                score3Btn.setAlpha(1f);
+                score4Btn.setAlpha(alpha);
+                break;
+            case BEAUTIFUL:
                 score1Btn.setAlpha(alpha);
                 score2Btn.setAlpha(alpha);
                 score3Btn.setAlpha(alpha);
                 score4Btn.setAlpha(1f);
-                popScore = ReviewItem.PopScore.BEAUTIFUL;
-            }
-        });
-
+                break;
+            default:
+                score1Btn.setAlpha(alpha);
+                score2Btn.setAlpha(alpha);
+                score3Btn.setAlpha(alpha);
+                score4Btn.setAlpha(alpha);
+                break;
+        }
+        return;
     }
 
-    public ReviewItem.PopScore getPopScore(){
-        return popScore;
+    public ReviewItem getReview(){
+        return review;
     }
 
     /* The activity that creates an instance of this dialog fragment must

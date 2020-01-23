@@ -28,8 +28,8 @@ public class ReviewItem extends FeedItem {
     private UserItem user;
     private MovieItem movie;
     private String review;
-    private PopScore popScore;
-    private int likes;
+    private PopScore popScore = PopScore.NONE;
+    private int likes = 0;
 
     public ReviewItem(){}
 
