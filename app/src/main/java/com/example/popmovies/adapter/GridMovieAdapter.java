@@ -54,15 +54,14 @@ public class GridMovieAdapter extends BaseAdapter {
         ServerManager.getImage(movie.getPosterUrl(), poster, R.drawable.tomatoes);
 
         if(movie.isInWatchList())
-            movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_playlist_add_black_24dp));
+            movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
 
         if(movie.isSeen()) {
             if (movie.getPopScore() != ReviewItem.PopScore.NONE)
                 movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getPopScore(), context));
             else
-                movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_visibility_black_24dp));
+                movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
         }
-
 
         return view;
     }

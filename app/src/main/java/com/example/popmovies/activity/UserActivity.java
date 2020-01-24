@@ -94,7 +94,7 @@ public class UserActivity extends AppCompatActivity {
         followBtn.setVisibility(View.VISIBLE);
 
         if(!following) {
-            followBtn.setBackgroundColor(ContextCompat.getColor(getApplicationContext(),R.color.colorPrimary));
+            followBtn.setBackgroundColor(getResources().getColor(R.color.colorAccent));
             followBtn.setTextColor(Color.WHITE);
             followBtn.setText("Follow");
         }

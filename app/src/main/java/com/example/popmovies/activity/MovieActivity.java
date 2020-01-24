@@ -266,19 +266,19 @@ try {
         metaRating.setText(String.valueOf(movie.getMetacritic()));
 
         if(movie.isInWatchList()) {
-            watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_playlist_add_blue_24dp));
+            watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
             ((TextView)findViewById(R.id.watchListTxt)).setText(getString(R.string.in_watchlist));
         }else {
-            watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_playlist_add_black_24dp));
+            watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_watchlist_add_black_24dp));
             ((TextView)findViewById(R.id.watchListTxt)).setText(getString(R.string.add_to_watchlist));
         }
 
         if(movie.isSeen()) {
             ((TextView)findViewById(R.id.seenTxt)).setText(getString(R.string.seen));
-            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_visibility_green_24dp));
+            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
         }else {
             ((TextView)findViewById(R.id.seenTxt)).setText(getString(R.string.not_seen));
-            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_visibility_off_black_24dp));
+            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_seen_not_black_24dp));
         }
 
         castAdapter.notifyDataSetChanged();
@@ -333,8 +333,8 @@ try {
                 bestLikesTxt.setText(String.valueOf(bestReview.getLikes()));
 
                 if(bestReview.isMyLike()){
-                    bestLikesTxt.setTextColor(Color.BLUE);
-                    bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_blue_24dp));
+                    bestLikesTxt.setTextColor(getResources().getColor(R.color.colorAccent));
+                    bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_colored_24dp));
                 }else {
                     bestLikesTxt.setTextColor(Color.BLACK);
                     bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
@@ -380,8 +380,8 @@ try {
                 worstLikesTxt.setText(String.valueOf(worstReview.getLikes()));
 
                 if(worstReview.isMyLike()){
-                    worstLikesTxt.setTextColor(Color.BLUE);
-                    worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_blue_24dp));
+                    worstLikesTxt.setTextColor(getResources().getColor(R.color.colorAccent));
+                    worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_colored_24dp));
                 }else {
                     worstLikesTxt.setTextColor(Color.BLACK);
                     worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));

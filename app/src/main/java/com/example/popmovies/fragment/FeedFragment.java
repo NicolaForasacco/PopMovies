@@ -35,7 +35,7 @@ import java.util.ArrayList;
 /**
  * A simple {@link Fragment} subclass.
  */
-public class FeedFragment extends Fragment {
+public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListener{
 
     private RecyclerView feedList;
     private ArrayList<FeedItem> feedItems = new ArrayList<FeedItem>();
@@ -64,7 +64,7 @@ public class FeedFragment extends Fragment {
 
         refreshLayout = getView().findViewById(R.id.refreshLayout);
 
-        feedAdapter = new FeedAdapter(feedItems);
+        feedAdapter = new FeedAdapter(feedItems, this);
         feedList.setAdapter(feedAdapter);
 
         refreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
@@ -130,5 +130,24 @@ public class FeedFragment extends Fragment {
         items.add(new AddToWatchListFeedItem(silvio, film4));
 
         return  items;
+    }
+
+    @Override
+    public void onClick(View view, int position) {
+        ReviewItem review = (ReviewItem) feedAdapter.getItems().get(position);
+
+        if(review.isMyLike()){
+            //tolgo il like dalla review
+            review.setLikes(review.getLikes() - 1);
+            review.setMyLike(false);
+        }else{
+            //metto il like alla review
+            review.setLikes(review.getLikes() + 1);
+            review.setMyLike(true);
+        }
+
+        //TODO inviare like messo tolto al server
+        feedAdapter.notifyDataSetChanged();
+
     }
 }
