@@ -1,0 +1,142 @@
+package com.example.popmovies.adapter;
+
+import android.content.Context;
+import android.graphics.Color;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.popmovies.R;
+import com.example.popmovies.model.ReviewItem;
+import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.ResourseManager;
+import com.example.popmovies.utils.ServerManager;
+
+import java.util.ArrayList;
+
+public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+    private final LikeClickListener likeListener;
+    private ArrayList<ReviewItem> items = new ArrayList<ReviewItem>();
+
+    @Override
+    public int getItemViewType(int position) {
+        return super.getItemViewType(position);
+    }
+
+    // Provide a reference to the views for each data item
+    // Complex data items may need more than one view per item, and
+    // you provide access to all the views for a data item in a view holder
+    public interface LikeClickListener {
+
+        void onClick(View view, int position);
+    }
+
+    public static class NewReviewViewHolder extends RecyclerView.ViewHolder {
+
+        private final LinearLayout likeLyt;
+        // each data item is just a string in this case
+        public TextView user1, reviewTxt, likeTxt;
+        public ImageView popScore, userImage, likeImg;
+
+        private Context context;
+        private LikeClickListener likeListener;
+
+        public NewReviewViewHolder(View v, Context context, LikeClickListener listener) {
+            super(v);
+
+            user1 = v.findViewById(R.id.userName);
+            reviewTxt = v.findViewById(R.id.reviewTxt);
+            popScore = v.findViewById(R.id.popScore);
+            userImage = v.findViewById(R.id.userImage);
+            likeLyt = v.findViewById(R.id.likesLyt);
+            likeTxt = v.findViewById(R.id.likesTxt);
+            likeImg = v.findViewById(R.id.likesImg);
+
+            this.likeListener = listener;
+            this.context = context;
+        }
+
+        public void setDetails(final ReviewItem review){
+
+            user1.setText(review.getUser().getName());
+            reviewTxt.setText(review.getReview());
+
+            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.tomatoes);
+
+            popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(), context));
+
+            View.OnClickListener userClick = new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    App.openUserActivity((review).getUser());
+                }
+            };
+
+            user1.setOnClickListener(userClick);
+            userImage.setOnClickListener(userClick);
+
+            likeLyt.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    likeListener.onClick(view, getAdapterPosition());
+                }
+            });
+
+            if(review.getLikes() > 0) {
+                likeTxt.setVisibility(View.VISIBLE);
+                likeTxt.setText(String.valueOf(review.getLikes()));
+
+                if(review.isMyLike()){
+                    likeTxt.setTextColor(context.getResources().getColor(R.color.colorAccent));
+                    likeImg.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_thumb_up_colored_24dp));
+                }else {
+                    likeTxt.setTextColor(Color.BLACK);
+                    likeImg.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
+                }
+            }else {
+                likeTxt.setTextColor(Color.BLACK);
+                likeImg.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
+                likeTxt.setVisibility(View.GONE);
+            }
+        }
+    }
+
+
+    public ListReviewAdapter(ArrayList<ReviewItem> items, LikeClickListener listener) {
+        this.items = items;
+        this.likeListener = listener;
+    }
+
+    // Create new views (invoked by the layout manager)
+    @Override
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent,
+                                                      int viewType) {
+        View view;
+        RecyclerView.ViewHolder viewHolder;
+        view = LayoutInflater.from(parent.getContext()).inflate(R.layout.review_nomovie_layout, parent, false);
+        viewHolder = new NewReviewViewHolder(view, parent.getContext(), likeListener);
+
+        return  viewHolder;
+    }
+    @Override
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int position) {
+        ((NewReviewViewHolder) viewHolder).setDetails(items.get(position));
+    }
+
+    // Return the size of your dataset (invoked by the layout manager)
+    @Override
+    public int getItemCount() {
+        return items.size();
+    }
+
+    public ArrayList<ReviewItem> getItems() {
+        return items;
+    }
+}
+

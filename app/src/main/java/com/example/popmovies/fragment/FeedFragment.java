@@ -148,6 +148,5 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
 
         //TODO inviare like messo tolto al server
         feedAdapter.notifyDataSetChanged();
-
     }
 }

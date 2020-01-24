@@ -5,6 +5,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.DialogFragment;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
@@ -130,18 +131,19 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         showMovieDetails(movie);
         showReviews();
 
-        JSONObject response = new JSONObject();
-try {
+        {
+            //TODO da togliere per il reale funzionamento
+            JSONObject response = new JSONObject();
+            try {
+                response = new JSONObject(getResources().getString(R.string.test));
+            } catch (JSONException e) {
+            }
+            movie = parseJsonToMovie(response);
+            showMovieDetails(movie);
 
-
-     response = new JSONObject(getResources().getString(R.string.test));
-}catch(JSONException e){}
-        movie = parseJsonToMovie(response);
-        showMovieDetails(movie);
-
-        parseReviews(response);
-        showReviews();
-
+            parseReviews(response);
+            showReviews();
+        }
         //getMovieDetailsFromServer(movie.getId());
     }
 
@@ -243,6 +245,20 @@ try {
 
                 worstReview.setMyLike(worstReviewObject.getBoolean("myLike"));
             }
+
+            if(movie.getPopScore() != ReviewItem.PopScore.NONE) {
+                findViewById(R.id.allReviewBtn).setVisibility(View.VISIBLE);
+                findViewById(R.id.allReviewBtn).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        Intent intent = new Intent(getApplicationContext(), ReviewsActivity.class);
+                        intent.putExtra("movie", movie);
+                        startActivity(intent);
+                    }
+                });
+            }else
+                findViewById(R.id.allReviewBtn).setVisibility(View.GONE);
+
         }catch (JSONException e){}
 
         return;
@@ -308,7 +324,7 @@ try {
             ((TextView)bestReviewLyt.findViewById(R.id.reviewBest)).setText(bestReview.getReview());
             ((ImageView)bestReviewLyt.findViewById(R.id.popScoreBest)).setImageDrawable(ResourseManager.getPopScoreImage(bestReview.getPopScore(),getApplicationContext()));
 
-            bestReviewLyt.findViewById(R.id.bestReviewLyt).setOnClickListener(new View.OnClickListener() {
+            bestReviewLyt.findViewById(R.id.bestLikesLyt).setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     if(bestReview.isMyLike()){
