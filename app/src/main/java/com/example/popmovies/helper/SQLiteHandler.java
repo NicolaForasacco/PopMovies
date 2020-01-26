@@ -143,17 +143,17 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return true;
     }
 
-    public boolean addUser(int idUsers, String name, String email) {
+    public boolean addUser(UserItem user) {
 
         SQLiteDatabase db = getWritableDatabase();
 
-        if(!UserExist(email)) {
+        if(!UserExist(user.getEmail())) {
 
             ContentValues values = new ContentValues();
 
-            values.put(KEY_USER_ID, idUsers);
-            values.put(KEY_EMAIL, email);
-            values.put(KEY_NAME, name);
+            values.put(KEY_USER_ID, user.getIdUser());
+            values.put(KEY_EMAIL, user.getEmail());
+            values.put(KEY_NAME, user.getName());
 
             db.insert(USERS_TABLE,null, values);
             db.close();

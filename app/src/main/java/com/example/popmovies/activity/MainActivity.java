@@ -10,7 +10,9 @@ import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.DbBitmapUtility;
 import com.example.popmovies.utils.LoginManager;
+import com.example.popmovies.utils.ServerManager;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 
@@ -29,6 +31,8 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.viewpager.widget.ViewPager;
 
 import android.view.Menu;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
@@ -61,7 +65,13 @@ public class MainActivity extends AppCompatActivity {
 
         if(!pref.isLoggedIn()){
             pref.setLogin(1,true);
-            db.addUser(1,"nico","user@example.com");
+            UserItem user = new UserItem();
+
+            user.setIdUser(1);
+            user.setName("nico");
+            user.setEmail("user@example.com");
+
+            db.addUser(user);
 
             db.addMovie(new MovieItem("1","Film1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1",null));
             db.addMovie(new MovieItem("2","FIlm2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2",null));
@@ -120,6 +130,13 @@ public class MainActivity extends AppCompatActivity {
 
             }
         });
+
+        ((TextView)navigationView.getHeaderView(0).findViewById(R.id.userNameNav)).setText(user.getName());
+
+        if(user.getImage()!= null)
+            ((ImageView)navigationView.getHeaderView(0).findViewById(R.id.userImageNav)).setImageBitmap(DbBitmapUtility.getImage(user.getImage()));
+        else if(user.getImageUrl() != null)
+            ServerManager.getImage(user.getImageUrl(),(ImageView)navigationView.getHeaderView(0).findViewById(R.id.userImageNav),R.drawable.tomatoes);
 
         ViewPager viewPager = findViewById(R.id.viewPager);
 

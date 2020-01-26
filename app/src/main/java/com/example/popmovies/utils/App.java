@@ -9,6 +9,8 @@ import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
 
+import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
+
 public class App extends Application {
     private static App mInstance;
 
@@ -28,12 +30,14 @@ public class App extends Application {
 
     public static void openUserActivity(UserItem user){
         Intent intent = new Intent(mInstance, UserActivity.class);
+        intent.setFlags(FLAG_ACTIVITY_NEW_TASK);
         intent.putExtra("user", user);
         mInstance.startActivity(intent);
     }
 
     public static void openMovieActivity(MovieItem movie){
         Intent intent = new Intent(mInstance, MovieActivity.class);
+        intent.setFlags(FLAG_ACTIVITY_NEW_TASK);
         intent.putExtra("movie", movie);
         mInstance.startActivity(intent);
     }
