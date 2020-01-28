@@ -116,7 +116,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         return false;
     }
 
-    private void doSearch(String query){
+    private void doSearch(final String query){
 
         ServerManager.search(query, 1, new Response.Listener<JSONObject>() {
             @Override
@@ -130,10 +130,10 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
                     progressBar.setVisibility(View.GONE);
 
-                    movieSearchFragment.showMovie(movies);
+                    movieSearchFragment.showMovie(movies, query, response.getInt("total_pages"));
                     // userSearchFragment.showUsers(users);
                 } catch (JSONException e) {
-                    Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
                 }
             }
         }, new Response.ErrorListener() {
