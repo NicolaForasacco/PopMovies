@@ -48,7 +48,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     protected void onStart() {
         super.onStart();
 
-        //if (LoginManager.logged())
+        if (LoginManager.logged())
             next();
 
         boolean logged = LoginManager.googleLogged();

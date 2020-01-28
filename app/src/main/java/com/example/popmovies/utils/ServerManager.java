@@ -24,12 +24,15 @@ public class ServerManager {
 
     private final static String BASE_URL = App.getContext().getString(R.string.server);
 
+    private static RequestQueue mRequestQueue;
+
     public static void movies(String id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
         jsonRequest(BASE_URL + "/movies/" + id, success, error);
     }
 
     public static void search(String query, int page, Response.Listener<JSONObject> success, Response.ErrorListener error) {
         String url = BASE_URL + "/search/" + query + '/' + page;
+        cleanSearches();
         jsonRequest(url, success, error);
     }
 
@@ -39,15 +42,32 @@ public class ServerManager {
     }
 
     private static void jsonRequest(String url, Response.Listener<JSONObject> success, Response.ErrorListener error) {
-        // RequestQueue requestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
-        RequestQueue requestQueue = Volley.newRequestQueue(App.getContext());
         JsonObjectRequest request = new JsonObjectRequest(url, null, success, error) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 return LoginManager.getHeaders();
             }
         };
-        requestQueue.add(request);
+        getRequestQueue().add(request);
+    }
+
+    private static RequestQueue getRequestQueue() {
+        if (mRequestQueue == null) {
+            // mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
+            mRequestQueue = Volley.newRequestQueue(App.getContext());
+        }
+        return mRequestQueue;
+    }
+
+    // Non sono sicuro funzioni come voglio io ahahaahaha
+    private static void cleanSearches() {
+        getRequestQueue().cancelAll(new RequestQueue.RequestFilter() {
+            @Override
+            public boolean apply(Request<?> request) {
+                boolean res = request.getUrl().contains("/search/");
+                return res;
+            }
+        });
     }
 
 }

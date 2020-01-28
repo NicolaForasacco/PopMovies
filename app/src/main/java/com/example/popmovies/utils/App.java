@@ -39,6 +39,7 @@ public class App extends Application {
         Intent intent = new Intent(mInstance, MovieActivity.class);
         intent.setFlags(FLAG_ACTIVITY_NEW_TASK);
         intent.putExtra("movie", movie);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         mInstance.startActivity(intent);
     }
 }

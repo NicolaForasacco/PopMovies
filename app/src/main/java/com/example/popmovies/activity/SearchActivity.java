@@ -10,6 +10,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.SearchView;
+import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -22,9 +23,13 @@ import com.example.popmovies.fragment.UserSearchFragment;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.tabs.TabLayout;
 
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -58,6 +63,8 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         movieSearchFragment = (MovieSearchFragment) adapter.getItem(0);
         userSearchFragment = (UserSearchFragment) adapter.getItem(1);
         progressBar = findViewById(R.id.progress);
+
+        // TODO: [FEATURE] Mostrare le ricerche recenti magari?
     }
 
     @Override
@@ -109,80 +116,41 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         return false;
     }
 
-    // TODO: da definire la stringa di richiesta al server
     private void doSearch(String query){
 
-        String url = "https://jsonplaceholder.typicode.com/todos/1";
+        ServerManager.search(query, 1, new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+                    movies.clear();
+                    movies.addAll(parseMovieListFromJson(response.getJSONArray("results")));
 
-        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest
-                (Request.Method.GET, url, null, new Response.Listener<JSONObject>() {
+                    // users.clear();
+                    // users.addAll(parseUserListFromJson(response));
 
-                    @Override
-                    public void onResponse(JSONObject response) {
+                    progressBar.setVisibility(View.GONE);
 
-                        movies.clear();
-                        movies.addAll(parseMovieListFromJson(response));
-
-                        users.clear();
-                        users.addAll(parseUserListFromJson(response));
-
-                        progressBar.setVisibility(View.GONE);
-
-                        movieSearchFragment.showMovie(movies);
-                        userSearchFragment.showUsers(users);
-                    }
-                }, new Response.ErrorListener() {
-
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        // TODO: Handle error
-                    }
-                });
-
-        RequestController.getInstance(this).addToRequestQueue(jsonObjectRequest);
+                    movieSearchFragment.showMovie(movies);
+                    // userSearchFragment.showUsers(users);
+                } catch (JSONException e) {
+                    Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
 
-    private ArrayList<MovieItem> parseMovieListFromJson(JSONObject response){
-
-        // TODO: parser da fare
+    private ArrayList<MovieItem> parseMovieListFromJson(JSONArray moviesArray) throws JSONException {
 
         ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
-        MovieItem movie1 = new MovieItem("1",
-                "Movie1",
-                "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",
-                "director1",
-                null);
 
-        MovieItem movie2 = new MovieItem("1",
-                "Movie2",
-                "https://cdn11.bigcommerce.com/s-ydriczk/images/stencil/1280x1280/products/88314/91406/Blade-Runner-2049-Final-Style-Poster-buy-original-movie-posters-at-starstills__83407.1519904794.jpg",
-                "director1",
-                null);
-
-        MovieItem movie3 = new MovieItem("1",
-                "Movie3",
-                "https://cdn11.bigcommerce.com/s-ydriczk/images/stencil/1280x1280/products/88314/91406/Blade-Runner-2049-Final-Style-Poster-buy-original-movie-posters-at-starstills__83407.1519904794.jpg",
-                "director1",
-                null);
-
-        MovieItem movie4 = new MovieItem("1",
-                "Movie4",
-                "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",
-                "director1",
-                null);
-
-        movie4.setSeen(true);
-
-        movie2.setInWatchList(true);
-
-        movie3.setPopScore(ReviewItem.PopScore.MEH);
-        movie3.setSeen(true);
-
-        movies.add(movie1);
-        movies.add(movie2);
-        movies.add(movie3);
-        movies.add(movie4);
+        for (int i = 0; i < moviesArray.length(); i++)
+            movies.add(new MovieItem(moviesArray.getJSONObject(i)));
 
         return movies;
     }
