@@ -128,23 +128,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             }
         });
 
-        showMovieDetails(movie);
-        showReviews();
-
-        {
-            //TODO da togliere per il reale funzionamento
-            JSONObject response = new JSONObject();
-            try {
-                response = new JSONObject(getResources().getString(R.string.test));
-            } catch (JSONException e) {
-            }
-            movie = parseJsonToMovie(response);
-            showMovieDetails(movie);
-
-            parseReviews(response);
-            showReviews();
-        }
-        //getMovieDetailsFromServer(movie.getId());
+        getMovieDetailsFromServer(movie.getId()); // TODO: bruttino visto che ci dovrebbe arrivare attraverso l'intent
     }
 
     private void getMovieDetailsFromServer(final String movieId){

@@ -5,10 +5,16 @@ import android.content.Intent;
 
 import com.example.popmovies.R;
 import com.facebook.AccessToken;
+import com.google.android.gms.auth.api.Auth;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInApi;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.GoogleSignInResult;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.common.api.OptionalPendingResult;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -43,6 +49,10 @@ public class LoginManager {
 
     private static Map<String, String> googleHeaders() {
         GoogleSignInAccount googleSIA = GoogleSignIn.getLastSignedInAccount(App.getContext());
+
+        if (googleSIA.isExpired())
+            refreshGoogleToken();
+
         Map<String, String> params = new HashMap<String, String>();
         params.put("idtoken", googleSIA.getIdToken());
         return params;
@@ -95,6 +105,17 @@ public class LoginManager {
     private static void fbLogout() {
         com.facebook.login.LoginManager manager = com.facebook.login.LoginManager.getInstance();
         manager.logOut();
+    }
+
+    private static void refreshGoogleToken() {
+        GoogleApiClient googleApiClient = new GoogleApiClient.Builder(App.getContext())
+                .addApi(Auth.GOOGLE_SIGN_IN_API, mGoogleSignInOptions)
+                .build();
+        ConnectionResult result = googleApiClient.blockingConnect();
+        OptionalPendingResult<GoogleSignInResult> res = Auth.GoogleSignInApi.silentSignIn(googleApiClient);
+        res.await();
+        if (res.isDone())
+            res.get();
     }
 
     // Codice usato per ottenere le informazioni dell'utente da facebook
