@@ -69,7 +69,7 @@ public class UserActivity extends AppCompatActivity {
 
             //mostra il bottone segui o segui già
             userName.setText(user.getName());
-            ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.tomatoes);
+            ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.avatar_placeholder);
 
             //TODO ricevere dati dal server sull'utente corrente
 

@@ -136,7 +136,7 @@ public class MainActivity extends AppCompatActivity {
         if(user.getImage()!= null)
             ((ImageView)navigationView.getHeaderView(0).findViewById(R.id.userImageNav)).setImageBitmap(DbBitmapUtility.getImage(user.getImage()));
         else if(user.getImageUrl() != null)
-            ServerManager.getImage(user.getImageUrl(),(ImageView)navigationView.getHeaderView(0).findViewById(R.id.userImageNav),R.drawable.tomatoes);
+            ServerManager.getImage(user.getImageUrl(),(ImageView)navigationView.getHeaderView(0).findViewById(R.id.userImageNav),R.drawable.avatar_placeholder);
 
         ViewPager viewPager = findViewById(R.id.viewPager);
 

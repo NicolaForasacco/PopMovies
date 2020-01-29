@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
@@ -242,13 +243,15 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             }else
                 findViewById(R.id.allReviewBtn).setVisibility(View.GONE);
 
-        }catch (JSONException e){}
+        }catch (JSONException e){
+            Log.e("Error", e.getMessage());
+        }
 
         return;
     }
 
     private void showMovieDetails(MovieItem movie){
-        ServerManager.getImage(movie.getPosterUrl(),posterImageView,R.drawable.tomatoes);
+        ServerManager.getImage(movie.getPosterUrl(), posterImageView, R.drawable.poster_placeholder);
 
         movieText.setText(movie.getTitle());
 
@@ -301,7 +304,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         if(bestReview != null){
             bestReviewLyt.setVisibility(View.VISIBLE);
 
-            ServerManager.getImage(bestReview.getUser().getImageUrl(),(ImageView)bestReviewLyt.findViewById(R.id.userImageBest), R.drawable.tomatoes);
+            ServerManager.getImage(bestReview.getUser().getImageUrl(),(ImageView)bestReviewLyt.findViewById(R.id.userImageBest), R.drawable.avatar_placeholder);
 
             ((TextView)bestReviewLyt.findViewById(R.id.userNameBest)).setText(bestReview.getUser().getName());
             ((TextView)bestReviewLyt.findViewById(R.id.reviewBest)).setText(bestReview.getReview());
@@ -348,7 +351,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         if(worstReview != null){
             worstReviewLyt.setVisibility(View.VISIBLE);
 
-            ServerManager.getImage(worstReview.getUser().getImageUrl(),(ImageView)worstReviewLyt.findViewById(R.id.userImageWorst), R.drawable.tomatoes);
+            ServerManager.getImage(worstReview.getUser().getImageUrl(),(ImageView)worstReviewLyt.findViewById(R.id.userImageWorst), R.drawable.avatar_placeholder);
 
             ((TextView)worstReviewLyt.findViewById(R.id.userNameWorst)).setText(worstReview.getUser().getName());
             ((TextView)worstReviewLyt.findViewById(R.id.reviewWorst)).setText(worstReview.getReview());

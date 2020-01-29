@@ -51,7 +51,7 @@ public class GridMovieAdapter extends BaseAdapter {
         ImageView poster = view.findViewById(R.id.moviePoster);
         ImageView movieStatus = view.findViewById(R.id.movieStatus);
 
-        ServerManager.getImage(movie.getPosterUrl(), poster, R.drawable.tomatoes);
+        ServerManager.getImage(movie.getPosterUrl(), poster, R.drawable.poster_placeholder);
 
         if(movie.isInWatchList())
             movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));

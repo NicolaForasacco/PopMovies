@@ -13,14 +13,13 @@
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
 
     <de.hdodenhof.circleimageview.CircleImageView
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/userImageNav"
         android:layout_width="80dp"
         android:layout_height="80dp"
-        android:src="@drawable/tomatoes"
         android:paddingTop="@dimen/nav_header_vertical_spacing"
-        app:civ_border_width="0dp"
-        app:civ_border_color="#FFFFFF"/>
+        android:src="@drawable/avatar_placeholder"
+        app:civ_border_color="#FFFFFF"
+        app:civ_border_width="0dp" />
 
     <TextView
         android:id="@+id/userNameNav"

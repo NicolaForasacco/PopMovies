@@ -36,7 +36,7 @@ public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         public void setDetails(final CastItem item){
 
             name.setText(item.getName());
-            ServerManager.getImage(item.getImgUrl(), image, R.drawable.tomatoes);
+            ServerManager.getImage(item.getImgUrl(), image, R.drawable.avatar_placeholder);
         }
     }
 

@@ -50,7 +50,7 @@ public class GridUserAdapter extends BaseAdapter {
         ImageView image = view.findViewById(R.id.userImage);
 
         name.setText(user.getName());
-        ServerManager.getImage(user.getImageUrl(),image,R.drawable.tomatoes);
+        ServerManager.getImage(user.getImageUrl(),image,R.drawable.avatar_placeholder);
 
         return view;
     }

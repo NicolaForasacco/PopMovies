@@ -65,7 +65,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             user1.setText(((FollowFeedItem)item).getUserFollowing().getName());
             user2.setText(((FollowFeedItem)item).getUserFollowed().getName());
 
-            ServerManager.getImage(((FollowFeedItem)item).getUserFollowing().getImageUrl(), user1Image, R.drawable.tomatoes);
+            ServerManager.getImage(((FollowFeedItem)item).getUserFollowing().getImageUrl(), user1Image, R.drawable.avatar_placeholder);
 
             View.OnClickListener userFollowingClick = new View.OnClickListener() {
                 @Override
@@ -126,8 +126,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             movietitle.setText(review.getMovie().getTitle());
             reviewTxt.setText(review.getReview());
 
-            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.tomatoes);
-            ServerManager.getImage(review.getMovie().getPosterUrl(), poster, R.drawable.tomatoes);
+            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.avatar_placeholder);
+            ServerManager.getImage(review.getMovie().getPosterUrl(), poster, R.drawable.poster_placeholder);
 
             popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(), context));
 
@@ -204,8 +204,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             movietitle.setText(review.getMovieItem().getTitle());
             plotTxt.setText(review.getMovieItem().getPlot());
 
-            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.tomatoes);
-            ServerManager.getImage(review.getMovieItem().getPosterUrl(), poster, R.drawable.tomatoes);
+            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.avatar_placeholder);
+            ServerManager.getImage(review.getMovieItem().getPosterUrl(), poster, R.drawable.poster_placeholder);
 
             View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override

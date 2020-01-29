@@ -67,7 +67,7 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
             user1.setText(review.getUser().getName());
             reviewTxt.setText(review.getReview());
 
-            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.tomatoes);
+            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.avatar_placeholder);
 
             popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(), context));
 

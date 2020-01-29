@@ -66,7 +66,7 @@ public class ListMovieAdapter extends BaseAdapter {
         if(movie.getPoster()!= null)
             poster.setImageBitmap(DbBitmapUtility.getImage(movie.getPoster()));
         else
-            ServerManager.getImage(movie.getPosterUrl(), poster, R.drawable.tomatoes);
+            ServerManager.getImage(movie.getPosterUrl(), poster, R.drawable.poster_placeholder);
 
         return view;
     }
