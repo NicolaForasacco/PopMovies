@@ -31,7 +31,7 @@ public class ServerManager {
     }
 
     public static void search(String query, int page, Response.Listener<JSONObject> success, Response.ErrorListener error) {
-        String url = BASE_URL + "/search/" + query + '/' + page;
+        String url = BASE_URL + "/movies/search/" + query + '/' + page;
         cleanSearches();
         jsonRequest(url, success, error);
     }
@@ -64,7 +64,7 @@ public class ServerManager {
         getRequestQueue().cancelAll(new RequestQueue.RequestFilter() {
             @Override
             public boolean apply(Request<?> request) {
-                boolean res = request.getUrl().contains("/search/");
+                boolean res = request.getUrl().contains("/movies/search/");
                 return res;
             }
         });

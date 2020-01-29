@@ -133,8 +133,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
     private void getMovieDetailsFromServer(final String movieId){
 
-        // TODO andrebbe movieId ovviamente
-        ServerManager.movies("tt2278388", new Response.Listener<JSONObject>() {
+        ServerManager.movies(movieId, new Response.Listener<JSONObject>() {
 
             @Override
             public void onResponse(JSONObject response) {
