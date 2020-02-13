@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
 
         RobePerTestareTuttoDaCommentareModificarePerFareCoseCiaooo();
 
-        if(!pref.isLoggedIn()){
+        if(!LoginManager.logged()){
             startActivity(new Intent(getApplicationContext(), LoginActivity.class));
             finish();
         }

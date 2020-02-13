@@ -3,6 +3,9 @@ package com.example.popmovies.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 public class UserItem implements Parcelable {
 
     private int idUser;
@@ -26,6 +29,14 @@ public class UserItem implements Parcelable {
         this.name = in.readString();
         this.imageUrl = in.readString();
         this.email = in.readString();
+    }
+
+
+    public UserItem(JSONObject json) throws JSONException {
+        this.idUser = json.getInt("id");
+        this.name = json.getString("name");
+        this.imageUrl = json.getString("avatar");
+        this.email = json.has("email") ? json.getString("email") : "";
     }
 
     public UserItem(){}

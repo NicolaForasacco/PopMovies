@@ -93,7 +93,7 @@ public class MovieSearchFragment extends Fragment implements AdapterView.OnItemC
             isLoading = true;
             if (hasMorePages && !isRefreshing) {
                 isRefreshing = true;
-                ServerManager.search(query, nextPage, new Response.Listener<JSONObject>() {
+                ServerManager.searchMovies(query, nextPage, new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
                         try {

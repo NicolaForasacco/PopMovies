@@ -12,19 +12,15 @@ import android.view.View;
 import android.widget.SearchView;
 import android.widget.Toast;
 
-import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.SearchFragmentAdapter;
 import com.example.popmovies.fragment.MovieSearchFragment;
 import com.example.popmovies.fragment.UserSearchFragment;
 import com.example.popmovies.model.MovieItem;
-import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.RequestController;
 import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.tabs.TabLayout;
 
@@ -118,7 +114,9 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     private void doSearch(final String query){
 
-        ServerManager.search(query, 1, new Response.Listener<JSONObject>() {
+        ServerManager.cleanSearches();
+
+        ServerManager.searchMovies(query, 1, new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
                 try {
@@ -142,6 +140,26 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
                 Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
             }
         });
+
+
+        ServerManager.searchUsers(query, 1, new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+                    users.clear();
+                    users.addAll(parseUserListFromJson(response.getJSONArray("results")));
+                    progressBar.setVisibility(View.GONE);
+                    userSearchFragment.showUsers(users);
+                } catch (JSONException e) {
+                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
 
@@ -155,15 +173,13 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         return movies;
     }
 
-    private ArrayList<UserItem> parseUserListFromJson(JSONObject response){
+    private ArrayList<UserItem> parseUserListFromJson(JSONArray usersArray) throws JSONException {
 
-        // TODO: parser da fare
         ArrayList<UserItem> users = new ArrayList<UserItem>();
-        users.add(new UserItem(2,"Utente2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
-        users.add(new UserItem(3,"Utente3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
-        users.add(new UserItem(4,"Utente4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
-        users.add(new UserItem(5,"Utente5","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
-        users.add(new UserItem(6,"Utente6","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null));
+
+        for (int i = 0; i < usersArray.length(); i++)
+            users.add(new UserItem(usersArray.getJSONObject(i)));
+
         return users;
     }
 }

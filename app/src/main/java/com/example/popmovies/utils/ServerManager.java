@@ -30,10 +30,15 @@ public class ServerManager {
         jsonRequest(BASE_URL + "/movies/" + id, success, error);
     }
 
-    public static void search(String query, int page, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+    public static void searchMovies(String query, int page, Response.Listener<JSONObject> success, Response.ErrorListener error) {
         String url = BASE_URL + "/movies/search/" + query + '/' + page;
-        cleanSearches();
         jsonRequest(url, success, error);
+    }
+
+    public static void searchUsers(String query, int page, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/users/search/" + query + '/' + page;
+        jsonRequest(url, success, error);
+
     }
 
     public static void getImage(String url, ImageView imageView, int defaultImageResId){
@@ -60,12 +65,11 @@ public class ServerManager {
     }
 
     // Non sono sicuro funzioni come voglio io ahahaahaha
-    private static void cleanSearches() {
+    public static void cleanSearches() {
         getRequestQueue().cancelAll(new RequestQueue.RequestFilter() {
             @Override
             public boolean apply(Request<?> request) {
-                boolean res = request.getUrl().contains("/movies/search/");
-                return res;
+                return request.getUrl().contains("/search/");
             }
         });
     }
