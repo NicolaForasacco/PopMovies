@@ -15,7 +15,9 @@ import com.android.volley.toolbox.ImageLoader;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.popmovies.R;
+import com.example.popmovies.model.ReviewItem;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.Map;
@@ -41,13 +43,26 @@ public class ServerManager {
 
     }
 
+    public static void setSeen(String id, ReviewItem review, Response.Listener<JSONObject> success, Response.ErrorListener error) throws JSONException {
+        String url = BASE_URL + "/movies/" + id + "/seen";
+        jsonPost(url, review.toJson(), success, error);
+    }
+
     public static void getImage(String url, ImageView imageView, int defaultImageResId){
         RequestController.getInstance(App.getContext()).getImageLoader()
                 .get(url, ImageLoader.getImageListener(imageView, defaultImageResId,defaultImageResId));
     }
 
     private static void jsonRequest(String url, Response.Listener<JSONObject> success, Response.ErrorListener error) {
-        JsonObjectRequest request = new JsonObjectRequest(url, null, success, error) {
+        json(url, null, success, error);
+    }
+
+    private static void jsonPost(String url, JSONObject json, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        json(url, json, success, error);
+    }
+
+    private static void json(String url, JSONObject json, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        JsonObjectRequest request = new JsonObjectRequest(url, json, success, error) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 return LoginManager.getHeaders();
@@ -58,8 +73,8 @@ public class ServerManager {
 
     private static RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            // mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
-            mRequestQueue = Volley.newRequestQueue(App.getContext());
+            mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
+            // mRequestQueue = Volley.newRequestQueue(App.getContext());
         }
         return mRequestQueue;
     }

@@ -1,5 +1,8 @@
 package com.example.popmovies.model;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 public class ReviewItem extends FeedItem {
 
 
@@ -42,6 +45,17 @@ public class ReviewItem extends FeedItem {
         this.review = review;
         this.popScore = popScore;
         this.likes = likes;
+    }
+
+    public JSONObject toJson() throws JSONException {
+        JSONObject json = new JSONObject();
+        json.put("score", this.popScore.getId());
+        json.put("review", this.review);
+        json.put("user", this.user.getIdUser());
+        json.put("movie", this.movie.getId());
+        json.put("likes", this.likes);
+        json.put("myLike", this.myLike);
+        return json;
     }
 
     public UserItem getUser() {

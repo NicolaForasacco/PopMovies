@@ -15,6 +15,8 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.popmovies.R;
@@ -26,6 +28,7 @@ import com.example.popmovies.model.CastItem;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.ResourseManager;
 import com.example.popmovies.utils.ServerManager;
 
@@ -129,7 +132,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             }
         });
 
-        getMovieDetailsFromServer(movie.getId()); // TODO: bruttino visto che ci dovrebbe arrivare attraverso l'intent
+        getMovieDetailsFromServer(movie.getId());
     }
 
     private void getMovieDetailsFromServer(final String movieId){
@@ -440,20 +443,35 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
     private void sendReview(ReviewItem review){
 
-        //TODO inviare review al server ed eseguire le operazioni in locale dopo la risposta del server
+        try {
+            ServerManager.setSeen(movie.getId(), review, new Response.Listener<JSONObject>() {
+                @Override
+                public void onResponse(JSONObject response) {
 
-        if(movie.isInWatchList()) {
-            movie.setInWatchList(false);
-            db.removeFromWatchList(pref.loggedUser(), movie.getId());
+                    if(movie.isInWatchList()) {
+                        movie.setInWatchList(false);
+                        db.removeFromWatchList(pref.loggedUser(), movie.getId());
+                    }
+
+                    if(db.isMovieSeen(pref.loggedUser(), movie.getId()))
+                        db.updateReview(myReview);
+                    else
+                        db.addReview(myReview);
+                    movie.setSeen(true);
+
+                    showMovieDetails(movie);
+                    showReviews();
+
+                }
+            }, new Response.ErrorListener() {
+                @Override
+                public void onErrorResponse(VolleyError error) {
+                    Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                }
+            });
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
         }
-
-        if(db.isMovieSeen(pref.loggedUser(), movie.getId()))
-            db.updateReview(myReview);
-        else
-            db.addReview(myReview);
-        movie.setSeen(true);
-
-        showMovieDetails(movie);
-        showReviews();
     }
 }
