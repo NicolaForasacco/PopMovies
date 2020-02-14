@@ -53,8 +53,8 @@ public class MovieItem implements Parcelable {
         this.posterUrl = json.getString("poster");
         this.rated = json.getString("rated");
         this.popScore = ReviewItem.PopScore.of(json.getInt("popScore"));
-        this.myPopScore = ReviewItem.PopScore.of(json.getInt("myPopScore"));
         this.seen = json.getBoolean("seen");
+        this.myPopScore = this.seen ? ReviewItem.PopScore.of(json.getInt("myPopScore")) : ReviewItem.PopScore.NONE;
         this.inWatchList = json.getBoolean("inWatchlist");
     }
 

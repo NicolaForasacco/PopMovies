@@ -122,14 +122,8 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
                 try {
                     movies.clear();
                     movies.addAll(parseMovieListFromJson(response.getJSONArray("results")));
-
-                    // users.clear();
-                    // users.addAll(parseUserListFromJson(response));
-
                     progressBar.setVisibility(View.GONE);
-
                     movieSearchFragment.showMovie(movies, query, response.getInt("total_pages"));
-                    // userSearchFragment.showUsers(users);
                 } catch (JSONException e) {
                     Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
                 }

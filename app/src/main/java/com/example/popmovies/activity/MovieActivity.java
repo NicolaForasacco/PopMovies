@@ -161,20 +161,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         MovieItem movie = new MovieItem("1", "test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1", null);
         try{
 
-            movie.setId(response.getString("id"));
-            movie.setTitle(response.getString("title"));
-            movie.setDirector(response.getString("director"));
-            movie.setYear(Integer.parseInt(response.getString("year")));
-            movie.setRuntime(Integer.parseInt(response.getString("runtime")));
-            movie.setPlot(response.getString("plot"));
-            movie.setImdbRating(Float.parseFloat(response.getString("imdbRating")));
-            movie.setMetacritic(Integer.parseInt(response.getString("metacritic")));
-            movie.setRottenTomatoes(Integer.parseInt(response.getString("rottenTomatoes")));
-            movie.setPosterUrl(response.getString("poster"));
-            movie.setRated(response.getString("rated"));
-            movie.setPopScore(ReviewItem.PopScore.of(response.getInt("popScore")));
-            movie.setSeen(response.getBoolean("seen"));
-            movie.setInWatchList(response.getBoolean("inWatchlist"));
+            movie = new MovieItem(response);
 
             JSONArray mainCast = response.getJSONArray("mainCast");
 
@@ -200,8 +187,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         ReviewItem.PopScore.of(response.getInt("myPopScore")),
                         response.getInt("likes"));
 
-            JSONObject bestReviewObject = response.getJSONObject("bestReview");
-            if (bestReviewObject != null) {
+            JSONObject bestReviewObject;
+            if (response.has("bestReview")) {
+                bestReviewObject = response.getJSONObject("bestReview");
 
                 UserItem user = new UserItem();
                 user.setIdUser(bestReviewObject.getInt("userId"));
@@ -214,10 +202,12 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         ReviewItem.PopScore.of(bestReviewObject.getInt("popScore")),
                         bestReviewObject.getInt("likes"));
                 bestReview.setMyLike(bestReviewObject.getBoolean("myLike"));
-            }
+            } else
+                 bestReviewObject = null;
 
-            JSONObject worstReviewObject = response.getJSONObject("worstReview");
-            if (worstReviewObject != null) {
+            JSONObject worstReviewObject;
+            if (response.has("worstReview")) {
+                worstReviewObject = response.getJSONObject("worstReview");
 
                 UserItem user = new UserItem();
                 user.setIdUser(worstReviewObject.getInt("userId"));
@@ -231,7 +221,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         worstReviewObject.getInt("likes"));
 
                 worstReview.setMyLike(worstReviewObject.getBoolean("myLike"));
-            }
+            } else
+                worstReviewObject = null;
 
             if(movie.getPopScore() != ReviewItem.PopScore.NONE) {
                 findViewById(R.id.allReviewBtn).setVisibility(View.VISIBLE);
