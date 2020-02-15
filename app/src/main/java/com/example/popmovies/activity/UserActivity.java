@@ -9,18 +9,34 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
+import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
 import com.example.popmovies.R;
+import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
+import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.DbBitmapUtility;
 import com.example.popmovies.utils.ServerManager;
 
-public class UserActivity extends AppCompatActivity {
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+
+import static com.example.popmovies.utils.App.getContext;
+
+public class UserActivity extends AppCompatActivity implements AdapterView.OnItemClickListener{
 
     private PreferencesManager pref;
     private UserItem user;
@@ -29,6 +45,8 @@ public class UserActivity extends AppCompatActivity {
     private Button editBtn, followBtn;
     private SQLiteHandler db;
     private boolean following = false;
+    private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+    private GridMovieAdapter gridMovieAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +54,7 @@ public class UserActivity extends AppCompatActivity {
         setContentView(R.layout.activity_user);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle("");
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
@@ -85,8 +104,54 @@ public class UserActivity extends AppCompatActivity {
                     showFollowBtn(following);
                 }
             });
-
         }
+
+        GridView gridMovie = findViewById(R.id.movieGridView);
+        gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
+        gridMovie.setAdapter(gridMovieAdapter);
+        gridMovie.setOnItemClickListener(this);
+
+        getMovieSeen(user.getIdUser());
+    }
+
+    private void getMovieSeen(final int idUser){
+
+        //TODO da sostituire con la vera richiesta al server
+        ServerManager.searchMovies("bat", 1, new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+
+                    movies.clear();
+                    movies.addAll(parseMovieListFromJson(response.getJSONArray("results")));
+                    gridMovieAdapter.notifyDataSetChanged();
+
+                } catch (JSONException e) {
+                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    @Override
+    public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
+
+        App.openMovieActivity(gridMovieAdapter.getItem(position));
+    }
+
+    private ArrayList<MovieItem> parseMovieListFromJson(JSONArray moviesArray) throws JSONException {
+
+        ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+
+        for (int i = 0; i < moviesArray.length(); i++)
+            movies.add(new MovieItem(moviesArray.getJSONObject(i)));
+
+        return movies;
     }
 
     private void showFollowBtn(boolean following){
