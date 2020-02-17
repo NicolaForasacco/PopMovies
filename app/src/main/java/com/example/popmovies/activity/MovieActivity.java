@@ -45,30 +45,46 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private ArrayList<CastItem> castItems = new ArrayList<CastItem>();
     private ReviewItem myReview, bestReview, worstReview;
 
-    private ImageView posterImageView, watchListBtn, seenBtn, shareBtn;
-    private TextView movieText, movieDirector, moviePlot, imdbRating, tomatoesRating, metaRating;
-
     private SQLiteHandler db;
     private PreferencesManager pref;
 
+    private ImageView posterImageView, watchListBtn, seenBtn, shareBtn;
+    private TextView movieText, movieDirector, moviePlot, imdbRating, tomatoesRating, metaRating;
+    private LinearLayout bestReviewLyt, myReviewLyt, worstReviewLyt;
     private RecyclerView castRecyclerView;
     private CastAdapter castAdapter;
-    private LinearLayout bestReviewLyt, myReviewLyt, worstReviewLyt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_movie);
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle("");
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        componentInit();
 
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
 
+        movie = getIntent().getParcelableExtra("movie");
 
+        if(movie != null) {
+            movie.setInWatchList(db.isMovieInWatchList(pref.loggedUser(), movie.getId()));
+            myReview = db.getReview(pref.loggedUser(), movie.getId());
+
+            if (myReview != null)
+                movie.setSeen(true);
+
+            getMovieDetailsFromServer(movie.getId());
+        }
+
+        handleIntent(getIntent());
+    }
+
+    private void componentInit(){
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle("");
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         movieText = findViewById(R.id.movieTitle);
         posterImageView = findViewById(R.id.app_bar_image);
@@ -141,20 +157,12 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 startActivity(shareIntent);
             }
         });
+    }
 
-        movie = getIntent().getParcelableExtra("movie");
-
-        if(movie != null) {
-            movie.setInWatchList(db.isMovieInWatchList(pref.loggedUser(), movie.getId()));
-            myReview = db.getReview(pref.loggedUser(), movie.getId());
-
-            if (myReview != null)
-                movie.setSeen(true);
-
-            getMovieDetailsFromServer(movie.getId());
-        }
-
-        handleIntent(getIntent());
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        handleIntent(intent);
     }
 
     private void handleIntent(Intent intent) {

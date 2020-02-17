@@ -53,27 +53,17 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user);
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle("");
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        componentInit();
 
         db = new SQLiteHandler(getApplicationContext());
         pref = new PreferencesManager(getApplicationContext());
 
         user = getIntent().getParcelableExtra("user");
 
-        userName = findViewById(R.id.userName);
-        userImage = findViewById(R.id.userImage);
-
-        editBtn = findViewById(R.id.editProfileBtn);
-        followBtn = findViewById(R.id.followUser);
-
         if(user.getIdUser() == pref.loggedUser()){   //l'utente che visualizza questa activity è l'utente loggato
 
             user = db.getUserDetails(pref.loggedUser());
             showUserDetails();
-
 
             editBtn.setVisibility(View.VISIBLE);
             editBtn.setOnClickListener(new View.OnClickListener() {
@@ -106,12 +96,26 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
             });
         }
 
+        getMovieSeen(user.getIdUser());
+    }
+
+    private void componentInit(){
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle("");
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+        userName = findViewById(R.id.userName);
+        userImage = findViewById(R.id.userImage);
+
+        editBtn = findViewById(R.id.editProfileBtn);
+        followBtn = findViewById(R.id.followUser);
+
         GridView gridMovie = findViewById(R.id.movieGridView);
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovie.setAdapter(gridMovieAdapter);
         gridMovie.setOnItemClickListener(this);
-
-        getMovieSeen(user.getIdUser());
     }
 
     private void getMovieSeen(final int idUser){
