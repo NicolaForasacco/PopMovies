@@ -15,7 +15,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".activity.ReviewsActivity"
+        <activity
+            android:name=".activity.ReviewsActivity"
             android:theme="@style/AppTheme.NoActionBar" />
         <!-- TODO Controllare se si può togliere mettendo le richieste in https, si può fare -->
         <activity
@@ -38,7 +39,19 @@
         </activity>
         <activity
             android:name=".activity.MovieActivity"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="http"
+                    android:host="www.popmovies.com"
+                    android:pathPrefix="/movie" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".activity.SearchActivity"
             android:parentActivityName=".activity.MainActivity"

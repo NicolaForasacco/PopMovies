@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
@@ -44,7 +45,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private ArrayList<CastItem> castItems = new ArrayList<CastItem>();
     private ReviewItem myReview, bestReview, worstReview;
 
-    private ImageView posterImageView, watchListBtn, seenBtn;
+    private ImageView posterImageView, watchListBtn, seenBtn, shareBtn;
     private TextView movieText, movieDirector, moviePlot, imdbRating, tomatoesRating, metaRating;
 
     private SQLiteHandler db;
@@ -67,13 +68,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
 
-        movie = getIntent().getParcelableExtra("movie");
 
-        movie.setInWatchList(db.isMovieInWatchList(pref.loggedUser(), movie.getId()));
-        myReview = db.getReview(pref.loggedUser(), movie.getId());
-
-        if(myReview != null)
-            movie.setSeen(true);
 
         movieText = findViewById(R.id.movieTitle);
         posterImageView = findViewById(R.id.app_bar_image);
@@ -84,6 +79,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         metaRating = findViewById(R.id.metaRating);
         watchListBtn = findViewById(R.id.watchlistButton);
         seenBtn = findViewById(R.id.seenButton);
+        shareBtn = findViewById(R.id.shareButton);
 
         myReviewLyt = findViewById(R.id.myReviewLyt);
         bestReviewLyt = findViewById(R.id.bestReviewLyt);
@@ -101,7 +97,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             @Override
             public void onClick(View view) {
 
-                if(movie.isInWatchList()) {
+                if (movie.isInWatchList()) {
 
                     //TODO richiesta al server per rimuovere il film anche lì e quindi eseguire le operazioni in locale dopo la risposta del server
                     movie.setInWatchList(false);
@@ -120,9 +116,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         seenBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!movie.isSeen()){
+                if (!movie.isSeen()) {
                     showReviewForm(null);
-                }else {
+                } else {
                     // TODO richiesta server eliminazione review e quindi eseguire le operazioni in locale dopo la risposta del server
                     movie.setSeen(false);
                     myReview = null;
@@ -132,7 +128,45 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             }
         });
 
-        getMovieDetailsFromServer(movie.getId());
+        shareBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Intent sendIntent = new Intent();
+                sendIntent.setAction(Intent.ACTION_SEND);
+                sendIntent.putExtra(Intent.EXTRA_TEXT, "http://www.popmovies.com/movie/" + movie.getId());
+                sendIntent.setType("text/plain");
+
+                Intent shareIntent = Intent.createChooser(sendIntent, null);
+                startActivity(shareIntent);
+            }
+        });
+
+        movie = getIntent().getParcelableExtra("movie");
+
+        if(movie != null) {
+            movie.setInWatchList(db.isMovieInWatchList(pref.loggedUser(), movie.getId()));
+            myReview = db.getReview(pref.loggedUser(), movie.getId());
+
+            if (myReview != null)
+                movie.setSeen(true);
+
+            getMovieDetailsFromServer(movie.getId());
+        }
+
+        handleIntent(getIntent());
+    }
+
+    private void handleIntent(Intent intent) {
+
+        String appLinkAction = intent.getAction();
+        Uri appLinkData = intent.getData();
+
+        if (Intent.ACTION_VIEW.equals(appLinkAction) && appLinkData != null){
+            String movieId = appLinkData.getLastPathSegment();
+
+            getMovieDetailsFromServer(movieId);
+        }
     }
 
     private void getMovieDetailsFromServer(final String movieId){
