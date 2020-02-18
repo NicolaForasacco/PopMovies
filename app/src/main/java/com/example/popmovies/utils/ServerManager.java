@@ -6,6 +6,7 @@ import android.util.Log;
 import android.widget.ImageView;
 
 import com.android.volley.AuthFailureError;
+import com.android.volley.NetworkResponse;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
@@ -43,9 +44,29 @@ public class ServerManager {
 
     }
 
+    public static void me(Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/users/me";
+        jsonRequest(url, success, error);
+    }
+
     public static void setSeen(String id, ReviewItem review, Response.Listener<JSONObject> success, Response.ErrorListener error) throws JSONException {
         String url = BASE_URL + "/movies/" + id + "/seen";
         jsonPost(url, review.toJson(), success, error);
+    }
+
+    public static void user(int id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/users/" + id;
+        jsonRequest(url, success, error);
+    }
+
+    public static void follow(int id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/users/" + id + "/follow";
+        jsonPost(url, new JSONObject(), success, error);
+    }
+
+    public static void unfollow(int id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/users/" + id + "/unfollow";
+        jsonPost(url, new JSONObject(), success, error);
     }
 
     public static void getImage(String url, ImageView imageView, int defaultImageResId){
@@ -73,7 +94,7 @@ public class ServerManager {
 
     private static RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            //mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
+            // mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
             mRequestQueue = Volley.newRequestQueue(App.getContext());
         }
         return mRequestQueue;

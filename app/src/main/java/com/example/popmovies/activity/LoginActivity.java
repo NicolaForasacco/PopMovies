@@ -10,7 +10,12 @@ import android.view.View;
 import android.widget.Toast;
 
 import com.android.volley.Response;
+import com.android.volley.VolleyError;
 import com.example.popmovies.R;
+import com.example.popmovies.helper.PreferencesManager;
+import com.example.popmovies.helper.SQLiteHandler;
+import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.LoginManager;
 import com.example.popmovies.utils.ServerManager;
 import com.facebook.AccessToken;
@@ -24,10 +29,13 @@ import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 public class LoginActivity extends AppCompatActivity implements View.OnClickListener {
     private CallbackManager mCallbackManager;
+    private PreferencesManager pref;
+    private SQLiteHandler db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +50,9 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         final LoginButton loginButton = (LoginButton) findViewById(R.id.login_button);
         loginButton.setPermissions("email", "public_profile");
         loginButton.registerCallback(mCallbackManager, null);
+
+        pref = new PreferencesManager(getApplicationContext());
+        db = new SQLiteHandler(getApplicationContext());
     }
 
     @Override
@@ -104,7 +115,28 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     }
 
     private void next() {
-        startActivity(new Intent(this, MainActivity.class));
-        finish();
+        Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+                    UserItem user = new UserItem(response);
+                    pref.setLogin(user.getIdUser(),true);
+                    db.addUser(user);
+                    startActivity(new Intent(App.getContext(), MainActivity.class));
+                    finish();
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        };
+
+        Response.ErrorListener error = new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_LONG);
+            }
+        };
+
+        ServerManager.me(success, error);
     }
 }

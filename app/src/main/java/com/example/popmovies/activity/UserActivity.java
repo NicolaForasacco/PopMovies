@@ -47,6 +47,7 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
     private SQLiteHandler db;
     private boolean following = false;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+    private JSONArray moviesIds;
     private GridMovieAdapter gridMovieAdapter;
 
     @Override
@@ -61,52 +62,6 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
 
         user = getIntent().getParcelableExtra("user");
 
-        if(user.getIdUser() == pref.loggedUser()){   //l'utente che visualizza questa activity è l'utente loggato
-
-            user = db.getUserDetails(pref.loggedUser());
-            showUserDetails();
-
-            editBtn.setVisibility(View.VISIBLE);
-            editBtn.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-
-                    Intent intent = new Intent(getApplicationContext(), EditProfileActivity.class);
-                    startActivity(intent);
-                }
-            });
-        }else{
-
-            //mostra il bottone segui o segui già
-            userName.setText(user.getName());
-            ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.avatar_placeholder);
-
-            //TODO ricevere dati dal server sull'utente corrente
-
-            showFollowBtn(following);
-
-            followBtn.setOnClickListener(new View.OnClickListener() {
-
-                @Override
-                public void onClick(View view) {
-
-                    //TODO inviare al server la richiesta di follow unfollow
-                    following = !following;
-                    showFollowBtn(following);
-                }
-            });
-        }
-
-        getMovieSeen(user.getIdUser());
-    }
-
-    private void componentInit(){
-
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle("");
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
         userName = findViewById(R.id.userName);
         userImage = findViewById(R.id.userImage);
 
@@ -117,30 +72,66 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovie.setAdapter(gridMovieAdapter);
         gridMovie.setOnItemClickListener(this);
-    }
 
-    private void getMovieSeen(final int idUser){
-
-        //TODO da sostituire con la vera richiesta al server
-        ServerManager.searchMovies("bat", 1, new Response.Listener<JSONObject>() {
+        ServerManager.user(user.getIdUser(), new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
                 try {
 
-                    movies.clear();
-                    movies.addAll(parseMovieListFromJson(response.getJSONArray("results")));
-                    gridMovieAdapter.notifyDataSetChanged();
+                    user = new UserItem(response);
+                    following = response.getBoolean("following");
+                    moviesIds = response.getJSONArray("lastMovies");
+
+                    showUserDetails();
 
                 } catch (JSONException e) {
-                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(UserActivity.this, "Something went wrong with json", Toast.LENGTH_LONG).show();
                 }
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                Toast.makeText(UserActivity.this, "Something went wrong", Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void componentInit(){
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle("");
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+    }
+
+    private void showMovies(){
+        Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+                    movies.add(new MovieItem(response));
+                    gridMovieAdapter.notifyDataSetChanged();
+                } catch (JSONException e) {
+                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                }
+            }
+        };
+
+        Response.ErrorListener error = new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(UserActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        };
+
+        try {
+            for (int i = 0; i < moviesIds.length(); i++) {
+                String movieId = moviesIds.getString(i);
+                ServerManager.movies(movieId, success, error);
+            }
+        } catch (JSONException e) {
+            Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
@@ -177,9 +168,50 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
 
     void showUserDetails(){
         userName.setText(user.getName());
+        ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.avatar_placeholder);
+        showMovies();
 
-        if(user.getImage() != null)
-            userImage.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));
+        if(user.getIdUser() == pref.loggedUser()){   //l'utente che visualizza questa activity è l'utente loggato
+            editBtn.setVisibility(View.VISIBLE);
+            editBtn.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    Intent intent = new Intent(getApplicationContext(), EditProfileActivity.class);
+                    startActivity(intent);
+                }
+            });
+        } else {
+
+            showFollowBtn(following);
+
+            followBtn.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            following = !following;
+                            showFollowBtn(following);
+                        }
+                    };
+
+                    Response.ErrorListener error = new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            Toast.makeText(UserActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+                        }
+                    };
+
+                    if (!following)
+                        ServerManager.follow(user.getIdUser(), success, error);
+                    else
+                        ServerManager.unfollow(user.getIdUser(), success, error);
+
+                }
+            });
+        }
     }
 
     @Override
@@ -197,8 +229,8 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
         super.onResume();
 
         if(user.getIdUser() == pref.loggedUser()) {
-            user = db.getUserDetails(pref.loggedUser());
-            showUserDetails();
+            // user = db.getUserDetails(pref.loggedUser());
+            // showUserDetails();
         }
     }
 }
