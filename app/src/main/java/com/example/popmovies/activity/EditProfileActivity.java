@@ -10,6 +10,7 @@ import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
@@ -35,7 +36,6 @@ public class EditProfileActivity extends AppCompatActivity {
     private PreferencesManager pref;
     private UserItem user;
     private Bitmap newImage;
-    private Button confirmBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +48,6 @@ public class EditProfileActivity extends AppCompatActivity {
 
         editName = findViewById(R.id.editName);
         imageView = findViewById(R.id.editImage);
-        confirmBtn = findViewById(R.id.confirm);
 
         db = new SQLiteHandler(getApplicationContext());
         pref = new PreferencesManager(getApplicationContext());
@@ -65,13 +64,6 @@ public class EditProfileActivity extends AppCompatActivity {
             public void onClick(View view) {
                 PermissionController.isReadStoragePermissionGranted(EditProfileActivity.this);
                 loadImagefromGallery();
-            }
-        });
-
-        confirmBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                confirmSendChanges();
             }
         });
     }
@@ -129,7 +121,16 @@ public class EditProfileActivity extends AppCompatActivity {
             case android.R.id.home:
                 super.onBackPressed();
                 return true;
+            case R.id.action_menu_done:
+                confirmSendChanges();
+                return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_done, menu);
+        return true;
     }
 }

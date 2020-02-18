@@ -5,6 +5,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
@@ -163,14 +164,14 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
         followBtn.setVisibility(View.VISIBLE);
 
         if(!following) {
-            followBtn.setBackgroundColor(getResources().getColor(R.color.colorAccent));
+            followBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getContext(), R.color.colorPrimary)));
             followBtn.setTextColor(Color.WHITE);
-            followBtn.setText("Follow");
+            followBtn.setText(getString(R.string.follow));
         }
         else {
-            followBtn.setBackgroundColor(Color.WHITE);
-            followBtn.setTextColor(Color.BLACK);
-            followBtn.setText("Following");
+            followBtn.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
+            followBtn.setTextColor(Color.GREEN);
+            followBtn.setText(getString(R.string.following));
         }
     }
 

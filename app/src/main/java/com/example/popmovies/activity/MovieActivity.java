@@ -316,7 +316,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
         }else {
             ((TextView)findViewById(R.id.seenTxt)).setText(getString(R.string.not_seen));
-            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_seen_not_black_24dp));
+            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_not_seen_black_24dp));
         }
 
         castAdapter.notifyDataSetChanged();

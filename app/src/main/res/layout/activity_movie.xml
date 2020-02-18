@@ -234,7 +234,7 @@
                         android:background="#00FFFFFF"
                         android:scaleType="fitCenter"
                         android:tag="Not seen"
-                        app:srcCompat="@drawable/ic_seen_not_black_24dp" />
+                        app:srcCompat="@drawable/ic_not_seen_black_24dp" />
 
                     <TextView
                         android:id="@+id/seenTxt"

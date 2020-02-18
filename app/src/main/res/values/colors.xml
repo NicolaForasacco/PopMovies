@@ -2,7 +2,7 @@
 <resources>
     <color name="colorPrimary">#c83033</color>
     <color name="colorPrimaryDark">#a9191d</color>
-    <color name="colorAccent">#ffe380</color>
+    <color name="colorAccent">#FF854C</color>
     <color name="colorSeen">#40F321</color>
     <color name="colorWatchList">#2196F3</color>
 </resources>
