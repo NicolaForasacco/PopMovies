@@ -63,15 +63,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void RobePerTestareTuttoDaCommentareModificarePerFareCoseCiaooo(){
 
-        if(!pref.isLoggedIn()){
-            pref.setLogin(1,true);
-            UserItem user = new UserItem();
-
-            user.setIdUser(1);
-            user.setName("nico");
-            user.setEmail("user@example.com");
-
-            db.addUser(user);
+        if(pref.isLoggedIn()){
 
             db.addMovie(new MovieItem("1","Film1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1",null));
             db.addMovie(new MovieItem("2","FIlm2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2",null));
