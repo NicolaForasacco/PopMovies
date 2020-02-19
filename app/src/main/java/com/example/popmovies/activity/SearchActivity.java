@@ -100,8 +100,8 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     @Override
     public boolean onQueryTextSubmit(String query) {
-        progressBar.setVisibility(View.VISIBLE);
-        doSearch(query);
+        //progressBar.setVisibility(View.VISIBLE);
+        //doSearch(query);
         return false;
     }
 

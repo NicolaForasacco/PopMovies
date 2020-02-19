@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -15,12 +16,18 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.FeedAdapter;
 import com.example.popmovies.adapter.ListReviewAdapter;
+import com.example.popmovies.model.CastItem;
 import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.utils.ServerManager;
+import com.facebook.appevents.ml.Utils;
 
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -57,54 +64,54 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
 
     private void getAllMovieReviewFromServer(String movieId) {
 
-        //TODO richiesta al server per ottenere tutte le review e parse
 
-        String url = "https://jsonplaceholder.typicode.com/todos/1";
+        ServerManager.getAllReviews(movieId, new Response.Listener<JSONObject>() {
 
-        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest
-                (Request.Method.GET, url, null, new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
 
-                    @Override
-                    public void onResponse(JSONObject response) {
+                reviews.clear();
+                reviews.addAll(parseReviewItemsFromJson(response));
+                reviewAdapter.notifyDataSetChanged();
+            }
+        }, new Response.ErrorListener() {
 
-                        reviews.clear();
-                        reviews.addAll(parseReviewItemsFromJson(response));
-                        reviewAdapter.notifyDataSetChanged();
-
-                    }
-                }, new Response.ErrorListener() {
-
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        // TODO: Handle error
-                    }
-                });
-
-        RequestController.getInstance(getContext()).addToRequestQueue(jsonObjectRequest);
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                // TODO: Handle error
+                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private ArrayList<ReviewItem> parseReviewItemsFromJson(JSONObject response){
 
-        //TODO parser da fare
-
         ArrayList<ReviewItem> items = new ArrayList<ReviewItem>();
+        items.clear();
 
-        UserItem gian = new UserItem(2,"Gianluca","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
-        UserItem enrico = new UserItem(2,"Enrico","https://image.tmdb.org/t/p/w500/kBU6oM3Olh396AkxgnT0gICiQmu.jpg",null);
-        UserItem nico = new UserItem(2,"Nicola","",null);
-        UserItem silvio = new UserItem(2,"Silvio","https://image.tmdb.org/t/p/w500/wTTvT0GeVjzyUQG9ydX7XaAZKNr.jpg",null);
-        
-        items.add(new ReviewItem(gian, movie, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
-        items.add(new ReviewItem(enrico, movie, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
-        items.add(new ReviewItem(silvio, movie,"molto bello molto bello molto bello molto bello molto bello molto bello", ReviewItem.PopScore.GOOD, 50));
+        try {
+            JSONArray reviews = response.getJSONArray("reviews");
 
-        items.add(new ReviewItem(gian, movie, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
-        items.add(new ReviewItem(enrico, movie, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
-        items.add(new ReviewItem(silvio, movie,"molto molto molto molto molto molto molto molto molto molto molto molto molto molto molto molto molto molto molto molto molto moltomolto molto brutto", ReviewItem.PopScore.GOOD, 50));
+            for (int i = 0; i < reviews.length(); i++) {
 
-        items.add(new ReviewItem(gian, movie, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
-        items.add(new ReviewItem(enrico, movie, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
-        items.add(new ReviewItem(silvio, movie,"molto bello molto bello molto bello molto bello molto bello molto bello", ReviewItem.PopScore.GOOD, 50));
+                JSONObject review = reviews.getJSONObject(i);
+
+                UserItem user = new UserItem();
+                user.setIdUser(review.getInt("userId"));
+                user.setName(review.getString("name"));
+                user.setImageUrl(review.getString("avatar"));
+
+                ReviewItem reviewItem = new ReviewItem(user,
+                        movie,
+                        review.getString("text"),
+                        ReviewItem.PopScore.of(review.getInt("popScore")),
+                        review.getInt("likes"));
+
+                reviewItem.setMyLike(review.getBoolean("myLike"));
+
+                items.add(reviewItem);
+            }
+        }catch(JSONException e){}
 
         return  items;
     }
