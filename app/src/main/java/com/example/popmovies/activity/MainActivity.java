@@ -63,7 +63,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void RobePerTestareTuttoDaCommentareModificarePerFareCoseCiaooo(){
 
-        if(pref.isLoggedIn()){
+        /*if(pref.isLoggedIn()){
 
             db.addMovie(new MovieItem("1","Film1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1",null));
             db.addMovie(new MovieItem("2","FIlm2","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg","director2",null));
@@ -72,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
 
             db.addMovieToWatchList(1,"1");
             db.addMovieToWatchList(1,"3");
-        }
+        }*/
     }
 
     private void userInterfaceInit(){

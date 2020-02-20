@@ -84,6 +84,11 @@ public class ServerManager {
         jsonPost(url, new JSONObject(), success, error);
     }
 
+    public static void feed(int page, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/feed/" + page;
+        jsonRequest(url, success, error);
+    }
+
     public static void getImage(String url, ImageView imageView, int defaultImageResId){
         RequestController.getInstance(App.getContext()).getImageLoader()
                 .get(url, ImageLoader.getImageListener(imageView, defaultImageResId,defaultImageResId));
@@ -109,8 +114,8 @@ public class ServerManager {
 
     private static RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
-            //mRequestQueue = Volley.newRequestQueue(App.getContext());
+            // mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
+            mRequestQueue = Volley.newRequestQueue(App.getContext());
         }
         return mRequestQueue;
     }
