@@ -124,7 +124,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             user1.setText(review.getUser().getName());
             movietitle.setText(review.getMovie().getTitle());
-            reviewTxt.setText(review.getReview());
+            reviewTxt.setText(review.getReview().equals("") ? review.getMovie().getPlot() : review.getReview());
 
             ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.avatar_placeholder);
             ServerManager.getImage(review.getMovie().getPosterUrl(), poster, R.drawable.poster_placeholder);

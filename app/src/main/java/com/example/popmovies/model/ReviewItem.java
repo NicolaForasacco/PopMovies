@@ -5,8 +5,6 @@ import org.json.JSONObject;
 
 public class ReviewItem extends FeedItem {
 
-
-
     public enum PopScore{
         NONE(0), AWFUL(1), MEH(2), GOOD(3), BEAUTIFUL(4);
 
@@ -45,6 +43,14 @@ public class ReviewItem extends FeedItem {
         this.review = review;
         this.popScore = popScore;
         this.likes = likes;
+    }
+
+    public static ReviewItem fromJsonFeed(JSONObject json) throws JSONException {
+        UserItem user = new UserItem(json.getInt("userId"), json.getString("name"), json.getString("avatar"), null);
+        MovieItem movie = new MovieItem(json.getString("movieId"), json.getString("title"), json.getString("poster"), "Director", json.getString("plot"));
+        ReviewItem review = new ReviewItem(user, movie, json.getString("text"), PopScore.of(json.getInt("score")), json.getInt("likes"));
+        review.myLike = json.getBoolean("myLike");
+        return review;
     }
 
     public JSONObject toJson() throws JSONException {

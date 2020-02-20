@@ -12,6 +12,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -26,8 +27,12 @@ import com.example.popmovies.model.FollowFeedItem;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.RequestController;
+import com.example.popmovies.utils.ServerManager;
 
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 import java.util.ArrayList;
 
@@ -70,65 +75,57 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
         refreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
             public void onRefresh() {
-                updateFeed(pref.loggedUser());
+                updateFeed();
             }
         });
 
-        updateFeed(pref.loggedUser());
+        updateFeed();
     }
 
-    public void updateFeed(int userId){
+    public void updateFeed(){
 
-        //TODO effettuare richiesta del feed al server
+        Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                feedItems.clear();
+                feedItems.addAll(parseFeedItemsFromJson(response));
+                feedAdapter.notifyDataSetChanged();
+                refreshLayout.setRefreshing(false);
+            }
+        };
+        
+        Response.ErrorListener error = new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(App.getContext(), "Error wiht the request", Toast.LENGTH_LONG).show();
+            }
+        };
 
-        String url = "https://jsonplaceholder.typicode.com/todos/1";
-
-        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest
-                (Request.Method.GET, url, null, new Response.Listener<JSONObject>() {
-
-                    @Override
-                    public void onResponse(JSONObject response) {
-
-                        feedItems.clear();
-                        feedItems.addAll(parseFeedItemsFromJson(response));
-                        feedAdapter.notifyDataSetChanged();
-                        refreshLayout.setRefreshing(false);
-
-                    }
-                }, new Response.ErrorListener() {
-
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        // TODO: Handle error
-                    }
-                });
-
-        RequestController.getInstance(getContext()).addToRequestQueue(jsonObjectRequest);
+        ServerManager.feed(1, success, error);
     }
 
-    private ArrayList<FeedItem> parseFeedItemsFromJson( JSONObject response){
-
-        //TODO parser da fare
+    private ArrayList<FeedItem> parseFeedItemsFromJson(JSONObject response){
 
         ArrayList<FeedItem> items = new ArrayList<FeedItem>();
-
-        UserItem gian = new UserItem(2,"Gianluca","https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg",null);
-        UserItem enrico = new UserItem(2,"Enrico","https://image.tmdb.org/t/p/w500/kBU6oM3Olh396AkxgnT0gICiQmu.jpg",null);
-        UserItem nico = new UserItem(2,"Nicola","",null);
-        UserItem silvio = new UserItem(2,"Silvio","https://image.tmdb.org/t/p/w500/wTTvT0GeVjzyUQG9ydX7XaAZKNr.jpg",null);
-
-        MovieItem film3 = new MovieItem("3","Film3","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
-        MovieItem film4 = new MovieItem("4","Film4","https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg",null,"film d'azione a Miami");
-
-        items.add(new ReviewItem(gian, film3, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
-        items.add(new ReviewItem(gian, film4, "molto bello", ReviewItem.PopScore.BEAUTIFUL, 10));
-        items.add(new ReviewItem(gian, film3,"molto bello molto bello molto bello molto bello molto bello molto bello", ReviewItem.PopScore.GOOD, 50));
-
-        items.add(new FollowFeedItem(enrico, silvio));
-        items.add(new FollowFeedItem(silvio, nico));
-
-        items.add(new AddToWatchListFeedItem(silvio, film4));
-
+        try {
+            JSONArray feedPage = response.getJSONArray("results");
+            for (int i = 0; i < feedPage.length(); i++) {
+                JSONObject item = feedPage.getJSONObject(i);
+                switch (item.getString("type")) {
+                    case "follow":
+                        items.add(FollowFeedItem.fromJsonFeed(item));
+                        break;
+                    case "seen":
+                        items.add(ReviewItem.fromJsonFeed(item));
+                        break;
+                    case "watchlater":
+                        items.add(AddToWatchListFeedItem.fromJsonFeed(item));
+                        break;
+                }
+            }
+        } catch (JSONException e) {
+            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG).show();
+        }
         return  items;
     }
 
