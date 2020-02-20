@@ -113,19 +113,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             @Override
             public void onClick(View view) {
 
-                if (movie.isInWatchList()) {
-
-                    //TODO richiesta al server per rimuovere il film anche lì e quindi eseguire le operazioni in locale dopo la risposta del server
-                    movie.setInWatchList(false);
-                    db.removeFromWatchList(pref.loggedUser(), movie.getId());
-                } else {
-
-                    //TODO richiesta al sever per aggiungere il film e quindi eseguire le operazioni in locale dopo la risposta del server
-                    movie.setInWatchList(true);
-                    db.addMovie(movie);
-                    db.addMovieToWatchList(pref.loggedUser(), movie.getId());
-                }
-                showMovieDetails(movie);
+                changeStatusInWatchlist(movie.isInWatchList());
             }
         });
 
@@ -163,6 +151,42 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         handleIntent(intent);
+    }
+
+    private void changeStatusInWatchlist(boolean inWatchlist){
+        if (inWatchlist) {
+
+            ServerManager.deleteFromWatchlist(movie.getId(), new Response.Listener<JSONObject>() {
+                @Override
+                public void onResponse(JSONObject response) {
+                    movie.setInWatchList(false);
+                    db.removeFromWatchList(pref.loggedUser(), movie.getId());
+                    showMovieDetails(movie);
+                }
+            }, new Response.ErrorListener() {
+                @Override
+                public void onErrorResponse(VolleyError error) {
+                    Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                }
+            });
+
+        } else {
+
+            ServerManager.putInWatchlist(movie.getId(), new Response.Listener<JSONObject>() {
+                @Override
+                public void onResponse(JSONObject response) {
+                    movie.setInWatchList(true);
+                    db.addMovie(movie);
+                    db.addMovieToWatchList(pref.loggedUser(), movie.getId());
+                    showMovieDetails(movie);
+                }
+            }, new Response.ErrorListener() {
+                @Override
+                public void onErrorResponse(VolleyError error) {
+                    Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                }
+            });
+        }
     }
 
     private void handleIntent(Intent intent) {

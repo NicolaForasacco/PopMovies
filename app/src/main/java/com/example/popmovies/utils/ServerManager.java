@@ -64,6 +64,16 @@ public class ServerManager {
         jsonRequest(url, success, error);
     }
 
+    public static void putInWatchlist(String id, Response.Listener<JSONObject> success, Response.ErrorListener error){
+        String url = BASE_URL + "/movies/" + id + "/watchlist";
+        jsonPost(url, new JSONObject(), success, error);
+    }
+
+    public static void deleteFromWatchlist(String id, Response.Listener<JSONObject> success, Response.ErrorListener error){
+        String url = BASE_URL + "/movies/" + id + "/offwatchlist";
+        jsonPost(url, new JSONObject(), success, error);
+    }
+
     public static void follow(int id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
         String url = BASE_URL + "/users/" + id + "/follow";
         jsonPost(url, new JSONObject(), success, error);
