@@ -6,6 +6,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
@@ -14,55 +19,86 @@ import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
-public class GridMovieAdapter extends BaseAdapter {
+public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.ViewHolder> {
 
-    private Context context;
-    private ArrayList<MovieItem> movies;
+    private LayoutInflater mInflater;
+    private ItemClickListener mClickListener;
 
-    public GridMovieAdapter(Context context, ArrayList<MovieItem> movies){
-        this.context = context;
+    // data is passed into the constructor
+    public GridMovieAdapter(Context context, ArrayList<MovieItem> movies) {
+        this.mInflater = LayoutInflater.from(context);
         this.movies = movies;
+        this.context = context;
     }
 
+    // inflates the cell layout from xml when needed
     @Override
-    public int getCount() {
-        return movies.size();
+    @NonNull
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = mInflater.inflate(R.layout.gridmovie_layout, parent, false);
+        return new ViewHolder(view);
     }
 
+    // binds the data to the TextView in each cell
     @Override
-    public MovieItem getItem(int i) {
-        return movies.get(i);
-    }
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        MovieItem movie = movies.get(position);
 
-    @Override
-    public long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public View getView(int position, View view, ViewGroup viewGroup) {
-        final MovieItem movie = movies.get(position);
-
-        if (view == null) {
-            final LayoutInflater layoutInflater = LayoutInflater.from(context);
-            view = layoutInflater.inflate(R.layout.gridmovie_layout, null);
-        }
-
-        ImageView poster = view.findViewById(R.id.moviePoster);
-        ImageView movieStatus = view.findViewById(R.id.movieStatus);
-
-        ServerManager.getImage(movie.getPosterUrl(), poster, R.drawable.poster_placeholder);
+        ServerManager.getImage(movie.getPosterUrl(), holder.poster, R.drawable.poster_placeholder);
 
         if(movie.isInWatchList())
-            movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
+            holder.movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
 
         if(movie.isSeen()) {
             if (movie.getMyPopScore() != ReviewItem.PopScore.NONE)
-                movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getMyPopScore(), context));
+                holder.movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getMyPopScore(), context));
             else
-                movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
+                holder.movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
+        }
+    }
+
+    // total number of cells
+    @Override
+    public int getItemCount() {
+        return movies.size();
+    }
+
+
+    // stores and recycles views as they are scrolled off screen
+    public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+        ImageView poster, movieStatus;
+        TextView myTextView;
+
+        ViewHolder(View itemView) {
+            super(itemView);
+
+            poster = itemView.findViewById(R.id.moviePoster);
+            movieStatus = itemView.findViewById(R.id.movieStatus);
+
+            itemView.setOnClickListener(this);
         }
 
-        return view;
+        @Override
+        public void onClick(View view) {
+            if (mClickListener != null) mClickListener.onItemClick(view, getAdapterPosition());
+        }
     }
+
+    // convenience method for getting data at click position
+    public MovieItem getItem(int id) {
+        return movies.get(id);
+    }
+
+    // allows clicks events to be caught
+    public void setClickListener(ItemClickListener itemClickListener) {
+        this.mClickListener = itemClickListener;
+    }
+
+    // parent activity will implement this method to respond to click events
+    public interface ItemClickListener {
+        void onItemClick(View view, int position);
+    }
+
+    private Context context;
+    private ArrayList<MovieItem> movies;
 }

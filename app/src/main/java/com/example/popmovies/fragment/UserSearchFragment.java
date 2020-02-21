@@ -10,6 +10,8 @@ import android.widget.GridView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridUserAdapter;
@@ -18,9 +20,9 @@ import com.example.popmovies.utils.App;
 
 import java.util.ArrayList;
 
-public class UserSearchFragment extends Fragment implements AdapterView.OnItemClickListener{
+public class UserSearchFragment extends Fragment implements GridUserAdapter.ItemClickListener{
 
-    private GridView gridUser;
+    private RecyclerView gridUser;
     private ArrayList<UserItem> users = new ArrayList<UserItem>();
     private GridUserAdapter gridUserAdapter;
 
@@ -39,9 +41,10 @@ public class UserSearchFragment extends Fragment implements AdapterView.OnItemCl
         super.onViewCreated(view, savedInstanceState);
 
         gridUser = getView().findViewById(R.id.gridView);
+        gridUser.setLayoutManager(new GridLayoutManager(getContext(),3));
         gridUserAdapter = new GridUserAdapter(getContext(), users);
         gridUser.setAdapter(gridUserAdapter);
-        gridUser.setOnItemClickListener(this);
+        gridUserAdapter.setClickListener(this);
     }
 
     /*
@@ -55,7 +58,7 @@ public class UserSearchFragment extends Fragment implements AdapterView.OnItemCl
     }
 
     @Override
-    public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
+    public void onItemClick(View view, int position) {
         App.openUserActivity(gridUserAdapter.getItem(position));
     }
 }

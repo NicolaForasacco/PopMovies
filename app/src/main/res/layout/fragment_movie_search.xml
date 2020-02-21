@@ -5,12 +5,11 @@
     android:layout_height="match_parent"
     tools:context=".MovieSearchFragment">
 
-    <GridView
+    <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/gridView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:numColumns="3">
+        android:layout_height="match_parent">
 
-    </GridView>
+    </androidx.recyclerview.widget.RecyclerView>
 
 </FrameLayout>

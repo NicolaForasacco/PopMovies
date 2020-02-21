@@ -3,6 +3,8 @@ package com.example.popmovies.activity;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -37,7 +39,7 @@ import java.util.ArrayList;
 
 import static com.example.popmovies.utils.App.getContext;
 
-public class UserActivity extends AppCompatActivity implements AdapterView.OnItemClickListener{
+public class UserActivity extends AppCompatActivity implements GridMovieAdapter.ItemClickListener{
 
     private PreferencesManager pref;
     private UserItem user;
@@ -49,7 +51,7 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private JSONArray moviesIds;
     private GridMovieAdapter gridMovieAdapter;
-    private GridView gridMovie;
+    private RecyclerView gridMovie;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,9 +72,10 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
         followBtn = findViewById(R.id.followUser);
 
         gridMovie = findViewById(R.id.movieGridView);
+        gridMovie.setLayoutManager(new GridLayoutManager(this,3));
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
+        gridMovieAdapter.setClickListener(this);
         gridMovie.setAdapter(gridMovieAdapter);
-        gridMovie.setOnItemClickListener(this);
 
         ServerManager.user(user.getIdUser(), new Response.Listener<JSONObject>() {
             @Override
@@ -133,12 +136,6 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
         } catch (JSONException e) {
             Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
         }
-    }
-
-    @Override
-    public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
-
-        App.openMovieActivity(gridMovieAdapter.getItem(position));
     }
 
     private ArrayList<MovieItem> parseMovieListFromJson(JSONArray moviesArray) throws JSONException {
@@ -233,5 +230,10 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
             // user = db.getUserDetails(pref.loggedUser());
             // showUserDetails();
         }
+    }
+
+    @Override
+    public void onItemClick(View view, int position) {
+        App.openMovieActivity(gridMovieAdapter.getItem(position));
     }
 }

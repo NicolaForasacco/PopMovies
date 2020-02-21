@@ -156,7 +156,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         });
     }
 
-
     private ArrayList<MovieItem> parseMovieListFromJson(JSONArray moviesArray) throws JSONException {
 
         ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
