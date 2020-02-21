@@ -137,13 +137,14 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
             //tolgo il like dalla review
             review.setLikes(review.getLikes() - 1);
             review.setMyLike(false);
+            ServerManager.unlike(review.getMovie().getId(), review.getUser().getIdUser(), null, null);
         }else{
             //metto il like alla review
             review.setLikes(review.getLikes() + 1);
             review.setMyLike(true);
+            ServerManager.like(review.getMovie().getId(), review.getUser().getIdUser(), null, null);
         }
 
-        //TODO inviare like messo tolto al server
         feedAdapter.notifyDataSetChanged();
     }
 }
