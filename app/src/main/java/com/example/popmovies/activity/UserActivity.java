@@ -49,6 +49,7 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private JSONArray moviesIds;
     private GridMovieAdapter gridMovieAdapter;
+    private GridView gridMovie;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,7 +69,7 @@ public class UserActivity extends AppCompatActivity implements AdapterView.OnIte
         editBtn = findViewById(R.id.editProfileBtn);
         followBtn = findViewById(R.id.followUser);
 
-        GridView gridMovie = findViewById(R.id.movieGridView);
+        gridMovie = findViewById(R.id.movieGridView);
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovie.setAdapter(gridMovieAdapter);
         gridMovie.setOnItemClickListener(this);

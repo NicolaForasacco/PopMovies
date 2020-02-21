@@ -22,7 +22,6 @@
             app:layout_scrollInterpolator="@android:anim/decelerate_interpolator"
             app:contentScrim="?attr/colorPrimary">
 
-
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/userImage"
                 android:layout_width="140dp"
@@ -50,67 +49,72 @@
         android:layout_height="match_parent"
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        app:layout_anchor="@+id/userImage"
-        app:layout_anchorGravity="bottom|center">
-
-        <TextView
-            android:id="@+id/userName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:text="Nome Utente"
-            android:textColor="@android:color/black"
-            android:textSize="30dp" />
-
-        <Button
-            android:id="@+id/editProfileBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/colorPrimary"
-            android:text="@string/edit"
-            android:drawableLeft="@drawable/ic_edit_white_24dp"
-            android:textColor="@android:color/white"
-            android:visibility="gone"></Button>
-
-        <Button
-            android:id="@+id/followUser"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/colorPrimary"
-            android:text="@string/follow"
-            android:textColor="@android:color/white"
-            android:drawableLeft="@drawable/ic_person_add_white_24dp"
-            android:textStyle="normal"
-            android:drawablePadding="10dp"
-            android:padding="10dp"
-            android:layout_marginBottom="10dp"
-            android:visibility="gone"></Button>
-
-        <View
-            style="@style/Divider"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Last movie seen"
-            android:layout_marginBottom="10dp"/>
-
-        <GridView
-            android:id="@+id/movieGridView"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:numColumns="3">
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_anchor="@+id/userImage">
 
-        </GridView>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical">
 
-    </LinearLayout>
+                <TextView
+                    android:id="@+id/userName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:text="Nome Utente"
+                    android:textColor="@android:color/black"
+                    android:textSize="30dp" />
+
+                <Button
+                    android:id="@+id/editProfileBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@color/colorPrimary"
+                    android:text="@string/edit"
+                    android:drawableLeft="@drawable/ic_edit_white_24dp"
+                    android:textColor="@android:color/white"
+                    android:visibility="gone"></Button>
+
+                <Button
+                    android:id="@+id/followUser"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@color/colorPrimary"
+                    android:text="@string/follow"
+                    android:textColor="@android:color/white"
+                    android:drawableLeft="@drawable/ic_person_add_white_24dp"
+                    android:textStyle="normal"
+                    android:drawablePadding="10dp"
+                    android:padding="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:visibility="gone"></Button>
+
+                <View
+                    style="@style/Divider"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Last movie seen"
+                    android:layout_marginBottom="10dp"/>
+
+            </LinearLayout>
+
+            <GridView
+                android:id="@+id/movieGridView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:numColumns="3"/>
+
+        </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
 

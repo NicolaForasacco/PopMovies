@@ -114,8 +114,8 @@ public class ServerManager {
 
     private static RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            // mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
-            mRequestQueue = Volley.newRequestQueue(App.getContext());
+            mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per test locali
+            //mRequestQueue = Volley.newRequestQueue(App.getContext());
         }
         return mRequestQueue;
     }

@@ -290,7 +290,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             } else
                 worstReviewObject = null;
 
-            if(movie.getPopScore() != ReviewItem.PopScore.NONE) {
+            if(bestReview != null && worstReview != null) {
                 findViewById(R.id.allReviewBtn).setVisibility(View.VISIBLE);
                 findViewById(R.id.allReviewBtn).setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -485,6 +485,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     @Override
     public void onDialogPositiveClick(DialogFragment dialog) {
 
+        if(!movie.isSeen())
+            changeStatusInWatchlist(movie.isInWatchList());
+
         myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
                                             movie,
                                             ((EditText)dialog.getDialog().findViewById(R.id.reviewEdit)).getText().toString(),
@@ -514,6 +517,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         db.updateReview(myReview);
                     else
                         db.addReview(myReview);
+
                     movie.setSeen(true);
 
                     showMovieDetails(movie);
