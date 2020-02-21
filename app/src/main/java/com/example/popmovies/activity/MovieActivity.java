@@ -377,13 +377,14 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         //tolgo il like dalla review
                         bestReview.setLikes(bestReview.getLikes() - 1);
                         bestReview.setMyLike(false);
+                        ServerManager.unlike(bestReview.getMovie().getId(), bestReview.getUser().getIdUser(), null, null);
                     }else{
                         //metto il like alla review
                         bestReview.setLikes(bestReview.getLikes() + 1);
                         bestReview.setMyLike(true);
+                        ServerManager.like(bestReview.getMovie().getId(), bestReview.getUser().getIdUser(), null, null);
                     }
-
-                    sendLikes(bestReview);
+                    showReviews();
                 }
             });
 
@@ -424,13 +425,14 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         //tolgo il like dalla review
                         worstReview.setLikes(worstReview.getLikes() - 1);
                         worstReview.setMyLike(false);
+                        ServerManager.unlike(worstReview.getMovie().getId(), worstReview.getUser().getIdUser(), null, null);
                     }else{
                         //metto il like alla review
                         worstReview.setLikes(worstReview.getLikes() + 1);
                         worstReview.setMyLike(true);
+                        ServerManager.like(worstReview.getMovie().getId(), worstReview.getUser().getIdUser(), null, null);
                     }
-
-                    sendLikes(worstReview);
+                    showReviews();
                 }
             });
 
@@ -454,11 +456,6 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 worstReviewLyt.findViewById(R.id.worstLikesTxt).setVisibility(View.GONE);
             }
         }
-    }
-
-    private void sendLikes(ReviewItem reviewItem){
-        //TODO inviare il like messo o tolto e poi ?
-        showReviews();
     }
 
     private void showReviewForm(ReviewItem review){

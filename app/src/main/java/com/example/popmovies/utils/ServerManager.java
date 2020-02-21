@@ -11,9 +11,11 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.HttpHeaderParser;
 import com.android.volley.toolbox.HurlStack;
 import com.android.volley.toolbox.ImageLoader;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.popmovies.R;
 import com.example.popmovies.model.ReviewItem;
@@ -89,9 +91,37 @@ public class ServerManager {
         jsonRequest(url, success, error);
     }
 
+    public static void like(String movie, int user, Response.Listener<String> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/movies/" + movie + "/reviews/" + user + "/like";
+        responselessPost(url, success, error);
+    }
+
+    public static void unlike(String movie, int user, Response.Listener<String> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/movies/" + movie + "/reviews/" + user + "/like";
+        responselessDelete(url, success, error);
+    }
+
     public static void getImage(String url, ImageView imageView, int defaultImageResId){
         RequestController.getInstance(App.getContext()).getImageLoader()
                 .get(url, ImageLoader.getImageListener(imageView, defaultImageResId,defaultImageResId));
+    }
+
+    private static void responselessPost(String url, Response.Listener<String> success, Response.ErrorListener error) {
+        responselessRequest(url, Request.Method.POST, success, error);
+    }
+
+    private static void responselessDelete(String url, Response.Listener<String> success, Response.ErrorListener error) {
+        responselessRequest(url, Request.Method.DELETE, success, error);
+    }
+
+    private static void responselessRequest(String url, int method, Response.Listener<String> success, Response.ErrorListener error) {
+        StringRequest request = new StringRequest(method, url, success, error) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                return LoginManager.getHeaders();
+            }
+        };
+        getRequestQueue().add(request);
     }
 
     private static void jsonRequest(String url, Response.Listener<JSONObject> success, Response.ErrorListener error) {
