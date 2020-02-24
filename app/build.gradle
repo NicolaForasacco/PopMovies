@@ -33,8 +33,6 @@ dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.recyclerview:recyclerview:1.0.0'
     testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'androidx.getNextPageMoviesFromServer.ext:junit:1.1.0'
-    androidTestImplementation 'androidx.getNextPageMoviesFromServer.espresso:espresso-core:3.1.1'
     implementation 'com.android.volley:volley:1.1.1'
     implementation 'org.jetbrains:annotations-java5:15.0'
     implementation 'de.hdodenhof:circleimageview:3.0.1'

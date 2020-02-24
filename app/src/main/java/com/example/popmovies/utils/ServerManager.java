@@ -56,6 +56,11 @@ public class ServerManager {
         jsonPost(url, review.toJson(), success, error);
     }
 
+    public static void unSeen(String id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/movies/" + id + "/unseen";
+        jsonPost(url, new JSONObject(), success, error);
+    }
+
     public static void getAllReviews(String movieId, Response.Listener<JSONObject> success, Response.ErrorListener error){
         String url = BASE_URL + "/movies/" + movieId + "/reviews";
         jsonRequest(url, success, error);

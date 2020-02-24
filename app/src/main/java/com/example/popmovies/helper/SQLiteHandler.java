@@ -417,4 +417,14 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         }else
             return false;
     }
+
+    public boolean removeReview(ReviewItem reviewItem){
+        SQLiteDatabase db = getWritableDatabase();
+        String selection = KEY_USER_ID + "=? AND " + KEY_MOVIE_ID + "=?";
+        // String[] selectionArgs = {Integer.toString(idUser), Integer.toString(idUser, idMovie)};
+        String[] selectionArgs = {Integer.toString(reviewItem.getUser().getIdUser()), reviewItem.getMovie().getId()};
+        db.delete(SEEN_TABLE, selection, selectionArgs);
+        db.close();
+        return false;
+    }
 }

@@ -12,9 +12,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.Button;
-import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,7 +26,6 @@ import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.DbBitmapUtility;
 import com.example.popmovies.utils.ServerManager;
 
 import org.json.JSONArray;
@@ -58,12 +55,22 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user);
 
-        componentInit();
-
         db = new SQLiteHandler(getApplicationContext());
         pref = new PreferencesManager(getApplicationContext());
 
         user = getIntent().getParcelableExtra("user");
+
+        componentInit();
+
+        showUserDetails();
+    }
+
+    private void componentInit(){
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle("");
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         userName = findViewById(R.id.userName);
         userImage = findViewById(R.id.userImage);
@@ -76,8 +83,10 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovieAdapter.setClickListener(this);
         gridMovie.setAdapter(gridMovieAdapter);
+    }
 
-        ServerManager.user(user.getIdUser(), new Response.Listener<JSONObject>() {
+    private void getUserFromServer(int userId){
+        ServerManager.user(userId, new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
                 try {
@@ -87,6 +96,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                     moviesIds = response.getJSONArray("lastMovies");
 
                     showUserDetails();
+                    showMovies();
 
                 } catch (JSONException e) {
                     Toast.makeText(UserActivity.this, "Something went wrong with json", Toast.LENGTH_LONG).show();
@@ -100,15 +110,8 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         });
     }
 
-    private void componentInit(){
-
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle("");
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-    }
-
     private void showMovies(){
+        movies.clear();
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -164,10 +167,12 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         }
     }
 
-    void showUserDetails(){
+    private void showUserDetails(){
+
         userName.setText(user.getName());
-        ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.avatar_placeholder);
-        showMovies();
+
+        if(user.getImageUrl() != null)
+            ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.avatar_placeholder);
 
         if(user.getIdUser() == pref.loggedUser()){   //l'utente che visualizza questa activity è l'utente loggato
             editBtn.setVisibility(View.VISIBLE);
@@ -226,10 +231,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
     protected void onResume() {
         super.onResume();
 
-        if(user.getIdUser() == pref.loggedUser()) {
-            // user = db.getUserDetails(pref.loggedUser());
-            // showUserDetails();
-        }
+        getUserFromServer(user.getIdUser());
     }
 
     @Override

@@ -42,22 +42,22 @@ public class EditProfileActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edit_profile);
 
+        db = new SQLiteHandler(getApplicationContext());
+        pref = new PreferencesManager(getApplicationContext());
+
+        user = db.getUserDetails(pref.loggedUser());
+
+        componentInit();
+        showUserDetails();
+    }
+
+    private void componentInit(){
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         editName = findViewById(R.id.editName);
         imageView = findViewById(R.id.editImage);
-
-        db = new SQLiteHandler(getApplicationContext());
-        pref = new PreferencesManager(getApplicationContext());
-
-        user = db.getUserDetails(pref.loggedUser());
-
-        editName.setText(user.getName());
-
-        if(user.getImage() != null)
-            imageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));
 
         imageView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -68,7 +68,15 @@ public class EditProfileActivity extends AppCompatActivity {
         });
     }
 
-    public void loadImagefromGallery() {
+    private void showUserDetails(){
+
+        editName.setText(user.getName());
+
+        if(user.getImage() != null)
+            imageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));
+    }
+
+    private void loadImagefromGallery() {
         Intent galleryIntent = new Intent(Intent.ACTION_PICK,
                 android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         startActivityForResult(galleryIntent, RESULT_LOAD_IMG);
@@ -98,7 +106,7 @@ public class EditProfileActivity extends AppCompatActivity {
         }
     }
 
-    void confirmSendChanges(){
+    private void confirmSendChanges(){
 
         String newName = editName.getText().toString();
 

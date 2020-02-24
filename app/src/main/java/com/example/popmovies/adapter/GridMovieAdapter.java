@@ -4,9 +4,7 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.BaseAdapter;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,6 +19,8 @@ import java.util.ArrayList;
 
 public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.ViewHolder> {
 
+    private Context context;
+    private ArrayList<MovieItem> movies;
     private LayoutInflater mInflater;
     private ItemClickListener mClickListener;
 
@@ -63,11 +63,9 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
         return movies.size();
     }
 
-
     // stores and recycles views as they are scrolled off screen
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         ImageView poster, movieStatus;
-        TextView myTextView;
 
         ViewHolder(View itemView) {
             super(itemView);
@@ -98,7 +96,4 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
     public interface ItemClickListener {
         void onItemClick(View view, int position);
     }
-
-    private Context context;
-    private ArrayList<MovieItem> movies;
 }

@@ -120,15 +120,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         seenBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (!movie.isSeen()) {
+                if (!movie.isSeen())
                     showReviewForm(null);
-                } else {
-                    // TODO richiesta server eliminazione review e quindi eseguire le operazioni in locale dopo la risposta del server
-                    movie.setSeen(false);
-                    myReview = null;
-
-                    showMovieDetails(movie);
-                }
+                else
+                    removeReview();
             }
         });
 
@@ -245,7 +240,6 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private void parseReviews(JSONObject response){
 
         try {
-
             if (movie.isSeen())
                 myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
                         movie,
@@ -269,7 +263,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                         bestReviewObject.getInt("likes"));
                 bestReview.setMyLike(bestReviewObject.getBoolean("myLike"));
             } else
-                 bestReviewObject = null;
+                 bestReview = null;
 
             JSONObject worstReviewObject;
             if (response.has("worstReview")) {
@@ -288,7 +282,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
                 worstReview.setMyLike(worstReviewObject.getBoolean("myLike"));
             } else
-                worstReviewObject = null;
+                worstReview = null;
 
             if(bestReview != null && worstReview != null) {
                 findViewById(R.id.allReviewBtn).setVisibility(View.VISIBLE);
@@ -359,7 +353,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
             ((TextView)myReviewLyt.findViewById(R.id.myReview)).setText(myReview.getReview());
             ((ImageView)myReviewLyt.findViewById(R.id.myPopScore)).setImageDrawable(ResourseManager.getPopScoreImage(myReview.getPopScore(), getApplicationContext()));
-        }
+        }else
+            myReviewLyt.setVisibility(View.GONE);
 
         if(bestReview != null){
             bestReviewLyt.setVisibility(View.VISIBLE);
@@ -407,7 +402,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
                 bestLikesTxt.setVisibility(View.GONE);
             }
-        }
+        } else
+            bestReviewLyt.setVisibility(View.GONE);
 
         if(worstReview != null){
             worstReviewLyt.setVisibility(View.VISIBLE);
@@ -455,7 +451,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
                 worstReviewLyt.findViewById(R.id.worstLikesTxt).setVisibility(View.GONE);
             }
-        }
+        } else
+            worstReviewLyt.setVisibility(View.GONE);
     }
 
     private void showReviewForm(ReviewItem review){
@@ -531,5 +528,26 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             e.printStackTrace();
             Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
         }
+    }
+
+    private void removeReview(){
+        ServerManager.unSeen(movie.getId(), new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+
+                if(db.isMovieSeen(pref.loggedUser(), movie.getId()))
+                    db.removeReview(myReview);
+
+                movie.setSeen(false);
+                myReview = null;
+
+                getMovieDetailsFromServer(movie.getId());
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_LONG);
+            }
+        });
     }
 }

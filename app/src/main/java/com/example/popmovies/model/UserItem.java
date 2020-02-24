@@ -12,7 +12,7 @@ public class UserItem implements Parcelable {
 
     private String name;
     private String email;
-    private String imageUrl;
+    private String imageUrl = "";
 
     private byte[] image;
 

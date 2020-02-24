@@ -32,11 +32,8 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
     private final ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private GridMovieAdapter gridMovieAdapter;
     private String  query;
-    private int totalPages;
-    private int nextPage;
-    private boolean isLoading;
-    private boolean hasMorePages;
-    private boolean isRefreshing;
+    private int totalPages, nextPage;
+    private boolean isLoading, hasMorePages, isRefreshing;
 
     public MovieSearchFragment() {}
 
