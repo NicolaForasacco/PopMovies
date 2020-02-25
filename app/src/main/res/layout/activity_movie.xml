@@ -231,10 +231,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:background="#00FFFFFF"
                         android:scaleType="fitCenter"
                         android:tag="Not seen"
-                        app:srcCompat="@drawable/ic_not_seen_black_24dp" />
+                        app:srcCompat="@drawable/ic_not_seen_black_24dp"
+                        android:background="?android:attr/selectableItemBackground"/>
 
                     <TextView
                         android:id="@+id/seenTxt"
@@ -249,16 +249,17 @@
                     android:layout_weight="1"
                     android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:gravity="center_horizontal">
+                    android:gravity="center_horizontal"
+                    android:background="?attr/selectableItemBackground">
 
                     <ImageButton
                         android:id="@+id/watchlistButton"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:background="#00AAAAAA"
                         android:scaleType="fitCenter"
-                        app:srcCompat="@drawable/ic_watchlist_add_black_24dp" />
+                        app:srcCompat="@drawable/ic_watchlist_add_black_24dp"
+                        android:background="?android:attr/selectableItemBackground"/>
 
                     <TextView
                         android:id="@+id/watchListTxt"
@@ -274,17 +275,18 @@
                     android:layout_weight="1"
                     android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:gravity="center_horizontal">
+                    android:gravity="center_horizontal"
+                    android:foreground="?android:attr/selectableItemBackground">
 
                     <ImageButton
                         android:id="@+id/shareButton"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:background="#00FFFFFF"
                         android:scaleType="fitCenter"
                         app:srcCompat="@drawable/ic_share_black_24dp"
-                        android:contentDescription="Share" />
+                        android:contentDescription="Share"
+                        android:background="?android:attr/selectableItemBackground"/>
 
                     <TextView
                         android:id="@+id/shareTxt"

@@ -107,8 +107,18 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     @Override
     public boolean onQueryTextChange(String query) {
-        progressBar.setVisibility(View.VISIBLE);
-        doSearch(query);
+
+        movies.clear();
+        users.clear();
+        movieSearchFragment.showMovie(movies,"",0);
+        userSearchFragment.showUsers(users);
+
+        if(!query.isEmpty()){
+            progressBar.setVisibility(View.VISIBLE);
+            doSearch(query);
+        }else
+            progressBar.setVisibility(View.GONE);
+
         return false;
     }
 
