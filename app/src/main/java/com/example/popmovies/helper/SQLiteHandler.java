@@ -158,8 +158,8 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_EMAIL, user.getEmail());
             values.put(KEY_NAME, user.getName());
 
-            if(user.getImage()!= null)
-                values.put(KEY_IMAGE, user.getImage());
+            /*if(user.getImage()!= null)
+                values.put(KEY_IMAGE, user.getImage());*/
 
             if(!user.getImageUrl().isEmpty())
                 values.put(KEY_IMAGE_URL, user.getImageUrl());
@@ -201,8 +201,8 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
             values.put(KEY_NAME, user.getName());
 
-            if(user.getImage()!= null)
-                values.put(KEY_IMAGE, user.getImage());
+            /*if(user.getImage()!= null)
+                values.put(KEY_IMAGE, user.getImage());*/
 
             if(!user.getImageUrl().isEmpty())
                 values.put(KEY_IMAGE_URL, user.getImageUrl());

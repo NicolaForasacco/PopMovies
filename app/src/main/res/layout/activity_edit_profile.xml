@@ -45,7 +45,8 @@
             android:layout_height="wrap_content"
             android:text="Change profile image"
             android:layout_marginTop="10dp"
-            android:textColor="@android:color/white"/>
+            android:textColor="@android:color/white"
+            android:visibility="gone"/>
 
     </LinearLayout>
 

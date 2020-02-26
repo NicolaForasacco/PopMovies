@@ -3,6 +3,9 @@ package com.example.popmovies.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import com.android.volley.toolbox.ByteArrayPool;
+import com.example.popmovies.utils.DbBitmapUtility;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -40,6 +43,14 @@ public class UserItem implements Parcelable {
     }
 
     public UserItem(){}
+
+    public JSONObject toJson() throws JSONException {
+        JSONObject json = new JSONObject();
+        json.put("id", idUser);
+        json.put("name", name);
+        json.put("email", email);
+        return json;
+    }
 
     //region Getter
 

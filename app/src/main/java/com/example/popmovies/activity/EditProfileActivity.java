@@ -13,23 +13,28 @@ import android.provider.MediaStore;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
 import com.example.popmovies.R;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.DbBitmapUtility;
 import com.example.popmovies.utils.PermissionController;
+import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.textfield.TextInputEditText;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class EditProfileActivity extends AppCompatActivity {
 
     private TextInputEditText editName;
-    private ImageView imageView;
+    private ImageView userImageView;
 
     private static int RESULT_LOAD_IMG = 1;
     private SQLiteHandler db;
@@ -57,13 +62,13 @@ public class EditProfileActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         editName = findViewById(R.id.editName);
-        imageView = findViewById(R.id.editImage);
+        userImageView = findViewById(R.id.editImage);
 
-        imageView.setOnClickListener(new View.OnClickListener() {
+        userImageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                PermissionController.isReadStoragePermissionGranted(EditProfileActivity.this);
-                loadImagefromGallery();
+                //PermissionController.isReadStoragePermissionGranted(EditProfileActivity.this);
+                //loadImagefromGallery();
             }
         });
     }
@@ -72,8 +77,11 @@ public class EditProfileActivity extends AppCompatActivity {
 
         editName.setText(user.getName());
 
-        if(user.getImage() != null)
-            imageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));
+        /*if(user.getImage() != null)
+            userImageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));*/
+
+        if(!user.getImageUrl().isEmpty())
+            ServerManager.getImage(user.getImageUrl(), userImageView, R.drawable.avatar_placeholder);
     }
 
     private void loadImagefromGallery() {
@@ -99,7 +107,7 @@ public class EditProfileActivity extends AppCompatActivity {
                 String picturePath = cursor.getString(columnIndex);
                 cursor.close();
                 newImage = BitmapFactory.decodeFile(picturePath);
-                imageView.setImageBitmap(newImage);
+                userImageView.setImageBitmap(newImage);
             }
         } catch (Exception e) {
             Toast.makeText(this, "Something went wrong", Toast.LENGTH_LONG).show();
@@ -112,13 +120,33 @@ public class EditProfileActivity extends AppCompatActivity {
 
         if(!newName.equalsIgnoreCase(user.getName()))
             user.setName(newName);
-        if(newImage != null)
-            user.setImage(DbBitmapUtility.getBytes(newImage));
 
-        //TODO inviare dati al server e mostrare messaggio di errore se serve
+        /*if(newImage != null)
+            user.setImage(DbBitmapUtility.getBytes(newImage));*/
 
-        db.updateUserDetails(user);
-        finish();
+        try {
+
+            ServerManager.updateUser(user, new Response.Listener<JSONObject>() {
+                @Override
+                public void onResponse(JSONObject response) {
+
+                    try {
+                        user = new UserItem(response);
+                    }catch (JSONException e){}
+
+                    db.updateUserDetails(user);
+                    finish();
+                }
+            }, new Response.ErrorListener() {
+                @Override
+                public void onErrorResponse(VolleyError error) {
+                    Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                }
+            });
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
+        }
 
         return;
     }

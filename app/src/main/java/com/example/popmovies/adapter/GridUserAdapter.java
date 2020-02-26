@@ -15,6 +15,7 @@ import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.DbBitmapUtility;
 import com.example.popmovies.utils.ResourseManager;
 import com.example.popmovies.utils.ServerManager;
 
@@ -49,7 +50,12 @@ public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.ViewHo
         UserItem user = users.get(position);
 
         holder.name.setText(user.getName());
-        ServerManager.getImage(user.getImageUrl(), holder.image, R.drawable.avatar_placeholder);
+
+        /*if(user.getImage() != null)
+            holder.image.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));*/
+
+        if(!user.getImageUrl().isEmpty())
+            ServerManager.getImage(user.getImageUrl(), holder.image, R.drawable.avatar_placeholder);
     }
 
     // total number of cells

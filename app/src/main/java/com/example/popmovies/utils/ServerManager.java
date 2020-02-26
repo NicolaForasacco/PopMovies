@@ -19,6 +19,7 @@ import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.popmovies.R;
 import com.example.popmovies.model.ReviewItem;
+import com.example.popmovies.model.UserItem;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -54,6 +55,11 @@ public class ServerManager {
     public static void setSeen(String id, ReviewItem review, Response.Listener<JSONObject> success, Response.ErrorListener error) throws JSONException {
         String url = BASE_URL + "/movies/" + id + "/seen";
         jsonPost(url, review.toJson(), success, error);
+    }
+
+    public static void updateUser(UserItem userItem, Response.Listener<JSONObject> success, Response.ErrorListener error) throws JSONException{
+        String url = BASE_URL + "/users/" + userItem.getIdUser();
+        jsonPost(url, userItem.toJson(), success, error);
     }
 
     public static void unSeen(String id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
@@ -149,8 +155,8 @@ public class ServerManager {
 
     private static RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            //mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per getNextPageMoviesFromServer locali
-            mRequestQueue = Volley.newRequestQueue(App.getContext());
+            mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per getNextPageMoviesFromServer locali
+            //mRequestQueue = Volley.newRequestQueue(App.getContext());
         }
         return mRequestQueue;
     }
