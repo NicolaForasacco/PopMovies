@@ -24,6 +24,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             KEY_NAME,
             KEY_EMAIL,
             KEY_IMAGE,
+            KEY_IMAGE_URL,
 
             MOVIES_TABLE,
             KEY_MOVIE_ID,
@@ -48,6 +49,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         KEY_NAME = context.getString(R.string.KeyUserName);
         KEY_EMAIL = context.getString(R.string.KeyUserEmail);
         KEY_IMAGE = context.getString(R.string.KeyUserImage);
+        KEY_IMAGE_URL = context.getString(R.string.KeyUserImageUrl);
 
         MOVIES_TABLE = context.getString(R.string.KeyMovieTable);
         KEY_MOVIE_ID = context.getString(R.string.KeyMovieId);
@@ -69,9 +71,10 @@ public class SQLiteHandler extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase sqLiteDatabase) {
 
         String CREATE_USERS_TABLE = "CREATE TABLE " + USERS_TABLE + "("
-                + KEY_USER_ID + " INTEGER PRIMARY KEY,"
-                + KEY_NAME + " TEXT,"
-                + KEY_EMAIL + " TEXT UNIQUE,"
+                + KEY_USER_ID + " INTEGER PRIMARY KEY, "
+                + KEY_NAME + " TEXT, "
+                + KEY_EMAIL + " TEXT UNIQUE, "
+                + KEY_IMAGE_URL + " TEXT, "
                 + KEY_IMAGE + " BLOB "+ ")";
 
         String CREATE_MOVIE_TABLE = "CREATE TABLE " + MOVIES_TABLE + "("
@@ -155,6 +158,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_EMAIL, user.getEmail());
             values.put(KEY_NAME, user.getName());
 
+            if(user.getImage()!= null)
+                values.put(KEY_IMAGE, user.getImage());
+
+            if(!user.getImageUrl().isEmpty())
+                values.put(KEY_IMAGE_URL, user.getImageUrl());
+
             db.insert(USERS_TABLE,null, values);
             db.close();
             return true;
@@ -191,7 +200,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             ContentValues values = new ContentValues();
 
             values.put(KEY_NAME, user.getName());
-            values.put(KEY_IMAGE, user.getImage());
+
+            if(user.getImage()!= null)
+                values.put(KEY_IMAGE, user.getImage());
+
+            if(!user.getImageUrl().isEmpty())
+                values.put(KEY_IMAGE_URL, user.getImageUrl());
 
             db.update(USERS_TABLE, values, KEY_USER_ID + "=?", new String[]{Integer.toString(user.getIdUser())});
 
@@ -237,6 +251,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             user.setName(cursor.getString(cursor.getColumnIndex(KEY_NAME)));
             user.setIdUser(idUser);
             user.setImage(cursor.getBlob(cursor.getColumnIndex(KEY_IMAGE)));
+            user.setImageUrl(cursor.getString(cursor.getColumnIndex(KEY_IMAGE_URL)));
             user.setEmail(cursor.getString(cursor.getColumnIndex(KEY_EMAIL)));
 
             db.close();

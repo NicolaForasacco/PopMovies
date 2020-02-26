@@ -276,7 +276,7 @@
                     android:layout_height="match_parent"
                     android:orientation="vertical"
                     android:gravity="center_horizontal"
-                    android:foreground="?android:attr/selectableItemBackground">
+                    android:background="?android:attr/selectableItemBackground">
 
                     <ImageButton
                         android:id="@+id/shareButton"

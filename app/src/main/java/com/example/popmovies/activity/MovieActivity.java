@@ -359,9 +359,19 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         if(bestReview != null){
             bestReviewLyt.setVisibility(View.VISIBLE);
 
+            View.OnClickListener userClick = new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    App.openUserActivity(bestReview.getUser());
+                }
+            };
+
             ServerManager.getImage(bestReview.getUser().getImageUrl(),(ImageView)bestReviewLyt.findViewById(R.id.userImageBest), R.drawable.avatar_placeholder);
+            ((ImageView)bestReviewLyt.findViewById(R.id.userImageBest)).setOnClickListener(userClick);
 
             ((TextView)bestReviewLyt.findViewById(R.id.userNameBest)).setText(bestReview.getUser().getName());
+            ((TextView)bestReviewLyt.findViewById(R.id.userNameBest)).setOnClickListener(userClick);
+
             ((TextView)bestReviewLyt.findViewById(R.id.reviewBest)).setText(bestReview.getReview());
             ((ImageView)bestReviewLyt.findViewById(R.id.popScoreBest)).setImageDrawable(ResourseManager.getPopScoreImage(bestReview.getPopScore(),getApplicationContext()));
 
@@ -408,9 +418,19 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         if(worstReview != null){
             worstReviewLyt.setVisibility(View.VISIBLE);
 
+            View.OnClickListener userClick = new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    App.openUserActivity(worstReview.getUser());
+                }
+            };
+
             ServerManager.getImage(worstReview.getUser().getImageUrl(),(ImageView)worstReviewLyt.findViewById(R.id.userImageWorst), R.drawable.avatar_placeholder);
+            ((ImageView)worstReviewLyt.findViewById(R.id.userImageWorst)).setOnClickListener(userClick);
 
             ((TextView)worstReviewLyt.findViewById(R.id.userNameWorst)).setText(worstReview.getUser().getName());
+            ((TextView)worstReviewLyt.findViewById(R.id.userNameWorst)).setOnClickListener(userClick);
+
             ((TextView)worstReviewLyt.findViewById(R.id.reviewWorst)).setText(worstReview.getReview());
             ((ImageView)worstReviewLyt.findViewById(R.id.popScoreWorst)).setImageDrawable(ResourseManager.getPopScoreImage(worstReview.getPopScore(),getApplicationContext()));
 
