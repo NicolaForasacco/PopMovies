@@ -48,14 +48,8 @@ public class GeofenceManager extends BroadcastReceiver implements Response.Liste
     public static final int DEFAULT_RADIUS_IN_METERS = 100;
     public static final int DEFAULT_DWELL_TIME_IN_MINUTES = 60;
     private static final String TAG = "GeofenceManager";
-    private static Activity activity;
 
-    public static void init(Activity activity) {
-        GeofenceManager.activity = activity;
-
-        if (!hasPermission())
-            askPermission();
-
+    public static void init() {
         if (hasPermission()) {
             LocationServices.getFusedLocationProviderClient(App.getContext())
                     .getLastLocation()
@@ -108,12 +102,12 @@ public class GeofenceManager extends BroadcastReceiver implements Response.Liste
     }
 
     // Controlla se sono stati dati i permessi per accedere alla posizione
-    private static Boolean hasPermission() {
-        return ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    public static Boolean hasPermission() {
+        return ContextCompat.checkSelfPermission(App.getContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
     // Chiede i permessi
-    private static void askPermission() {
+    public static void askPermission(Activity activity) {
         // show permission rationale
         ActivityCompat.requestPermissions(activity, new String[] {Manifest.permission.ACCESS_FINE_LOCATION}, 1); // TODO questo uno solo soletto non va bene
     }
@@ -183,7 +177,7 @@ public class GeofenceManager extends BroadcastReceiver implements Response.Liste
         ArrayList<Geofence> geofences = parseLocations(response);
         GeofencingRequest request = buildRequest(geofences);
         PendingIntent pendingIntent = buildIntent();
-        GeofencingClient geofencingClient = LocationServices.getGeofencingClient(GeofenceManager.this.activity);
+        GeofencingClient geofencingClient = LocationServices.getGeofencingClient(App.getContext());
         geofencingClient.addGeofences(request, pendingIntent)
                 .addOnSuccessListener(success)
                 .addOnFailureListener(failure);

@@ -70,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
         else {
             user = db.getUserDetails(pref.loggedUser());
             userInterfaceInit();
-            GeofenceManager.init(this);
+            if (pref.wantsLocationNotifications()) GeofenceManager.init();
         }
     }
 

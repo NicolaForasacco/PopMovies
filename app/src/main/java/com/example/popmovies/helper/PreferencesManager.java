@@ -37,4 +37,13 @@ public class PreferencesManager {
     public int loggedUser(){
         return sharedPref.getInt(context.getResources().getString(R.string.userIdKey), -1);
     }
+
+    public boolean wantsLocationNotifications() {
+        return sharedPref.getBoolean("locationNotifications", false);
+    }
+
+    public void setLocationNotifications(boolean b) {
+        editor.putBoolean("locationNotifications", b);
+        editor.commit();
+    }
 }
