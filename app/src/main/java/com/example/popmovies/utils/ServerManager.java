@@ -14,6 +14,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.HttpHeaderParser;
 import com.android.volley.toolbox.HurlStack;
 import com.android.volley.toolbox.ImageLoader;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
@@ -21,6 +22,7 @@ import com.example.popmovies.R;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -112,9 +114,24 @@ public class ServerManager {
         responselessDelete(url, success, error);
     }
 
+    public static void cinemas(double lat, double log, Response.Listener<JSONArray> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/cinemas/" + lat + "/" + log;
+        arrayRequest(url, success, error);
+    }
+
     public static void getImage(String url, ImageView imageView, int defaultImageResId){
         RequestController.getInstance(App.getContext()).getImageLoader()
                 .get(url, ImageLoader.getImageListener(imageView, defaultImageResId,defaultImageResId));
+    }
+
+    private static void arrayRequest(String url, Response.Listener<JSONArray> success, Response.ErrorListener error) {
+        JsonArrayRequest request = new JsonArrayRequest(url, success, error) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                return LoginManager.getHeaders();
+            }
+        };
+        getRequestQueue().add(request);
     }
 
     private static void responselessPost(String url, Response.Listener<String> success, Response.ErrorListener error) {
