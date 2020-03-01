@@ -29,6 +29,7 @@
     <string name="KeyUserEmail">"email"</string>
     <string name="KeyUserImage">"image"</string>
     <string name="KeyUserImageUrl">"imageUrl"</string>
+    <string name="KeyUserBio">"bio"</string>
 
     <string name="KeyMovieTable">movies</string>
     <string name="KeyMovieId">idMovie</string>

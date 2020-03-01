@@ -41,6 +41,7 @@ public class EditProfileActivity extends AppCompatActivity {
     private PreferencesManager pref;
     private UserItem user;
     private Bitmap newImage;
+    private TextInputEditText editBio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +63,7 @@ public class EditProfileActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         editName = findViewById(R.id.editName);
+        editBio = findViewById(R.id.editBio);
         userImageView = findViewById(R.id.editImage);
 
         userImageView.setOnClickListener(new View.OnClickListener() {
@@ -76,6 +78,7 @@ public class EditProfileActivity extends AppCompatActivity {
     private void showUserDetails(){
 
         editName.setText(user.getName());
+        editBio.setText(user.getBio());
 
         /*if(user.getImage() != null)
             userImageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));*/
@@ -117,9 +120,13 @@ public class EditProfileActivity extends AppCompatActivity {
     private void confirmSendChanges(){
 
         String newName = editName.getText().toString();
+        String newBio = editBio.getText().toString();
 
         if(!newName.equalsIgnoreCase(user.getName()))
             user.setName(newName);
+
+        if(!newBio.equalsIgnoreCase(user.getBio()))
+            user.setBio(newBio);
 
         /*if(newImage != null)
             user.setImage(DbBitmapUtility.getBytes(newImage));*/

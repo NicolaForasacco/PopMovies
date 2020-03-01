@@ -25,6 +25,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             KEY_EMAIL,
             KEY_IMAGE,
             KEY_IMAGE_URL,
+            KEY_BIO,
 
             MOVIES_TABLE,
             KEY_MOVIE_ID,
@@ -50,6 +51,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         KEY_EMAIL = context.getString(R.string.KeyUserEmail);
         KEY_IMAGE = context.getString(R.string.KeyUserImage);
         KEY_IMAGE_URL = context.getString(R.string.KeyUserImageUrl);
+        KEY_BIO = context.getString(R.string.KeyUserBio);
 
         MOVIES_TABLE = context.getString(R.string.KeyMovieTable);
         KEY_MOVIE_ID = context.getString(R.string.KeyMovieId);
@@ -75,6 +77,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
                 + KEY_NAME + " TEXT, "
                 + KEY_EMAIL + " TEXT UNIQUE, "
                 + KEY_IMAGE_URL + " TEXT, "
+                + KEY_BIO + " TEXT, "
                 + KEY_IMAGE + " BLOB "+ ")";
 
         String CREATE_MOVIE_TABLE = "CREATE TABLE " + MOVIES_TABLE + "("
@@ -157,6 +160,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             values.put(KEY_USER_ID, user.getIdUser());
             values.put(KEY_EMAIL, user.getEmail());
             values.put(KEY_NAME, user.getName());
+            values.put(KEY_BIO, user.getBio());
 
             /*if(user.getImage()!= null)
                 values.put(KEY_IMAGE, user.getImage());*/
@@ -200,6 +204,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             ContentValues values = new ContentValues();
 
             values.put(KEY_NAME, user.getName());
+            values.put(KEY_BIO, user.getBio());
 
             /*if(user.getImage()!= null)
                 values.put(KEY_IMAGE, user.getImage());*/
@@ -253,6 +258,7 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             user.setImage(cursor.getBlob(cursor.getColumnIndex(KEY_IMAGE)));
             user.setImageUrl(cursor.getString(cursor.getColumnIndex(KEY_IMAGE_URL)));
             user.setEmail(cursor.getString(cursor.getColumnIndex(KEY_EMAIL)));
+            user.setBio(cursor.getString(cursor.getColumnIndex(KEY_BIO)));
 
             db.close();
             return user;

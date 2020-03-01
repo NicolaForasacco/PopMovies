@@ -40,7 +40,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
 
     private PreferencesManager pref;
     private UserItem user;
-    private TextView userName;
+    private TextView userName, userBio;
     private ImageView userImage;
     private Button editBtn, followBtn;
     private SQLiteHandler db;
@@ -73,6 +73,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         userName = findViewById(R.id.userName);
+        userBio = findViewById(R.id.userBio);
         userImage = findViewById(R.id.userImage);
 
         editBtn = findViewById(R.id.editProfileBtn);
@@ -111,7 +112,14 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
     }
 
     private void showMovies(){
+
         movies.clear();
+
+        if(moviesIds.length() > 0)
+            findViewById(R.id.lastMoviesTitle).setVisibility(View.VISIBLE);
+        else
+            findViewById(R.id.lastMoviesTitle).setVisibility(View.GONE);
+
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -170,6 +178,12 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
     private void showUserDetails(){
 
         userName.setText(user.getName());
+        userBio.setText(user.getBio());
+
+        if(user.getBio().isEmpty())
+            userBio.setVisibility(View.GONE);
+        else
+            userBio.setVisibility(View.VISIBLE);
 
         if(user.getImageUrl() != null)
             ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.avatar_placeholder);

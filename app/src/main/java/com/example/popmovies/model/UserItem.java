@@ -16,7 +16,7 @@ public class UserItem implements Parcelable {
     private String name;
     private String email;
     private String imageUrl = "";
-
+    private String bio;
     private byte[] image;
 
     public UserItem(int idUser, String name, String imageUrl, byte[] image) {
@@ -32,6 +32,7 @@ public class UserItem implements Parcelable {
         this.name = in.readString();
         this.imageUrl = in.readString();
         this.email = in.readString();
+        this.bio = in.readString();
     }
 
 
@@ -40,6 +41,7 @@ public class UserItem implements Parcelable {
         this.name = json.getString("name");
         this.imageUrl = json.getString("avatar");
         this.email = json.has("email") ? json.getString("email") : "";
+        this.bio = json.getString("bio");
     }
 
     public UserItem(){}
@@ -49,6 +51,7 @@ public class UserItem implements Parcelable {
         json.put("id", idUser);
         json.put("name", name);
         json.put("email", email);
+        json.put("bio", bio);
         return json;
     }
 
@@ -60,11 +63,14 @@ public class UserItem implements Parcelable {
 
     public byte[] getImage() { return image; }
 
-
     public String getEmail() { return email; }
 
     public String getImageUrl() {
         return imageUrl;
+    }
+
+    public String getBio() {
+        return bio;
     }
 
     //endregion
@@ -83,6 +89,10 @@ public class UserItem implements Parcelable {
 
     public void setEmail(String email) { this.email = email; }
 
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
     //endregion
 
     @Override
@@ -96,6 +106,7 @@ public class UserItem implements Parcelable {
         parcel.writeString(name);
         parcel.writeString(imageUrl);
         parcel.writeString(email);
+        parcel.writeString(bio);
     }
 
     public static final Parcelable.Creator<UserItem> CREATOR = new Parcelable.Creator<UserItem>() {
