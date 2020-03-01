@@ -61,7 +61,6 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         user = getIntent().getParcelableExtra("user");
 
         componentInit();
-
         showUserDetails();
     }
 

@@ -46,8 +46,8 @@ public class ReviewItem extends FeedItem {
     }
 
     public static ReviewItem fromJsonFeed(JSONObject json) throws JSONException {
-        UserItem user = new UserItem(json.getInt("userId"), json.getString("name"), json.getString("avatar"), null);
-        MovieItem movie = new MovieItem(json.getString("movieId"), json.getString("title"), json.getString("poster"), "Director", json.getString("plot"));
+        UserItem user = new UserItem(json.getInt("userId"), json.getString("name"), json.getString("avatar"));
+        MovieItem movie = new MovieItem(json.getString("movieId"), json.getString("title"), json.getString("posterImg"), "Director", json.getString("plot"));
         ReviewItem review = new ReviewItem(user, movie, json.getString("text"), PopScore.of(json.getInt("score")), json.getInt("likes"));
         review.myLike = json.getBoolean("myLike");
         return review;

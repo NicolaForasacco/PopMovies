@@ -1,6 +1,5 @@
 package com.example.popmovies.adapter;
 
-import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,21 +21,19 @@ public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public static class CastHolder extends RecyclerView.ViewHolder {
 
-        private final TextView name;
-        private final ImageView image;
-        private Context context;
+        private final TextView nameTxt;
+        private final ImageView imageView;
 
-        public CastHolder(View v, Context context) {
+        public CastHolder(View v) {
             super(v);
-            name = v.findViewById(R.id.castName);
-            image = v.findViewById(R.id.castImage);
-            this.context = context;
+            nameTxt = v.findViewById(R.id.castName);
+            imageView = v.findViewById(R.id.castImage);
         }
 
         public void setDetails(final CastItem item){
 
-            name.setText(item.getName());
-            ServerManager.getImage(item.getImgUrl(), image, R.drawable.avatar_placeholder);
+            nameTxt.setText(item.getName());
+            ServerManager.getImage(item.getImgUrl(), imageView, R.drawable.avatar_placeholder);
         }
     }
 
@@ -51,7 +48,7 @@ public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                                                       int viewType) {
 
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.castitem_layout, parent, false);
-        RecyclerView.ViewHolder viewHolder = new CastAdapter.CastHolder(view, parent.getContext());
+        RecyclerView.ViewHolder viewHolder = new CastAdapter.CastHolder(view);
 
         return  viewHolder;
     }

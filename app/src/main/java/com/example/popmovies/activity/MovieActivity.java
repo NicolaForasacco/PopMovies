@@ -49,7 +49,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private PreferencesManager pref;
 
     private ImageView posterImageView, watchListBtn, seenBtn, shareBtn;
-    private TextView movieText, movieDirector, moviePlot, imdbRating, tomatoesRating, metaRating;
+    private TextView movieTitleTxt, movieDirectorTxt, moviePlotTxt, imdbRatingTxt, tomatoesRatingTxt, metaRatingTxt;
     private LinearLayout bestReviewLyt, myReviewLyt, worstReviewLyt;
     private RecyclerView castRecyclerView;
     private CastAdapter castAdapter;
@@ -59,10 +59,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_movie);
 
-        componentInit();
-
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
+
+        userInterfaceInit();
 
         movie = getIntent().getParcelableExtra("movie");
 
@@ -70,8 +70,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             movie.setInWatchList(db.isMovieInWatchList(pref.loggedUser(), movie.getId()));
             myReview = db.getReview(pref.loggedUser(), movie.getId());
 
-            if (myReview != null)
-                movie.setSeen(true);
+            if (myReview != null) movie.setSeen(true);
 
             getMovieDetailsFromServer(movie.getId());
         }
@@ -79,20 +78,20 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         handleIntent(getIntent());
     }
 
-    private void componentInit(){
+    private void userInterfaceInit(){
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setTitle("");
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        movieText = findViewById(R.id.movieTitle);
+        movieTitleTxt = findViewById(R.id.movieTitle);
         posterImageView = findViewById(R.id.app_bar_image);
-        movieDirector = findViewById(R.id.movieDirector);
-        moviePlot = findViewById(R.id.moviePlot);
-        imdbRating = findViewById(R.id.imdbRating);
-        tomatoesRating = findViewById(R.id.tomatoesRating);
-        metaRating = findViewById(R.id.metaRating);
+        movieDirectorTxt = findViewById(R.id.movieDirector);
+        moviePlotTxt = findViewById(R.id.moviePlot);
+        imdbRatingTxt = findViewById(R.id.imdbRating);
+        tomatoesRatingTxt = findViewById(R.id.tomatoesRating);
+        metaRatingTxt = findViewById(R.id.metaRating);
         watchListBtn = findViewById(R.id.watchlistButton);
         seenBtn = findViewById(R.id.seenButton);
         shareBtn = findViewById(R.id.shareButton);
@@ -112,7 +111,6 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         watchListBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 changeStatusInWatchlist(movie.isInWatchList());
             }
         });
@@ -130,22 +128,19 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         shareBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                Intent sendIntent = new Intent();
-                sendIntent.setAction(Intent.ACTION_SEND);
-                sendIntent.putExtra(Intent.EXTRA_TEXT, "http://www.popmovies.com/movie/" + movie.getId());
-                sendIntent.setType("text/plain");
-
-                Intent shareIntent = Intent.createChooser(sendIntent, null);
-                startActivity(shareIntent);
+                shareMovieString();
             }
         });
     }
 
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        handleIntent(intent);
+    private void shareMovieString(){
+        Intent sendIntent = new Intent();
+        sendIntent.setAction(Intent.ACTION_SEND);
+        sendIntent.putExtra(Intent.EXTRA_TEXT, "http://www.popmovies.com/movie/" + movie.getId());
+        sendIntent.setType("text/plain");
+
+        Intent shareIntent = Intent.createChooser(sendIntent, null);
+        startActivity(shareIntent);
     }
 
     private void changeStatusInWatchlist(boolean inWatchlist){
@@ -259,7 +254,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 bestReview = new ReviewItem(user,
                         movie,
                         bestReviewObject.getString("text"),
-                        ReviewItem.PopScore.of(bestReviewObject.getInt("popScore")),
+                        ReviewItem.PopScore.of(bestReviewObject.getInt("popScoreImg")),
                         bestReviewObject.getInt("likes"));
                 bestReview.setMyLike(bestReviewObject.getBoolean("myLike"));
             } else
@@ -277,7 +272,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 worstReview = new ReviewItem(user,
                         movie,
                         worstReviewObject.getString("text"),
-                        ReviewItem.PopScore.of(worstReviewObject.getInt("popScore")),
+                        ReviewItem.PopScore.of(worstReviewObject.getInt("popScoreImg")),
                         worstReviewObject.getInt("likes"));
 
                 worstReview.setMyLike(worstReviewObject.getBoolean("myLike"));
@@ -307,19 +302,17 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private void showMovieDetails(MovieItem movie){
         ServerManager.getImage(movie.getPosterUrl(), posterImageView, R.drawable.poster_placeholder);
 
-        movieText.setText(movie.getTitle());
+        movieTitleTxt.setText(movie.getTitle());
 
-        String underTitle = movie.getDirector() + ", ";
-        underTitle += movie.getYear() + " ∙ ";
-        underTitle += movie.getRuntime() + "min";
-        movieDirector.setText(underTitle);
+        String underTitle = movie.getDirector() + ", " + movie.getYear() + " ∙ " + movie.getRuntime() + "min";
+        movieDirectorTxt.setText(underTitle);
 
-        moviePlot.setText(movie.getPlot());
+        moviePlotTxt.setText(movie.getPlot());
 
-        ((ImageView)findViewById(R.id.popScore)).setImageDrawable(ResourseManager.getPopScoreImage(movie.getPopScore(),getApplicationContext()));
-        imdbRating.setText(String.valueOf(movie.getImdbRating()));
-        tomatoesRating.setText(String.valueOf(movie.getRottenTomatoes()));
-        metaRating.setText(String.valueOf(movie.getMetacritic()));
+        ((ImageView)findViewById(R.id.popScore)).setImageDrawable(ResourseManager.getPopScoreImage(movie.getPopScore()));
+        imdbRatingTxt.setText(String.valueOf(movie.getImdbRating()));
+        tomatoesRatingTxt.setText(String.valueOf(movie.getRottenTomatoes()));
+        metaRatingTxt.setText(String.valueOf(movie.getMetacritic()));
 
         if(movie.isInWatchList()) {
             watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
@@ -352,7 +345,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             });
 
             ((TextView)myReviewLyt.findViewById(R.id.myReview)).setText(myReview.getReview());
-            ((ImageView)myReviewLyt.findViewById(R.id.myPopScore)).setImageDrawable(ResourseManager.getPopScoreImage(myReview.getPopScore(), getApplicationContext()));
+            ((ImageView)myReviewLyt.findViewById(R.id.myPopScore)).setImageDrawable(ResourseManager.getPopScoreImage(myReview.getPopScore()));
         }else
             myReviewLyt.setVisibility(View.GONE);
 
@@ -373,7 +366,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             ((TextView)bestReviewLyt.findViewById(R.id.userNameBest)).setOnClickListener(userClick);
 
             ((TextView)bestReviewLyt.findViewById(R.id.reviewBest)).setText(bestReview.getReview());
-            ((ImageView)bestReviewLyt.findViewById(R.id.popScoreBest)).setImageDrawable(ResourseManager.getPopScoreImage(bestReview.getPopScore(),getApplicationContext()));
+            ((ImageView)bestReviewLyt.findViewById(R.id.popScoreBest)).setImageDrawable(ResourseManager.getPopScoreImage(bestReview.getPopScore()));
 
             bestReviewLyt.findViewById(R.id.bestLikesLyt).setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -432,7 +425,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             ((TextView)worstReviewLyt.findViewById(R.id.userNameWorst)).setOnClickListener(userClick);
 
             ((TextView)worstReviewLyt.findViewById(R.id.reviewWorst)).setText(worstReview.getReview());
-            ((ImageView)worstReviewLyt.findViewById(R.id.popScoreWorst)).setImageDrawable(ResourseManager.getPopScoreImage(worstReview.getPopScore(),getApplicationContext()));
+            ((ImageView)worstReviewLyt.findViewById(R.id.popScoreWorst)).setImageDrawable(ResourseManager.getPopScoreImage(worstReview.getPopScore()));
 
             worstReviewLyt.findViewById(R.id.worstLikesLyt).setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -484,6 +477,12 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             reviewDialog = new ReviewDialogFragment();
 
         reviewDialog.show(getSupportFragmentManager(),"ReviewDialog");
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        handleIntent(intent);
     }
 
     @Override

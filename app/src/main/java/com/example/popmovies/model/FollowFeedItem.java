@@ -13,8 +13,8 @@ public class FollowFeedItem extends FeedItem {
     }
 
     public static FollowFeedItem fromJsonFeed(JSONObject json) throws JSONException {
-        UserItem follower = new UserItem(json.getInt("userId"), json.getString("name"), json.getString("avatar"), null);
-        UserItem followed = new UserItem(json.getInt("followedId"), json.getString("followedName"), "", null);
+        UserItem follower = new UserItem(json.getInt("userId"), json.getString("name"), json.getString("avatar"));
+        UserItem followed = new UserItem(json.getInt("followedId"), json.getString("followedName"), "");
         return new FollowFeedItem(follower, followed);
     }
 

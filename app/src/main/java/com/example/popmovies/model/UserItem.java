@@ -19,12 +19,11 @@ public class UserItem implements Parcelable {
     private String bio;
     private byte[] image;
 
-    public UserItem(int idUser, String name, String imageUrl, byte[] image) {
+    public UserItem(int idUser, String name, String imageUrl) {
 
         this.idUser = idUser;
         this.imageUrl = imageUrl;
         this.name = name;
-        this.image = image;
     }
 
     protected UserItem(Parcel in){

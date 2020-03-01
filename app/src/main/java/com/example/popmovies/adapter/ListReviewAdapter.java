@@ -41,8 +41,8 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
 
         private final LinearLayout likeLyt;
         // each data item is just a string in this case
-        public TextView user1, reviewTxt, likeTxt;
-        public ImageView popScore, userImage, likeImg;
+        public TextView userTxt, reviewTxt, likeTxt;
+        public ImageView popScoreImg, userImg, likeImg;
 
         private Context context;
         private LikeClickListener likeListener;
@@ -50,10 +50,10 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         public NewReviewViewHolder(View v, Context context, LikeClickListener listener) {
             super(v);
 
-            user1 = v.findViewById(R.id.userName);
+            userTxt = v.findViewById(R.id.userName);
             reviewTxt = v.findViewById(R.id.reviewTxt);
-            popScore = v.findViewById(R.id.popScore);
-            userImage = v.findViewById(R.id.userImage);
+            popScoreImg = v.findViewById(R.id.popScore);
+            userImg = v.findViewById(R.id.userImage);
             likeLyt = v.findViewById(R.id.likesLyt);
             likeTxt = v.findViewById(R.id.likesTxt);
             likeImg = v.findViewById(R.id.likesImg);
@@ -64,12 +64,12 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
 
         public void setDetails(final ReviewItem review){
 
-            user1.setText(review.getUser().getName());
+            userTxt.setText(review.getUser().getName());
             reviewTxt.setText(review.getReview());
 
-            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.avatar_placeholder);
+            ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
 
-            popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(), context));
+            popScoreImg.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore()));
 
             View.OnClickListener userClick = new View.OnClickListener() {
                 @Override
@@ -78,8 +78,8 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
                 }
             };
 
-            user1.setOnClickListener(userClick);
-            userImage.setOnClickListener(userClick);
+            userTxt.setOnClickListener(userClick);
+            userImg.setOnClickListener(userClick);
 
             likeLyt.setOnClickListener(new View.OnClickListener() {
                 @Override

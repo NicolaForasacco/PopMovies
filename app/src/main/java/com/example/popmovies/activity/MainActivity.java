@@ -61,8 +61,6 @@ public class MainActivity extends AppCompatActivity {
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
 
-        RobePerTestareTuttoDaCommentareModificarePerFareCoseCiaooo();
-
         if(!LoginManager.logged()){
             startActivity(new Intent(getApplicationContext(), LoginActivity.class));
             finish();
@@ -74,24 +72,36 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void RobePerTestareTuttoDaCommentareModificarePerFareCoseCiaooo(){
-
-    }
-
     private void userInterfaceInit(){
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-
-        DrawerLayout drawer = findViewById(R.id.drawer_layout);
-        NavigationView navigationView = findViewById(R.id.nav_view);
-        ActionBarDrawerToggle t = new ActionBarDrawerToggle(this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
-
-        drawer.addDrawerListener(t);
-        t.syncState();
-
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         toolbar.setNavigationIcon(R.drawable.ic_menu_white_24dp);
+
+        setUpDrawer(toolbar);
+
+        // Create an adapter that knows which fragment should be shown on each page
+        MainFragmentPagerAdapter adapter = new MainFragmentPagerAdapter(this, getSupportFragmentManager());
+
+        ViewPager viewPager = findViewById(R.id.viewPager);
+
+        // Set the adapter onto the view pager
+        viewPager.setAdapter(adapter);
+
+        // Give the TabLayout the ViewPager
+        TabLayout tabLayout = findViewById(R.id.tab_slides);
+        tabLayout.setupWithViewPager(viewPager);
+    }
+
+    private void setUpDrawer(Toolbar toolbar){
+
+        DrawerLayout drawer = findViewById(R.id.drawer_layout);
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
+        drawer.addDrawerListener(toggle);
+        toggle.syncState();
+
+        NavigationView navigationView = findViewById(R.id.nav_view);
 
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
@@ -99,9 +109,7 @@ public class MainActivity extends AppCompatActivity {
                 int id = item.getItemId();
                 switch (id) {
                     case R.id.profile:
-                        Intent intent = new Intent(getApplicationContext(), UserActivity.class);
-                        intent.putExtra("user", user);
-                        startActivity(intent);
+                        App.openUserActivity(user);
                         break;
                     case R.id.nav_logout:
                         LoginManager.logout(new OnCompleteListener() {
@@ -127,23 +135,12 @@ public class MainActivity extends AppCompatActivity {
         });
 
         ((TextView)navigationView.getHeaderView(0).findViewById(R.id.userNameNav)).setText(user.getName());
+        ImageView userImageView = navigationView.getHeaderView(0).findViewById(R.id.userImageNav);
 
-        if(user.getImage()!= null)
-            ((ImageView)navigationView.getHeaderView(0).findViewById(R.id.userImageNav)).setImageBitmap(DbBitmapUtility.getImage(user.getImage()));
-        else if(user.getImageUrl() != null)
-            ServerManager.getImage(user.getImageUrl(),(ImageView)navigationView.getHeaderView(0).findViewById(R.id.userImageNav),R.drawable.avatar_placeholder);
-
-        ViewPager viewPager = findViewById(R.id.viewPager);
-
-        // Create an adapter that knows which fragment should be shown on each page
-        MainFragmentPagerAdapter adapter = new MainFragmentPagerAdapter(this, getSupportFragmentManager());
-
-        // Set the adapter onto the view pager
-        viewPager.setAdapter(adapter);
-
-        // Give the TabLayout the ViewPager
-        TabLayout tabLayout = findViewById(R.id.tab_slides);
-        tabLayout.setupWithViewPager(viewPager);
+        /*if(user.getImage()!= null)
+            userImageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));*/
+        if(user.getImageUrl() != null)
+            ServerManager.getImage(user.getImageUrl(), userImageView, R.drawable.avatar_placeholder);
     }
 
     @Override

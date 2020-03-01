@@ -40,7 +40,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         findViewById(R.id.delete).setOnClickListener(this);
 
         mCallbackManager = CallbackManager.Factory.create();
-        final LoginButton loginButton = (LoginButton) findViewById(R.id.login_button);
+        final LoginButton loginButton = findViewById(R.id.login_button);
         loginButton.setPermissions("email", "public_profile");
         loginButton.registerCallback(mCallbackManager, null);
 

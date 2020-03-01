@@ -9,22 +9,15 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
-import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.popmovies.R;
-import com.example.popmovies.adapter.FeedAdapter;
 import com.example.popmovies.adapter.ListReviewAdapter;
-import com.example.popmovies.model.CastItem;
-import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.RequestController;
 import com.example.popmovies.utils.ServerManager;
-import com.facebook.appevents.ml.Utils;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -53,7 +46,7 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
         movie = getIntent().getParcelableExtra("movie");
 
         getSupportActionBar().setTitle(movie.getTitle());
-        getSupportActionBar().setSubtitle("Tutte le review");
+        getSupportActionBar().setSubtitle(getString(R.string.AllReviewsTitle));
         
         recyclerView = findViewById(R.id.reviews);
         reviewAdapter = new ListReviewAdapter(reviews,this);
@@ -96,15 +89,12 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
 
                 JSONObject review = reviews.getJSONObject(i);
 
-                UserItem user = new UserItem();
-                user.setIdUser(review.getInt("userId"));
-                user.setName(review.getString("name"));
-                user.setImageUrl(review.getString("avatar"));
+                UserItem user = new UserItem(review.getInt("userId"), review.getString("name"), review.getString("avatar"));
 
                 ReviewItem reviewItem = new ReviewItem(user,
                         movie,
                         review.getString("text"),
-                        ReviewItem.PopScore.of(review.getInt("popScore")),
+                        ReviewItem.PopScore.of(review.getInt("popScoreImg")),
                         review.getInt("likes"));
 
                 reviewItem.setMyLike(review.getBoolean("myLike"));

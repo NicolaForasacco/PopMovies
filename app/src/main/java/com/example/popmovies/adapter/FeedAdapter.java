@@ -47,40 +47,40 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     // Complex data items may need more than one view per item, and
     // you provide access to all the views for a data item in a view holder
     public static class FollowViewHolder extends RecyclerView.ViewHolder {
-        private final Context context;
+
         // each data item is just a string in this case
-        public TextView user1, user2;
-        public ImageView user1Image;
+        public TextView followerTxt, followedTxt;
+        public ImageView followerImage;
 
-        public FollowViewHolder(View v, Context context) {
+        public FollowViewHolder(View v) {
             super(v);
-            user1 = v.findViewById(R.id.user1);
-            user2 = v.findViewById(R.id.user2);
-            user1Image = v.findViewById(R.id.user1Image);
-
-            this.context = context;
+            followerTxt = v.findViewById(R.id.user1);
+            followedTxt = v.findViewById(R.id.user2);
+            followerImage = v.findViewById(R.id.user1Image);
         }
 
         public void setDetails(final FeedItem item){
-            user1.setText(((FollowFeedItem)item).getUserFollowing().getName());
-            user2.setText(((FollowFeedItem)item).getUserFollowed().getName());
+            final FollowFeedItem followFeedItem = (FollowFeedItem)item;
 
-            ServerManager.getImage(((FollowFeedItem)item).getUserFollowing().getImageUrl(), user1Image, R.drawable.avatar_placeholder);
+            followerTxt.setText(followFeedItem.getUserFollowing().getName());
+            followedTxt.setText(followFeedItem.getUserFollowed().getName());
+
+            ServerManager.getImage(followFeedItem.getUserFollowing().getImageUrl(), followerImage, R.drawable.avatar_placeholder);
 
             View.OnClickListener userFollowingClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    App.openUserActivity(((FollowFeedItem) item).getUserFollowing());
+                    App.openUserActivity(followFeedItem.getUserFollowing());
                 }
             };
 
-            user1.setOnClickListener(userFollowingClick);
-            user1Image.setOnClickListener(userFollowingClick);
+            followerTxt.setOnClickListener(userFollowingClick);
+            followerImage.setOnClickListener(userFollowingClick);
 
-            user2.setOnClickListener(new View.OnClickListener() {
+            followedTxt.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    App.openUserActivity(((FollowFeedItem) item).getUserFollowed());
+                    App.openUserActivity(followFeedItem.getUserFollowed());
                 }
             });
         }
@@ -95,8 +95,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         private final LinearLayout likeLyt;
         // each data item is just a string in this case
-        public TextView user1, movietitle, reviewTxt, likeTxt;
-        public ImageView poster, popScore, userImage, likeImg;
+        public TextView userTxt, movieTitleTxt, reviewTxt, likeTxt;
+        public ImageView posterImg, popScoreImg, userImg, likeImg;
 
         private Context context;
         private LikeClickListener likeListener;
@@ -104,12 +104,12 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         public NewReviewViewHolder(View v, Context context, LikeClickListener listener) {
             super(v);
 
-            user1 = v.findViewById(R.id.user1);
-            movietitle = v.findViewById(R.id.movieTitle);
+            userTxt = v.findViewById(R.id.user1);
+            movieTitleTxt = v.findViewById(R.id.movieTitle);
             reviewTxt = v.findViewById(R.id.review);
-            popScore = v.findViewById(R.id.popScore);
-            poster = v.findViewById(R.id.moviePoster);
-            userImage = v.findViewById(R.id.userImage);
+            popScoreImg = v.findViewById(R.id.popScore);
+            posterImg = v.findViewById(R.id.moviePoster);
+            userImg = v.findViewById(R.id.userImage);
             likeLyt = v.findViewById(R.id.likesLyt);
             likeTxt = v.findViewById(R.id.likesTxt);
             likeImg = v.findViewById(R.id.likesImg);
@@ -122,14 +122,14 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             final ReviewItem review = (ReviewItem) item;
 
-            user1.setText(review.getUser().getName());
-            movietitle.setText(review.getMovie().getTitle());
+            userTxt.setText(review.getUser().getName());
+            movieTitleTxt.setText(review.getMovie().getTitle());
             reviewTxt.setText(review.getReview().equals("") ? review.getMovie().getPlot() : review.getReview());
 
-            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.avatar_placeholder);
-            ServerManager.getImage(review.getMovie().getPosterUrl(), poster, R.drawable.poster_placeholder);
+            ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
+            ServerManager.getImage(review.getMovie().getPosterUrl(), posterImg, R.drawable.poster_placeholder);
 
-            popScore.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore(), context));
+            popScoreImg.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore()));
 
             View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override
@@ -138,8 +138,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             };
 
-            movietitle.setOnClickListener(movieClick);
-            poster.setOnClickListener(movieClick);
+            movieTitleTxt.setOnClickListener(movieClick);
+            posterImg.setOnClickListener(movieClick);
 
             View.OnClickListener userClick = new View.OnClickListener() {
                 @Override
@@ -148,8 +148,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             };
 
-            user1.setOnClickListener(userClick);
-            userImage.setOnClickListener(userClick);
+            userTxt.setOnClickListener(userClick);
+            userImg.setOnClickListener(userClick);
 
             likeLyt.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -177,35 +177,31 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
-    public static class AddToWatchlist extends RecyclerView.ViewHolder {
+    public static class AddToWatchlistViewHolder extends RecyclerView.ViewHolder {
         // each data item is just a string in this case
-        public TextView user1, movietitle, plotTxt;
-        public ImageView poster, userImage;
+        public TextView userTxt, movieTitleTxt, plotTxt;
+        public ImageView posterImg, userImg;
 
-        private Context context;
-
-        public AddToWatchlist(View v, Context context) {
+        public AddToWatchlistViewHolder(View v) {
             super(v);
 
-            user1 = v.findViewById(R.id.user1);
-            movietitle = v.findViewById(R.id.movieTitle);
+            userTxt = v.findViewById(R.id.user1);
+            movieTitleTxt = v.findViewById(R.id.movieTitle);
             plotTxt = v.findViewById(R.id.moviePlot);
-            poster = v.findViewById(R.id.moviePoster);
-            userImage = v.findViewById(R.id.userImage);
-
-            this.context = context;
+            posterImg = v.findViewById(R.id.moviePoster);
+            userImg = v.findViewById(R.id.userImage);
         }
 
         public void setDetails(final FeedItem item){
 
             AddToWatchListFeedItem review = (AddToWatchListFeedItem) item;
 
-            user1.setText(review.getUser().getName());
-            movietitle.setText(review.getMovieItem().getTitle());
+            userTxt.setText(review.getUser().getName());
+            movieTitleTxt.setText(review.getMovieItem().getTitle());
             plotTxt.setText(review.getMovieItem().getPlot());
 
-            ServerManager.getImage(review.getUser().getImageUrl(), userImage, R.drawable.avatar_placeholder);
-            ServerManager.getImage(review.getMovieItem().getPosterUrl(), poster, R.drawable.poster_placeholder);
+            ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
+            ServerManager.getImage(review.getMovieItem().getPosterUrl(), posterImg, R.drawable.poster_placeholder);
 
             View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override
@@ -214,9 +210,9 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             };
 
-            movietitle.setOnClickListener(movieClick);
+            movieTitleTxt.setOnClickListener(movieClick);
             plotTxt.setOnClickListener(movieClick);
-            poster.setOnClickListener(movieClick);
+            posterImg.setOnClickListener(movieClick);
 
             View.OnClickListener userClick = new View.OnClickListener() {
                 @Override
@@ -225,8 +221,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             };
 
-            user1.setOnClickListener(userClick);
-            userImage.setOnClickListener(userClick);
+            userTxt.setOnClickListener(userClick);
+            userImg.setOnClickListener(userClick);
         }
     }
 
@@ -245,7 +241,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             case TYPE_FOLLOW:
 
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.itemlist_newfollow_layout, parent, false);
-                viewHolder = new FollowViewHolder(view, parent.getContext());
+                viewHolder = new FollowViewHolder(view);
                 break;
             case TYPE_NEW_REVIEW:
 
@@ -256,7 +252,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             default:
 
                 view = LayoutInflater.from(parent.getContext()).inflate(R.layout.itemlist_newaddtowatchlist_layout, parent, false);
-                viewHolder = new AddToWatchlist(view, parent.getContext());
+                viewHolder = new AddToWatchlistViewHolder(view);
                 break;
         }
         return  viewHolder;
@@ -268,7 +264,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         } else if(getItemViewType(position) == TYPE_NEW_REVIEW){
             ((NewReviewViewHolder) viewHolder).setDetails(items.get(position));
         } else {
-            ((AddToWatchlist) viewHolder).setDetails(items.get(position));
+            ((AddToWatchlistViewHolder) viewHolder).setDetails(items.get(position));
         }
     }
 

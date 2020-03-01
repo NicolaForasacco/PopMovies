@@ -4,7 +4,6 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -12,16 +11,12 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.popmovies.R;
-import com.example.popmovies.model.MovieItem;
-import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.model.UserItem;
-import com.example.popmovies.utils.DbBitmapUtility;
-import com.example.popmovies.utils.ResourseManager;
 import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
-public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.ViewHolder> {
+public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.UserViewHolder> {
 
     private LayoutInflater mInflater;
     private GridUserAdapter.ItemClickListener mClickListener;
@@ -39,14 +34,14 @@ public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.ViewHo
     // inflates the cell layout from xml when needed
     @Override
     @NonNull
-    public GridUserAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = mInflater.inflate(R.layout.griduser_layout, parent, false);
-        return new GridUserAdapter.ViewHolder(view);
+        return new UserViewHolder(view);
     }
 
     // binds the data to the TextView in each cell
     @Override
-    public void onBindViewHolder(@NonNull GridUserAdapter.ViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         UserItem user = users.get(position);
 
         holder.name.setText(user.getName());
@@ -65,11 +60,11 @@ public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.ViewHo
     }
 
     // stores and recycles views as they are scrolled off screen
-    public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+    public class UserViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         ImageView image;
         TextView name;
 
-        ViewHolder(View itemView) {
+        UserViewHolder(View itemView) {
             super(itemView);
 
             name = itemView.findViewById(R.id.userName);

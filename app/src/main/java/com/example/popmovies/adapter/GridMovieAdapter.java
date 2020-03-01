@@ -51,7 +51,7 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
 
         if(movie.isSeen()) {
             if (movie.getMyPopScore() != ReviewItem.PopScore.NONE)
-                holder.movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getMyPopScore(), context));
+                holder.movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getMyPopScore()));
             else
                 holder.movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
         }

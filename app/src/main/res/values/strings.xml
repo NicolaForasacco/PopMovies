@@ -145,5 +145,6 @@
     <string name="edit">Edit</string>
     <string name="follow">Follow</string>
     <string name="following">Following</string>
+    <string name="AllReviewsTitle">Tutte le review</string>
 
 </resources>

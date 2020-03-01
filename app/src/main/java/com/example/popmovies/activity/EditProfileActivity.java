@@ -3,16 +3,10 @@ package com.example.popmovies.activity;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import android.content.Intent;
-import android.database.Cursor;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -23,8 +17,6 @@ import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.DbBitmapUtility;
-import com.example.popmovies.utils.PermissionController;
 import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -33,15 +25,14 @@ import org.json.JSONObject;
 
 public class EditProfileActivity extends AppCompatActivity {
 
-    private TextInputEditText editName;
+    private TextInputEditText nameEditText, bioEditText;
     private ImageView userImageView;
-
-    private static int RESULT_LOAD_IMG = 1;
     private SQLiteHandler db;
     private PreferencesManager pref;
     private UserItem user;
+
+    private static int RESULT_LOAD_IMG = 1;
     private Bitmap newImage;
-    private TextInputEditText editBio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,32 +44,32 @@ public class EditProfileActivity extends AppCompatActivity {
 
         user = db.getUserDetails(pref.loggedUser());
 
-        componentInit();
+        userInterfaceInit();
         showUserDetails();
     }
 
-    private void componentInit(){
+    private void userInterfaceInit(){
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        editName = findViewById(R.id.editName);
-        editBio = findViewById(R.id.editBio);
+        nameEditText = findViewById(R.id.editName);
+        bioEditText = findViewById(R.id.editBio);
         userImageView = findViewById(R.id.editImage);
 
-        userImageView.setOnClickListener(new View.OnClickListener() {
+        /*userImageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //PermissionController.isReadStoragePermissionGranted(EditProfileActivity.this);
-                //loadImagefromGallery();
+                PermissionController.isReadStoragePermissionGranted(EditProfileActivity.this);
+                loadImagefromGallery();
             }
-        });
+        });*/
     }
 
     private void showUserDetails(){
 
-        editName.setText(user.getName());
-        editBio.setText(user.getBio());
+        nameEditText.setText(user.getName());
+        bioEditText.setText(user.getBio());
 
         /*if(user.getImage() != null)
             userImageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));*/
@@ -87,7 +78,7 @@ public class EditProfileActivity extends AppCompatActivity {
             ServerManager.getImage(user.getImageUrl(), userImageView, R.drawable.avatar_placeholder);
     }
 
-    private void loadImagefromGallery() {
+    /*private void loadImagefromGallery() {
         Intent galleryIntent = new Intent(Intent.ACTION_PICK,
                 android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         startActivityForResult(galleryIntent, RESULT_LOAD_IMG);
@@ -115,12 +106,12 @@ public class EditProfileActivity extends AppCompatActivity {
         } catch (Exception e) {
             Toast.makeText(this, "Something went wrong", Toast.LENGTH_LONG).show();
         }
-    }
+    }*/
 
     private void confirmSendChanges(){
 
-        String newName = editName.getText().toString();
-        String newBio = editBio.getText().toString();
+        String newName = nameEditText.getText().toString();
+        String newBio = bioEditText.getText().toString();
 
         if(!newName.equalsIgnoreCase(user.getName()))
             user.setName(newName);
