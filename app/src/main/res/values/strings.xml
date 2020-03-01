@@ -131,7 +131,6 @@
     <!-- Per il login con google -->
     <string name="server_client_id">YOUR_GOOGLE_SERVER_CLIENT_ID</string>
     <!--<string name="server">https://your-backend-server.example.com</string>-->
-    <!--<string name="server">https://localhost:8000</string>-->
     <string name="server">https://localhost:8000</string>
     <string name="google_sign_in_endpoint">/googlesignin</string>
 
