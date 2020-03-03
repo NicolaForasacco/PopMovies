@@ -16,7 +16,7 @@ public class UserItem implements Parcelable {
     private String name;
     private String email;
     private String imageUrl = "";
-    private String bio;
+    private String bio = "";
     private byte[] image;
 
     public UserItem(int idUser, String name, String imageUrl) {

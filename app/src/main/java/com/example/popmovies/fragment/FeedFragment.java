@@ -97,9 +97,12 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
         Response.ErrorListener error = new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
+                refreshLayout.setRefreshing(false);
                 Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG).show();
             }
         };
+
+        refreshLayout.setRefreshing(true);
 
         ServerManager.feed(1, success, error);
     }

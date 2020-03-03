@@ -60,6 +60,9 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
 
         user = getIntent().getParcelableExtra("user");
 
+        if(user.getIdUser() == pref.loggedUser())
+            user = db.getUserDetails(pref.loggedUser());
+
         componentInit();
         showUserDetails();
     }
@@ -163,15 +166,20 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         followBtn.setVisibility(View.VISIBLE);
 
         if(!following) {
+
+            followBtn.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_person_add_white_24dp,0,0,0);
             followBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getContext(), R.color.colorPrimary)));
             followBtn.setTextColor(Color.WHITE);
             followBtn.setText(getString(R.string.follow));
         }
         else {
+            followBtn.setCompoundDrawablesWithIntrinsicBounds(0,0,0,0);
             followBtn.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
-            followBtn.setTextColor(Color.GREEN);
+            followBtn.setTextColor(getResources().getColor(R.color.colorSeen));
             followBtn.setText(getString(R.string.following));
         }
+
+        followBtn.refreshDrawableState();
     }
 
     private void showUserDetails(){
@@ -224,7 +232,6 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                         ServerManager.follow(user.getIdUser(), success, error);
                     else
                         ServerManager.unfollow(user.getIdUser(), success, error);
-
                 }
             });
         }
