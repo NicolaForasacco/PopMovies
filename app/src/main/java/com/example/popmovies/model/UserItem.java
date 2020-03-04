@@ -4,6 +4,8 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import com.android.volley.toolbox.ByteArrayPool;
+import com.example.popmovies.R;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.DbBitmapUtility;
 
 import org.json.JSONException;
@@ -36,21 +38,21 @@ public class UserItem implements Parcelable {
 
 
     public UserItem(JSONObject json) throws JSONException {
-        this.idUser = json.getInt("id");
-        this.name = json.getString("name");
-        this.imageUrl = json.getString("avatar");
-        this.email = json.has("email") ? json.getString("email") : "";
-        this.bio = json.getString("bio");
+        this.idUser = json.getInt(App.getContext().getString(R.string.userIdJsonKey));
+        this.name = json.getString(App.getContext().getString(R.string.nameJsonKey));
+        this.imageUrl = json.getString(App.getContext().getString(R.string.avatarJsonKey));
+        this.email = json.has(App.getContext().getString(R.string.emailJsonKey)) ? json.getString(App.getContext().getString(R.string.emailJsonKey)) : "";
+        this.bio = json.has(App.getContext().getString(R.string.bioJsonKey)) ? json.getString(App.getContext().getString(R.string.bioJsonKey)): "";
     }
 
     public UserItem(){}
 
     public JSONObject toJson() throws JSONException {
         JSONObject json = new JSONObject();
-        json.put("id", idUser);
-        json.put("name", name);
-        json.put("email", email);
-        json.put("bio", bio);
+        json.put(App.getContext().getString(R.string.userIdJsonKey), idUser);
+        json.put(App.getContext().getString(R.string.nameJsonKey), name);
+        json.put(App.getContext().getString(R.string.emailJsonKey), email);
+        json.put(App.getContext().getString(R.string.bioJsonKey), bio);
         return json;
     }
 

@@ -17,6 +17,7 @@ import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.ResourceManager;
 import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -138,12 +139,12 @@ public class EditProfileActivity extends AppCompatActivity {
             }, new Response.ErrorListener() {
                 @Override
                 public void onErrorResponse(VolleyError error) {
-                    Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                    Toast.makeText(App.getContext(), "Request error", Toast.LENGTH_LONG);
                 }
             });
         } catch (JSONException e) {
             e.printStackTrace();
-            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
+            Toast.makeText(App.getContext(), "Json error", Toast.LENGTH_LONG);
         }
 
         return;

@@ -11,28 +11,37 @@
     <string name="menu_profile">Profile</string>
     <string name="menu_logout">Logout</string>
 
-    <string name="globalSearch">"Global Search"</string>
-    <string name="movies">"Movies"</string>
-    <string name="users">"Users"</string>
+    <string name="globalSearch">Global Search</string>
+    <string name="movies">Movies</string>
+    <string name="users">Users</string>
     <string name="feed">"Feed"</string>
     <string name="watchlist">"Watchlist"</string>
 
+    <string name="add_to_watchlist">Add to watchlist</string>
+    <string name="in_watchlist">In watchlist</string>
+    <string name="not_seen">Not seen</string>
+    <string name="seen">Seen</string>
+    <string name="edit">Edit</string>
+    <string name="follow">Follow</string>
+    <string name="following">Following</string>
+    <string name="AllReviewsTitle">Tutte le review</string>
+
     <!-- Chiavi shared preferences -->
-    <string name="isLoggedInKey">"isLoggedIn"</string>
-    <string name="PopMoviesPrefKey">"PopMoviesPreferences"</string>
-    <string name="userIdKey">"uid"</string>
+    <string name="isLoggedInKey">isLoggedIn</string>
+    <string name="PopMoviesPrefKey">PopMoviesPreferences</string>
+    <string name="userIdKey">uid</string>
 
     <!-- Chiavi database -->
-    <string name="KeyUserTable">"users"</string>
-    <string name="KeyUserId">"idUser"</string>
-    <string name="KeyUserName">"name"</string>
-    <string name="KeyUserEmail">"email"</string>
-    <string name="KeyUserImage">"image"</string>
-    <string name="KeyUserImageUrl">"imageUrl"</string>
-    <string name="KeyUserBio">"bio"</string>
+    <string name="KeyUserTable">users</string>
+    <string name="KeyUserId">userId</string>
+    <string name="KeyUserName">name</string>
+    <string name="KeyUserEmail">email</string>
+    <string name="KeyUserImage">image</string>
+    <string name="KeyUserImageUrl">imageUrl</string>
+    <string name="KeyUserBio">bio</string>
 
     <string name="KeyMovieTable">movies</string>
-    <string name="KeyMovieId">idMovie</string>
+    <string name="KeyMovieId">movieId</string>
     <string name="KeyMovieTitle">title</string>
     <string name="KeyMoviePosterUrl">posterUrl</string>
     <string name="KeyMovieDirector">director</string>
@@ -44,87 +53,6 @@
     <string name="KeyReview">review</string>
     <string name="KeyPopScore">popScore</string>
     <string name="KeyLikes">likes</string>
-
-    <string name="test">{
-    \"id\": \"tt2278388\",
-    \"title\": \"The Grand Budapest Hotel\",
-    \"year\": \"2014\",
-    \"rated\": \"R\",
-    \"runtime\": \"99\",
-    \"director\": \"Wes Anderson\",
-    \"imdbRating\": \"8.1\",
-    \"metacritic\": \"88\",
-    \"rottenTomatoes\": \"80\",
-    \"popScore\": 4,
-    \"plot\": \"The Grand Budapest Hotel tells of a legendary concierge at a famous European hotel between the wars and his friendship with a young employee who becomes his trusted protégé. The story involves the theft and recovery of a priceless Renaissance painting, the battle for an enormous family fortune and the slow and then sudden upheavals that transformed Europe during the first half of the 20th century.\",
-    \"poster\": \"https://image.tmdb.org/t/p/w500/nX5XotM9yprCKarRH4fzOq1VM1J.jpg\",
-    \"mainCast\": [
-        {
-            \"name\": \"Ralph Fiennes\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/kBU6oM3Olh396AkxgnT0gICiQmu.jpg\"
-        },
-        {
-            \"name\": \"Saoirse Ronan\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/wTTvT0GeVjzyUQG9ydX7XaAZKNr.jpg\"
-        },
-        {
-            \"name\": \"Bill Murray\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/cA3ncPFv1oFZYx4AaiQDbHSDy9e.jpg\"
-        },
-        {
-            \"name\": \"Jude Law\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/4077Cyuo1mw53u1gNjLyQkqeZN0.jpg\"
-        },
-        {
-            \"name\": \"Edward Norton\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/5XBzD5WuTyVQZeS4VI25z2moMeY.jpg\"
-        },
-        {
-            \"name\": \"Owen Wilson\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/j7oYgvfDiO34VcFdSB7GhM2CSle.jpg\"
-        },
-        {
-            \"name\": \"Willem Dafoe\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/xM5lhOR5tWWdIlFpBDeZJx9opIP.jpg\"
-        },
-        {
-            \"name\": \"Adrien Brody\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/x2TGskd6bnRcfDST4I2b6irwQVG.jpg\"
-        },
-        {
-            \"name\": \"Tilda Swinton\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/gWbX3a7V2MgRMRzekfITNcb27xV.jpg\"
-        },
-        {
-            \"name\": \"Jeff Goldblum\",
-            \"pic\": \"https://image.tmdb.org/t/p/w500/m8p62pvkVtPxkfAIJhb5AgGw8kA.jpg\"
-        }
-    ],
-    \"seen\": false,
-    \"myPopScore\": 0,
-    \"myReview\": \"\",
-    \"inWatchlist\": false,
-    \"likes\": 0,
-    \"bestReview\": {
-        \"userId\": 0,
-        \"name\": \"Mario Rossi\",
-        \"avatar\": null,
-        \"popScore\": 4,
-        \"text\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris bibendum tellus lectus, vel varius est venenatis eget. Mauris nulla odio, sagittis quis lobortis quis, laoreet eu metus. Phasellus et tellus tristique, malesuada tortor ut, finibus lectus.\",
-        \"likes\": 420,
-        \"myLike\": false
-    },
-    \"worstReview\": {
-        \"userId\": 1,
-        \"name\": \"Marco Togni\",
-        \"avatar\": null,
-        \"popScore\": 1,
-        \"text\": \"That film is absolute shit\",
-        \"likes\": 2,
-        \"myLike\": true
-
-    }
-}</string>
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
@@ -138,13 +66,52 @@
     <!-- Per il login con facebook -->
     <string name="facebook_app_id">YOUR_FACEBOOK_APP_ID</string>
     <string name="fb_login_protocol_scheme">fbYOUR_FACEBOOK_APP_ID</string>
-    <string name="add_to_watchlist">Add to watchlist</string>
-    <string name="in_watchlist">In watchlist</string>
-    <string name="not_seen">Not seen</string>
-    <string name="seen">Seen</string>
-    <string name="edit">Edit</string>
-    <string name="follow">Follow</string>
-    <string name="following">Following</string>
-    <string name="AllReviewsTitle">Tutte le review</string>
+
+    <!-- Varie -->
+
+
+    <string name="movie">movie</string>
+    <string name="user">user</string>
+
+    <!-- chiavi json -->
+
+    <string name="userIdJsonKey">userId</string>
+    <string name="nameJsonKey">name</string>
+    <string name="avatarJsonKey">avatar</string>
+    <string name="emailJsonKey">email</string>
+    <string name="bioJsonKey">bio</string>
+
+    <string name="movieIdJsonKey">movieId</string>
+    <string name="titleJsonKey">title</string>
+    <string name="directorJsonKey">director</string>
+    <string name="yearJsonKey">year</string>
+    <string name="runtimeJsonKey">runtime</string>
+    <string name="plotJsonKey">plot</string>
+    <string name="imdbRatingJsonKey">imdbRating</string>
+    <string name="metacriticJsonKey">metacritic</string>
+    <string name="rottenTomatoesJsonKey">rottenTomatoes</string>
+    <string name="posterUrlJsonKey">posterUrl</string>
+    <string name="ratedJsonKey">rated</string>
+    <string name="mainCastJsonKey">mainCast</string>
+    <string name="popScoreJsonKey">popScore</string>
+    <string name="seenJsonKey">seen</string>
+    <string name="inWatchListJsonKey">inWatchlist</string>
+
+    <string name="myReviewJsonKey">myReview</string>
+    <string name="myPopScoreJsonKey">myPopScore</string>
+    <string name="bestReviewJsonKey">bestReview</string>
+    <string name="worstReviewJsonKey">worstReview</string>
+    <string name="reviewJsonKey">review</string>
+    <string name="likesJsonKey">likes</string>
+    <string name="myLikeJsonKey">myLike</string>
+
+    <string name="reviewsJsonKey">reviews</string>
+    <string name="results">results</string>
+    <string name="totalPages">total_pages</string>
+
+    <string name="followJsonKey">following</string>
+    <string name="lastMoviesJsonKey">lastMovies</string>
+    <string name="followedIdJsonKey">followedId</string>
+    <string name="followedNameJsonKey">followedName</string>
 
 </resources>

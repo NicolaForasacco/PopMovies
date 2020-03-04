@@ -1,5 +1,8 @@
 package com.example.popmovies.model;
 
+import com.example.popmovies.R;
+import com.example.popmovies.utils.App;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -13,8 +16,8 @@ public class FollowFeedItem extends FeedItem {
     }
 
     public static FollowFeedItem fromJsonFeed(JSONObject json) throws JSONException {
-        UserItem follower = new UserItem(json.getInt("userId"), json.getString("name"), json.getString("avatar"));
-        UserItem followed = new UserItem(json.getInt("followedId"), json.getString("followedName"), "");
+        UserItem follower = new UserItem(json);
+        UserItem followed = new UserItem(json.getInt(App.getContext().getString(R.string.followedIdJsonKey)), json.getString(App.getContext().getString(R.string.followedNameJsonKey)), "");
         return new FollowFeedItem(follower, followed);
     }
 

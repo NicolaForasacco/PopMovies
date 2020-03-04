@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
-import com.example.popmovies.utils.ResourseManager;
+import com.example.popmovies.utils.ResourceManager;
 import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
@@ -51,7 +51,7 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
 
         if(movie.isSeen()) {
             if (movie.getMyPopScore() != ReviewItem.PopScore.NONE)
-                holder.movieStatus.setImageDrawable(ResourseManager.getPopScoreImage(movie.getMyPopScore()));
+                holder.movieStatus.setImageDrawable(ResourceManager.getPopScoreImage(movie.getMyPopScore()));
             else
                 holder.movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
         }

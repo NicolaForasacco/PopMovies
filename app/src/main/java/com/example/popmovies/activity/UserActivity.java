@@ -58,7 +58,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         db = new SQLiteHandler(getApplicationContext());
         pref = new PreferencesManager(getApplicationContext());
 
-        user = getIntent().getParcelableExtra("user");
+        user = getIntent().getParcelableExtra(getString(R.string.user));
 
         if(user.getIdUser() == pref.loggedUser())
             user = db.getUserDetails(pref.loggedUser());
@@ -82,7 +82,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         followBtn = findViewById(R.id.followUser);
 
         gridMovie = findViewById(R.id.movieGridView);
-        gridMovie.setLayoutManager(new GridLayoutManager(this,3));
+        gridMovie.setLayoutManager(new GridLayoutManager(getContext(),3));
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovieAdapter.setClickListener(this);
         gridMovie.setAdapter(gridMovieAdapter);
@@ -95,8 +95,8 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                 try {
 
                     user = new UserItem(response);
-                    following = response.getBoolean("following");
-                    moviesIds = response.getJSONArray("lastMovies");
+                    following = response.getBoolean(getString(R.string.followJsonKey));
+                    moviesIds = response.getJSONArray(getString(R.string.lastMoviesJsonKey));
 
                     showUserDetails();
                     showMovies();
@@ -127,6 +127,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
             public void onResponse(JSONObject response) {
                 try {
                     movies.add(new MovieItem(response));
+
                     gridMovieAdapter.notifyDataSetChanged();
                 } catch (JSONException e) {
                     Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
@@ -149,16 +150,6 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         } catch (JSONException e) {
             Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
         }
-    }
-
-    private ArrayList<MovieItem> parseMovieListFromJson(JSONArray moviesArray) throws JSONException {
-
-        ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
-
-        for (int i = 0; i < moviesArray.length(); i++)
-            movies.add(new MovieItem(moviesArray.getJSONObject(i)));
-
-        return movies;
     }
 
     private void showFollowBtn(boolean following){

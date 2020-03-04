@@ -111,7 +111,7 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
 
         ArrayList<FeedItem> items = new ArrayList<FeedItem>();
         try {
-            JSONArray feedPage = response.getJSONArray("results");
+            JSONArray feedPage = response.getJSONArray(getString(R.string.results));
             for (int i = 0; i < feedPage.length(); i++) {
                 JSONObject item = feedPage.getJSONObject(i);
                 switch (item.getString("type")) {

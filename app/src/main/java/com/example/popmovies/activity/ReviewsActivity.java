@@ -25,8 +25,6 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-import static com.example.popmovies.utils.App.getContext;
-
 public class ReviewsActivity extends AppCompatActivity implements ListReviewAdapter.LikeClickListener {
 
     private ArrayList<ReviewItem> reviews = new ArrayList<ReviewItem>();
@@ -43,7 +41,7 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        movie = getIntent().getParcelableExtra("movie");
+        movie = getIntent().getParcelableExtra(getString(R.string.movie));
 
         getSupportActionBar().setTitle(movie.getTitle());
         getSupportActionBar().setSubtitle(getString(R.string.AllReviewsTitle));
@@ -83,21 +81,16 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
         items.clear();
 
         try {
-            JSONArray reviews = response.getJSONArray("reviews");
+            JSONArray reviews = response.getJSONArray(getString(R.string.reviewsJsonKey));
 
             for (int i = 0; i < reviews.length(); i++) {
 
                 JSONObject review = reviews.getJSONObject(i);
 
-                UserItem user = new UserItem(review.getInt("userId"), review.getString("name"), review.getString("avatar"));
-
-                ReviewItem reviewItem = new ReviewItem(user,
-                        movie,
-                        review.getString("text"),
-                        ReviewItem.PopScore.of(review.getInt("popScoreImg")),
-                        review.getInt("likes"));
-
-                reviewItem.setMyLike(review.getBoolean("myLike"));
+                ReviewItem reviewItem = new ReviewItem();
+                reviewItem.setUser(new UserItem(review));
+                reviewItem.setMovie(movie);
+                reviewItem.setReviewDataFromJson(review);
 
                 items.add(reviewItem);
             }
@@ -108,7 +101,7 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
 
     @Override
     public void onClick(View view, int position) {
-        ReviewItem review = (ReviewItem) reviewAdapter.getItems().get(position);
+        ReviewItem review = reviewAdapter.getItems().get(position);
 
         if(review.isMyLike()){
             //tolgo il like dalla review

@@ -1,5 +1,8 @@
 package com.example.popmovies.model;
 
+import com.example.popmovies.R;
+import com.example.popmovies.utils.App;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -45,22 +48,34 @@ public class ReviewItem extends FeedItem {
         this.likes = likes;
     }
 
+    public void setReviewDataFromJson(JSONObject json) throws JSONException{
+        this.review = json.getString(App.getContext().getString(R.string.reviewJsonKey));
+        this.popScore = PopScore.of(json.getInt(App.getContext().getString(R.string.popScoreJsonKey)));
+        this.likes = json.getInt(App.getContext().getString(R.string.likesJsonKey));
+        this.myLike = json.getBoolean(App.getContext().getString(R.string.myLikeJsonKey));
+    }
+
     public static ReviewItem fromJsonFeed(JSONObject json) throws JSONException {
-        UserItem user = new UserItem(json.getInt("userId"), json.getString("name"), json.getString("avatar"));
-        MovieItem movie = new MovieItem(json.getString("movieId"), json.getString("title"), json.getString("poster"), "Director", json.getString("plot"));
-        ReviewItem review = new ReviewItem(user, movie, json.getString("text"), PopScore.of(json.getInt("score")), json.getInt("likes"));
-        review.myLike = json.getBoolean("myLike");
+
+        UserItem user = new UserItem(json);
+        MovieItem movie = new MovieItem(json);
+
+        ReviewItem review = new ReviewItem();
+        review.setUser(user);
+        review.setMovie(movie);
+        review.setReviewDataFromJson(json);
+
         return review;
     }
 
     public JSONObject toJson() throws JSONException {
         JSONObject json = new JSONObject();
-        json.put("score", this.popScore.getId());
-        json.put("review", this.review);
-        json.put("user", this.user.getIdUser());
-        json.put("movie", this.movie.getId());
-        json.put("likes", this.likes);
-        json.put("myLike", this.myLike);
+        json.put(App.getContext().getString(R.string.popScoreJsonKey), this.popScore.getId());
+        json.put(App.getContext().getString(R.string.reviewJsonKey), this.review);
+        json.put(App.getContext().getString(R.string.userIdJsonKey), this.user.getIdUser());
+        json.put(App.getContext().getString(R.string.movieIdJsonKey), this.movie.getId());
+        json.put(App.getContext().getString(R.string.likesJsonKey), this.likes);
+        json.put(App.getContext().getString(R.string.myLikeJsonKey), this.myLike);
         return json;
     }
 

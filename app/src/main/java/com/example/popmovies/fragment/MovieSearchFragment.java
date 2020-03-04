@@ -96,7 +96,7 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
                 public void onResponse(JSONObject response) {
                     try {
                         // Aggiungo i nuovi risultati
-                        JSONArray moviesArray = response.getJSONArray("results");
+                        JSONArray moviesArray = response.getJSONArray(getString(R.string.results));
                         for (int i = 0; i < moviesArray.length(); i++)
                             movies.add(new MovieItem(moviesArray.getJSONObject(i)));
                         gridMovieAdapter.notifyDataSetChanged();

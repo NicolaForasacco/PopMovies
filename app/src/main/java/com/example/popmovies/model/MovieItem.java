@@ -3,6 +3,9 @@ package com.example.popmovies.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import com.example.popmovies.R;
+import com.example.popmovies.utils.App;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -41,21 +44,21 @@ public class MovieItem implements Parcelable {
     public MovieItem(String s, String test1, String posterUrl, String director1, Object plot){}
 
     public MovieItem(JSONObject json) throws JSONException {
-        this.id = json.getString("id");
-        this.title = json.getString("title");
-        this.director = json.getString("director");
-        this.year = Integer.parseInt(json.getString("year"));
-        this.runtime = Integer.parseInt(json.getString("runtime"));
-        this.plot = json.getString("plot");
-        this.imdbRating = Float.parseFloat(json.getString("imdbRating"));
-        this.metacritic = Integer.parseInt(json.getString("metacritic"));
-        this.rottenTomatoes = Integer.parseInt(json.getString("rottenTomatoes"));
-        this.posterUrl = json.getString("posterImg");
-        this.rated = json.getString("rated");
-        this.popScore = ReviewItem.PopScore.of(json.getInt("popScoreImg"));
-        this.seen = json.getBoolean("seen");
-        this.myPopScore = this.seen ? ReviewItem.PopScore.of(json.getInt("myPopScore")) : ReviewItem.PopScore.NONE;
-        this.inWatchList = json.getBoolean("inWatchlist");
+        this.id = json.getString(App.getContext().getString(R.string.movieIdJsonKey));
+        this.title = json.getString(App.getContext().getString(R.string.titleJsonKey));
+        this.director = json.has(App.getContext().getString(R.string.directorJsonKey)) ? json.getString(App.getContext().getString(R.string.directorJsonKey)) : "";
+        this.year = json.has(App.getContext().getString(R.string.yearJsonKey)) ? Integer.parseInt(json.getString(App.getContext().getString(R.string.yearJsonKey))) : 0;
+        this.runtime = json.has(App.getContext().getString(R.string.runtimeJsonKey))? Integer.parseInt(json.getString(App.getContext().getString(R.string.runtimeJsonKey))) : 0;
+        this.plot = json.has(App.getContext().getString(R.string.plotJsonKey))? json.getString(App.getContext().getString(R.string.plotJsonKey)) : "";
+        this.imdbRating = json.has(App.getContext().getString(R.string.imdbRatingJsonKey)) ? Float.parseFloat(json.getString(App.getContext().getString(R.string.imdbRatingJsonKey))) : 0;
+        this.metacritic = json.has(App.getContext().getString(R.string.metacriticJsonKey)) ? Integer.parseInt(json.getString(App.getContext().getString(R.string.metacriticJsonKey))) : 0;
+        this.rottenTomatoes = json.has(App.getContext().getString(R.string.rottenTomatoesJsonKey)) ? Integer.parseInt(json.getString(App.getContext().getString(R.string.rottenTomatoesJsonKey))) : 0;
+        this.posterUrl = json.has(App.getContext().getString(R.string.posterUrlJsonKey)) ? json.getString(App.getContext().getString(R.string.posterUrlJsonKey)) : "";
+        this.rated = json.has(App.getContext().getString(R.string.ratedJsonKey)) ? json.getString(App.getContext().getString(R.string.ratedJsonKey)) : "";
+        this.popScore = json.has(App.getContext().getString(R.string.popScoreJsonKey)) ? ReviewItem.PopScore.of(json.getInt(App.getContext().getString(R.string.popScoreJsonKey))) : ReviewItem.PopScore.NONE;
+        this.seen = json.has(App.getContext().getString(R.string.seenJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.seenJsonKey)) : false;
+        this.myPopScore = this.seen ? ReviewItem.PopScore.of(json.getInt(App.getContext().getString(R.string.myPopScoreJsonKey))) : ReviewItem.PopScore.NONE;
+        this.inWatchList = json.has(App.getContext().getString(R.string.inWatchListJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.inWatchListJsonKey)) : false;
     }
 
     @Override

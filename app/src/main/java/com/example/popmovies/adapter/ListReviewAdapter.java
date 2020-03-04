@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.popmovies.R;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.ResourseManager;
+import com.example.popmovies.utils.ResourceManager;
 import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
@@ -69,7 +69,7 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
 
             ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
 
-            popScoreImg.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore()));
+            popScoreImg.setImageDrawable(ResourceManager.getPopScoreImage(review.getPopScore()));
 
             View.OnClickListener userClick = new View.OnClickListener() {
                 @Override

@@ -13,8 +13,8 @@ public class AddToWatchListFeedItem extends FeedItem {
     }
 
     public static AddToWatchListFeedItem fromJsonFeed(JSONObject json) throws JSONException {
-        UserItem user = new UserItem(json.getInt("userId"), json.getString("name"), json.getString("avatar"));
-        MovieItem movie = new MovieItem(json.getString("movieId"), json.getString("title"), json.getString("poster"), "Director", json.getString("plot"));
+        UserItem user = new UserItem(json);
+        MovieItem movie = new MovieItem(json);
         return new AddToWatchListFeedItem(user, movie);
     }
 

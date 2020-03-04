@@ -18,7 +18,7 @@ import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.FollowFeedItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.ResourseManager;
+import com.example.popmovies.utils.ResourceManager;
 import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
@@ -129,7 +129,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
             ServerManager.getImage(review.getMovie().getPosterUrl(), posterImg, R.drawable.poster_placeholder);
 
-            popScoreImg.setImageDrawable(ResourseManager.getPopScoreImage(review.getPopScore()));
+            popScoreImg.setImageDrawable(ResourceManager.getPopScoreImage(review.getPopScore()));
 
             View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override

@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import com.example.popmovies.R;
 import com.example.popmovies.model.ReviewItem;
 
-public class ResourseManager {
+public class ResourceManager {
 
     public static Drawable getPopScoreImage(ReviewItem.PopScore popScore){
         Drawable image;
