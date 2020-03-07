@@ -21,6 +21,7 @@ import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.ResourceManager;
 import com.example.popmovies.utils.ServerManager;
 
+import java.text.BreakIterator;
 import java.util.ArrayList;
 
 public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -49,7 +50,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public static class FollowViewHolder extends RecyclerView.ViewHolder {
 
         // each data item is just a string in this case
-        public TextView followerTxt, followedTxt;
+        public TextView followerTxt, followedTxt, dateTxt;
         public ImageView followerImage;
 
         public FollowViewHolder(View v) {
@@ -57,6 +58,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             followerTxt = v.findViewById(R.id.user1);
             followedTxt = v.findViewById(R.id.user2);
             followerImage = v.findViewById(R.id.user1Image);
+            dateTxt = v.findViewById(R.id.date);
         }
 
         public void setDetails(final FeedItem item){
@@ -64,6 +66,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             followerTxt.setText(followFeedItem.getUserFollowing().getName());
             followedTxt.setText(followFeedItem.getUserFollowed().getName());
+            dateTxt.setText(followFeedItem.getDateStringFromNow());
 
             ServerManager.getImage(followFeedItem.getUserFollowing().getImageUrl(), followerImage, R.drawable.avatar_placeholder);
 
@@ -94,8 +97,9 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public static class NewReviewViewHolder extends RecyclerView.ViewHolder {
 
         private final LinearLayout likeLyt;
+
         // each data item is just a string in this case
-        public TextView userTxt, movieTitleTxt, reviewTxt, likeTxt;
+        public TextView userTxt, movieTitleTxt, reviewTxt, likeTxt, dateTxt;
         public ImageView posterImg, popScoreImg, userImg, likeImg;
 
         private Context context;
@@ -113,6 +117,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             likeLyt = v.findViewById(R.id.likesLyt);
             likeTxt = v.findViewById(R.id.likesTxt);
             likeImg = v.findViewById(R.id.likesImg);
+            dateTxt = v.findViewById(R.id.date);
 
             this.likeListener = listener;
             this.context = context;
@@ -125,6 +130,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             userTxt.setText(review.getUser().getName());
             movieTitleTxt.setText(review.getMovie().getTitle());
             reviewTxt.setText(review.getReview().equals("") ? review.getMovie().getPlot() : review.getReview());
+            dateTxt.setText(review.getDateStringFromNow());
 
             ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
             ServerManager.getImage(review.getMovie().getPosterUrl(), posterImg, R.drawable.poster_placeholder);
@@ -179,7 +185,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public static class AddToWatchlistViewHolder extends RecyclerView.ViewHolder {
         // each data item is just a string in this case
-        public TextView userTxt, movieTitleTxt, plotTxt;
+        public TextView userTxt, movieTitleTxt, plotTxt, dateTxt;
         public ImageView posterImg, userImg;
 
         public AddToWatchlistViewHolder(View v) {
@@ -190,6 +196,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             plotTxt = v.findViewById(R.id.moviePlot);
             posterImg = v.findViewById(R.id.moviePoster);
             userImg = v.findViewById(R.id.userImage);
+            dateTxt = v.findViewById(R.id.date);
         }
 
         public void setDetails(final FeedItem item){
@@ -199,6 +206,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             userTxt.setText(review.getUser().getName());
             movieTitleTxt.setText(review.getMovieItem().getTitle());
             plotTxt.setText(review.getMovieItem().getPlot());
+            dateTxt.setText(review.getDateStringFromNow());
 
             ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
             ServerManager.getImage(review.getMovieItem().getPosterUrl(), posterImg, R.drawable.poster_placeholder);

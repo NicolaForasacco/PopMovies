@@ -64,6 +64,7 @@ public class ReviewItem extends FeedItem {
         review.setUser(user);
         review.setMovie(movie);
         review.setReviewDataFromJson(json);
+        review.setDateFromJson(json);
 
         return review;
     }

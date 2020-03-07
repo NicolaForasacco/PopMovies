@@ -18,7 +18,10 @@ public class FollowFeedItem extends FeedItem {
     public static FollowFeedItem fromJsonFeed(JSONObject json) throws JSONException {
         UserItem follower = new UserItem(json);
         UserItem followed = new UserItem(json.getInt(App.getContext().getString(R.string.followedIdJsonKey)), json.getString(App.getContext().getString(R.string.followedNameJsonKey)), "");
-        return new FollowFeedItem(follower, followed);
+        FollowFeedItem followFeedItem = new FollowFeedItem(follower,followed);
+        followFeedItem.setDateFromJson(json);
+
+        return followFeedItem;
     }
 
     public UserItem getUserFollowing() {

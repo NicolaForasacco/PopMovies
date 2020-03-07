@@ -26,6 +26,15 @@
     <string name="following">Following</string>
     <string name="AllReviewsTitle">Tutte le review</string>
 
+    <string name="dayAgo">day ago</string>
+    <string name="daysAgo">days ago</string>
+    <string name="hourAgo">hour ago</string>
+    <string name="hoursAgo">hours ago</string>
+    <string name="minuteAgo">minute ago</string>
+    <string name="minutesAgo">minutes ago</string>
+    <string name="secondAgo">second ago</string>
+    <string name="secondsAgo">seconds ago</string>
+
     <!-- Chiavi shared preferences -->
     <string name="isLoggedInKey">isLoggedIn</string>
     <string name="PopMoviesPrefKey">PopMoviesPreferences</string>
@@ -54,9 +63,6 @@
     <string name="KeyPopScore">popScore</string>
     <string name="KeyLikes">likes</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-
     <!-- Per il login con google -->
     <string name="server_client_id">YOUR_GOOGLE_SERVER_CLIENT_ID</string>
     <!--<string name="server">https://your-backend-server.example.com</string>-->
@@ -68,7 +74,6 @@
     <string name="fb_login_protocol_scheme">fbYOUR_FACEBOOK_APP_ID</string>
 
     <!-- Varie -->
-
 
     <string name="movie">movie</string>
     <string name="user">user</string>

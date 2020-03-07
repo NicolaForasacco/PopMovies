@@ -15,7 +15,10 @@ public class AddToWatchListFeedItem extends FeedItem {
     public static AddToWatchListFeedItem fromJsonFeed(JSONObject json) throws JSONException {
         UserItem user = new UserItem(json);
         MovieItem movie = new MovieItem(json);
-        return new AddToWatchListFeedItem(user, movie);
+        AddToWatchListFeedItem addToWatchListFeedItem = new AddToWatchListFeedItem(user,movie);
+        addToWatchListFeedItem.setDateFromJson(json);
+
+        return addToWatchListFeedItem;
     }
 
     public UserItem getUser() {
