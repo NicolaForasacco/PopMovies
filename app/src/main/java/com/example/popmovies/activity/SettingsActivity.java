@@ -3,7 +3,6 @@ package com.example.popmovies.activity;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.app.ActivityCompat;
 import androidx.core.app.ActivityCompat.OnRequestPermissionsResultCallback;
 
 import android.os.Bundle;
@@ -12,7 +11,7 @@ import android.widget.Switch;
 
 import com.example.popmovies.R;
 import com.example.popmovies.helper.PreferencesManager;
-import com.example.popmovies.utils.GeofenceManager;
+import com.example.popmovies.utils.LocationNotificationManager;
 
 public class SettingsActivity extends AppCompatActivity implements View.OnClickListener, OnRequestPermissionsResultCallback {
 
@@ -39,8 +38,8 @@ public class SettingsActivity extends AppCompatActivity implements View.OnClickL
         super.onStart();
 
         notificationOption.setOnClickListener(this);
-        notificationOption.setOnClickListener(this);
-        notificationSwitch.setChecked(pref.wantsLocationNotifications() && GeofenceManager.hasPermission());
+        notificationSwitch.setOnClickListener(this);
+        notificationSwitch.setChecked(pref.wantsLocationNotifications() && LocationNotificationManager.hasPermission());
     }
 
     @Override
@@ -54,12 +53,12 @@ public class SettingsActivity extends AppCompatActivity implements View.OnClickL
     }
 
     private void toggleLocationNotifications() {
-        if (pref.wantsLocationNotifications() && GeofenceManager.hasPermission()) {
+        if (pref.wantsLocationNotifications() && LocationNotificationManager.hasPermission()) {
             pref.setLocationNotifications(false);
             notificationSwitch.setChecked(false);
         } else {
-            if (!GeofenceManager.hasPermission())
-                GeofenceManager.askPermission(this);
+            if (!LocationNotificationManager.hasPermission())
+                LocationNotificationManager.askPermission(this);
             else
                 onRequestPermissionsResult(0, new String[0], new int[0]);
         }
@@ -67,8 +66,8 @@ public class SettingsActivity extends AppCompatActivity implements View.OnClickL
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        if (GeofenceManager.hasPermission()) {
-            GeofenceManager.init();
+        if (LocationNotificationManager.hasPermission()) {
+            LocationNotificationManager.init();
             pref.setLocationNotifications(true);
             notificationSwitch.setChecked(true);
         }

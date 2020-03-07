@@ -4,6 +4,11 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.example.popmovies.R;
+import com.google.android.gms.location.Geofence;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 
 public class PreferencesManager {
 
@@ -44,6 +49,20 @@ public class PreferencesManager {
 
     public void setLocationNotifications(boolean b) {
         editor.putBoolean("locationNotifications", b);
+        editor.commit();
+    }
+
+    public List<String> getGeofencesIds() {
+        HashSet<String> set = (HashSet<String>) sharedPref.getStringSet("geofencesIds", new HashSet<String>());
+        return new ArrayList<String>(set);
+    }
+
+    public void setGeofencesIds(ArrayList<Geofence> geofences) {
+        HashSet<String> ids = new HashSet<>();
+        for (Geofence g : geofences)
+            ids.add(g.getRequestId());
+
+        editor.putStringSet("geofencesIds", ids);
         editor.commit();
     }
 }

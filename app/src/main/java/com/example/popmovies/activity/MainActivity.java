@@ -1,9 +1,6 @@
 package com.example.popmovies.activity;
 
-import android.Manifest;
-import android.app.PendingIntent;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
 
 import com.example.popmovies.R;
@@ -12,20 +9,12 @@ import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.DbBitmapUtility;
-import com.example.popmovies.utils.GeofenceManager;
+import com.example.popmovies.utils.LocationNotificationManager;
 import com.example.popmovies.utils.LoginManager;
 import com.example.popmovies.utils.ServerManager;
-import com.google.android.gms.location.Geofence;
-import com.google.android.gms.location.GeofencingClient;
-import com.google.android.gms.location.GeofencingRequest;
-import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 
-import android.util.Log;
 import android.view.MenuItem;
 
 import androidx.annotation.NonNull;
@@ -34,8 +23,6 @@ import androidx.appcompat.app.ActionBarDrawerToggle;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
 
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -68,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
         else {
             user = db.getUserDetails(pref.loggedUser());
             userInterfaceInit();
-            if (pref.wantsLocationNotifications()) GeofenceManager.init();
+            if (pref.wantsLocationNotifications()) LocationNotificationManager.init();
         }
     }
 
