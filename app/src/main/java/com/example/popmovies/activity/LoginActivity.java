@@ -37,18 +37,12 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        findViewById(R.id.sign_in_button).setOnClickListener(this);
         findViewById(R.id.googleLoginButton).setOnClickListener(this);
         findViewById(R.id.facebookLoginButton).setOnClickListener(this);
 
         mCallbackManager = CallbackManager.Factory.create();
-        final LoginButton loginButton = findViewById(R.id.login_button);
-        loginButton.setPermissions("email", "public_profile");
-        loginButton.registerCallback(mCallbackManager, null);
-        loginButton.setLoginText("Sign in with Facebook");
-        loginButton.setPadding(20,20,20,20);
 
-        com.facebook.login.LoginManager.getInstance().registerCallback(mCallbackManager, new FacebookCallback<LoginResult>() {
+        /*com.facebook.login.LoginManager.getInstance().registerCallback(mCallbackManager, new FacebookCallback<LoginResult>() {
             @Override
             public void onSuccess(LoginResult loginResult) {
                 Toast.makeText(LoginActivity.this, "Login avvenuto con successo", Toast.LENGTH_LONG).show();
@@ -63,7 +57,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
             public void onError(FacebookException error) {
                 Toast.makeText(LoginActivity.this, "Errore con il login", Toast.LENGTH_LONG).show();
             }
-        });
+        });*/
 
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
@@ -85,7 +79,6 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.googleLoginButton:
-            case R.id.sign_in_button:
                 LoginManager.googleLogin(this);
                 break;
             case R.id.facebookLoginButton:
