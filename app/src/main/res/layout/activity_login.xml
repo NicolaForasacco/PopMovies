@@ -4,18 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/login_background"
     tools:context=".activity.LoginActivity">
-
-    <ImageView
-        android:id="@+id/imageView2"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="@string/login_background"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/login_background" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="wrap_content"
@@ -30,6 +20,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/google_login_background"
+            android:drawableStart="@drawable/googleg_standard_color_18"
             android:drawableLeft="@drawable/googleg_standard_color_18"
             android:drawablePadding="5dp"
             android:paddingLeft="30dp"
@@ -42,8 +33,7 @@
             android:typeface="sans"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:drawableStart="@drawable/googleg_standard_color_18" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <Button
             android:id="@+id/facebookLoginButton"
@@ -51,6 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:background="@drawable/facebook_login_background"
+            android:drawableStart="@drawable/com_facebook_button_icon"
             android:drawableLeft="@drawable/com_facebook_button_icon"
             android:drawablePadding="5dp"
             android:padding="20dp"
@@ -61,8 +52,7 @@
             android:typeface="sans"
             app:layout_constraintEnd_toEndOf="@+id/googleLoginButton"
             app:layout_constraintStart_toStartOf="@+id/googleLoginButton"
-            app:layout_constraintTop_toBottomOf="@+id/googleLoginButton"
-            android:drawableStart="@drawable/com_facebook_button_icon" />
+            app:layout_constraintTop_toBottomOf="@+id/googleLoginButton" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
