@@ -10,6 +10,7 @@
         android:id="@+id/imageView2"
         android:layout_width="430dp"
         android:layout_height="765dp"
+        android:contentDescription="@string/login_background"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -35,13 +36,14 @@
             android:paddingTop="20dp"
             android:paddingRight="30dp"
             android:paddingBottom="20dp"
-            android:text="Sign in with Google"
+            android:text="@string/sign_in_with_google"
             android:textAllCaps="false"
             android:textSize="18sp"
             android:typeface="sans"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            android:drawableStart="@drawable/googleg_standard_color_18" />
 
         <Button
             android:id="@+id/facebookLoginButton"
@@ -52,14 +54,15 @@
             android:drawableLeft="@drawable/com_facebook_button_icon"
             android:drawablePadding="5dp"
             android:padding="20dp"
-            android:text="Sign in with Facebook"
+            android:text="@string/sign_in_with_facebook"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
             android:textSize="18sp"
             android:typeface="sans"
             app:layout_constraintEnd_toEndOf="@+id/googleLoginButton"
             app:layout_constraintStart_toStartOf="@+id/googleLoginButton"
-            app:layout_constraintTop_toBottomOf="@+id/googleLoginButton" />
+            app:layout_constraintTop_toBottomOf="@+id/googleLoginButton"
+            android:drawableStart="@drawable/com_facebook_button_icon" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
@@ -67,6 +70,7 @@
         android:layout_width="344dp"
         android:layout_height="169dp"
         android:layout_marginTop="48dp"
+        android:contentDescription="@string/big_logo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"

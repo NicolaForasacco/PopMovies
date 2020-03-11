@@ -120,5 +120,9 @@
     <string name="lastMoviesJsonKey">lastMovies</string>
     <string name="followedIdJsonKey">followedId</string>
     <string name="followedNameJsonKey">followedName</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_with_facebook">Sign in with Facebook</string>
+    <string name="login_background">Login background</string>
+    <string name="big_logo">Big logo</string>
 
 </resources>
