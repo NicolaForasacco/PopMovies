@@ -74,6 +74,17 @@ public class ServerManager {
         jsonRequest(url, success, error);
     }
 
+    public static void getFollowingList(int id, Response.Listener<JSONObject> success, Response.ErrorListener error){
+        String url = BASE_URL + "/users/" + id + "/followedList";
+        jsonRequest(url, success, error);
+    }
+
+    public static void getFollowerList(int id, Response.Listener<JSONObject> success, Response.ErrorListener error){
+        String url = BASE_URL + "/users/" + id + "/followerList";
+        jsonRequest(url, success, error);
+    }
+
+
     public static void user(int id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
         String url = BASE_URL + "/users/" + id;
         jsonRequest(url, success, error);

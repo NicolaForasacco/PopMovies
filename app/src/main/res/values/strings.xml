@@ -118,5 +118,8 @@
     <string name="lastMoviesJsonKey">lastMovies</string>
     <string name="followedIdJsonKey">followedId</string>
     <string name="followedNameJsonKey">followedName</string>
+    <string name="followerNJsonKey">followerN</string>
+    <string name="followingNJsonKey">followingN</string>
+    <string name="title_activity_follower_acitvity">FollowerAcitvity</string>
 
 </resources>

@@ -21,6 +21,7 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
+import com.example.popmovies.fragment.UserListFragment;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
@@ -40,11 +41,10 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
 
     private PreferencesManager pref;
     private UserItem user;
-    private TextView userName, userBio;
+    private TextView userName, userBio, followerNumberTxt, followingNumberTxt;
     private ImageView userImage;
     private Button editBtn, followBtn;
     private SQLiteHandler db;
-    private boolean following = false;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private JSONArray moviesIds;
     private GridMovieAdapter gridMovieAdapter;
@@ -78,6 +78,9 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         userBio = findViewById(R.id.userBio);
         userImage = findViewById(R.id.userImage);
 
+        followerNumberTxt = findViewById(R.id.followerNumber);
+        followingNumberTxt = findViewById(R.id.followingNumber);
+
         editBtn = findViewById(R.id.editProfileBtn);
         followBtn = findViewById(R.id.followUser);
 
@@ -95,7 +98,6 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                 try {
 
                     user = new UserItem(response);
-                    following = response.getBoolean(getString(R.string.followJsonKey));
                     moviesIds = response.getJSONArray(getString(R.string.lastMoviesJsonKey));
 
                     showUserDetails();
@@ -186,6 +188,29 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         if(user.getImageUrl() != null)
             ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.avatar_placeholder);
 
+        followerNumberTxt.setText(String.valueOf(user.getFollowerN()));
+        followingNumberTxt.setText(String.valueOf(user.getFollowingN()));
+
+        findViewById(R.id.followingLyt).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Intent intent = new Intent(UserActivity.this, FollowerActivity.class);
+                intent.putExtra(getContext().getString(R.string.user), user);
+                startActivity(intent);
+            }
+        });
+
+        findViewById(R.id.followerLyt).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Intent intent = new Intent(UserActivity.this, FollowerActivity.class);
+                intent.putExtra(getContext().getString(R.string.user), user);
+                startActivity(intent);
+            }
+        });
+
         if(user.getIdUser() == pref.loggedUser()){   //l'utente che visualizza questa activity è l'utente loggato
             editBtn.setVisibility(View.VISIBLE);
             editBtn.setOnClickListener(new View.OnClickListener() {
@@ -198,7 +223,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
             });
         } else {
 
-            showFollowBtn(following);
+            showFollowBtn(user.isFollowing());
 
             followBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -207,8 +232,8 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                     Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
                         @Override
                         public void onResponse(JSONObject response) {
-                            following = !following;
-                            showFollowBtn(following);
+                            user.setFollowing(!user.isFollowing());
+                            showFollowBtn(user.isFollowing());
                         }
                     };
 
@@ -219,7 +244,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                         }
                     };
 
-                    if (!following)
+                    if (!user.isFollowing())
                         ServerManager.follow(user.getIdUser(), success, error);
                     else
                         ServerManager.unfollow(user.getIdUser(), success, error);

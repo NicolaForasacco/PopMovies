@@ -249,8 +249,7 @@
                     android:layout_weight="1"
                     android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:gravity="center_horizontal"
-                    android:background="?attr/selectableItemBackground">
+                    android:gravity="center_horizontal">
 
                     <ImageButton
                         android:id="@+id/watchlistButton"
@@ -275,8 +274,7 @@
                     android:layout_weight="1"
                     android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:gravity="center_horizontal"
-                    android:background="?android:attr/selectableItemBackground">
+                    android:gravity="center_horizontal">
 
                     <ImageButton
                         android:id="@+id/shareButton"

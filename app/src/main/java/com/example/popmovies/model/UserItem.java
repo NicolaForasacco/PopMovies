@@ -15,11 +15,10 @@ public class UserItem implements Parcelable {
 
     private int idUser;
 
-    private String name;
-    private String email;
-    private String imageUrl = "";
-    private String bio = "";
+    private String name, email, imageUrl = "", bio = "";
+    private int followerN, followingN;
     private byte[] image;
+    private boolean following;
 
     public UserItem(int idUser, String name, String imageUrl) {
 
@@ -43,7 +42,10 @@ public class UserItem implements Parcelable {
         this.imageUrl = json.getString(App.getContext().getString(R.string.avatarJsonKey));
         this.email = json.has(App.getContext().getString(R.string.emailJsonKey)) ? json.getString(App.getContext().getString(R.string.emailJsonKey)) : "";
         this.bio = json.has(App.getContext().getString(R.string.bioJsonKey)) ? json.getString(App.getContext().getString(R.string.bioJsonKey)): "";
-    }
+        this.followerN = json.has(App.getContext().getString(R.string.followerNJsonKey)) ? json.getInt(App.getContext().getString(R.string.followerNJsonKey)) : 0;
+        this.followingN = json.has(App.getContext().getString(R.string.followingNJsonKey)) ? json.getInt(App.getContext().getString(R.string.followingNJsonKey)) : 0;
+        this.following = json.has(App.getContext().getString(R.string.followJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.followJsonKey)) : false;
+     }
 
     public UserItem(){}
 
@@ -132,5 +134,29 @@ public class UserItem implements Parcelable {
 
     public int headersNumber() {
         throw new UnsupportedOperationException();
+    }
+
+    public int getFollowerN() {
+        return followerN;
+    }
+
+    public void setFollowerN(int followerN) {
+        this.followerN = followerN;
+    }
+
+    public int getFollowingN() {
+        return followingN;
+    }
+
+    public void setFollowingN(int followingN) {
+        this.followingN = followingN;
+    }
+
+    public boolean isFollowing() {
+        return following;
+    }
+
+    public void setFollowing(boolean following) {
+        this.following = following;
     }
 }
