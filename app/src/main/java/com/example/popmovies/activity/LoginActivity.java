@@ -15,14 +15,16 @@ import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.LoginManager;
 import com.example.popmovies.utils.ServerManager;
 import com.facebook.CallbackManager;
+import com.facebook.FacebookCallback;
+import com.facebook.FacebookException;
+import com.facebook.login.LoginResult;
 import com.facebook.login.widget.LoginButton;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import androidx.annotation.NonNull;
+import java.util.Arrays;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class LoginActivity extends AppCompatActivity implements View.OnClickListener {
@@ -36,16 +38,37 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         setContentView(R.layout.activity_login);
 
         findViewById(R.id.sign_in_button).setOnClickListener(this);
-        findViewById(R.id.logout).setOnClickListener(this);
-        findViewById(R.id.delete).setOnClickListener(this);
+        findViewById(R.id.googleLoginButton).setOnClickListener(this);
+        findViewById(R.id.facebookLoginButton).setOnClickListener(this);
 
         mCallbackManager = CallbackManager.Factory.create();
         final LoginButton loginButton = findViewById(R.id.login_button);
         loginButton.setPermissions("email", "public_profile");
         loginButton.registerCallback(mCallbackManager, null);
+        loginButton.setLoginText("Sign in with Facebook");
+        loginButton.setPadding(20,20,20,20);
+
+        com.facebook.login.LoginManager.getInstance().registerCallback(mCallbackManager, new FacebookCallback<LoginResult>() {
+            @Override
+            public void onSuccess(LoginResult loginResult) {
+                Toast.makeText(LoginActivity.this, "Login avvenuto con successo", Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onCancel() {
+                Toast.makeText(LoginActivity.this, "Login cancellato", Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onError(FacebookException error) {
+                Toast.makeText(LoginActivity.this, "Errore con il login", Toast.LENGTH_LONG).show();
+            }
+        });
 
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
+
+        getSupportActionBar().hide();
     }
 
     @Override
@@ -56,44 +79,19 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
             next();
 
         boolean logged = LoginManager.googleLogged();
-        findViewById(R.id.logout).setVisibility(logged ? View.VISIBLE : View.INVISIBLE);
-        findViewById(R.id.delete).setVisibility(logged ? View.VISIBLE : View.INVISIBLE);
     }
 
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
+            case R.id.googleLoginButton:
             case R.id.sign_in_button:
                 LoginManager.googleLogin(this);
                 break;
-            case R.id.logout:
-                logout();
-                break;
-            case R.id.delete:
-                revokeAccess();
+            case R.id.facebookLoginButton:
+                com.facebook.login.LoginManager.getInstance().logInWithReadPermissions(this, Arrays.asList("email", "public_profile"));
                 break;
         }
-    }
-
-    private void logout() {
-        LoginManager.googleLogout().addOnCompleteListener(this, new OnCompleteListener<Void>() {
-            @Override
-            public void onComplete(@NonNull Task<Void> task) {
-                findViewById(R.id.logout).setVisibility(View.INVISIBLE);
-                findViewById(R.id.delete).setVisibility(View.INVISIBLE);
-            }
-        });
-    }
-
-    private void revokeAccess() {
-        LoginManager.googleDelete().addOnCompleteListener(this, new OnCompleteListener<Void>() {
-            @Override
-            public void onComplete(@NonNull Task<Void> task) {
-                // Delete the user info from the server
-                findViewById(R.id.logout).setVisibility(View.INVISIBLE);
-                findViewById(R.id.delete).setVisibility(View.INVISIBLE);
-            }
-        });
     }
 
     @Override
