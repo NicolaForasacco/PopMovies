@@ -3,10 +3,8 @@ package com.example.popmovies.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import com.android.volley.toolbox.ByteArrayPool;
 import com.example.popmovies.R;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.DbBitmapUtility;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -16,7 +14,7 @@ public class UserItem implements Parcelable {
     private int idUser;
 
     private String name, email, imageUrl = "", bio = "";
-    private int followerN, followingN;
+    private int followerN, followedN;
     private byte[] image;
     private boolean following;
 
@@ -43,7 +41,7 @@ public class UserItem implements Parcelable {
         this.email = json.has(App.getContext().getString(R.string.emailJsonKey)) ? json.getString(App.getContext().getString(R.string.emailJsonKey)) : "";
         this.bio = json.has(App.getContext().getString(R.string.bioJsonKey)) ? json.getString(App.getContext().getString(R.string.bioJsonKey)): "";
         this.followerN = json.has(App.getContext().getString(R.string.followerNJsonKey)) ? json.getInt(App.getContext().getString(R.string.followerNJsonKey)) : 0;
-        this.followingN = json.has(App.getContext().getString(R.string.followingNJsonKey)) ? json.getInt(App.getContext().getString(R.string.followingNJsonKey)) : 0;
+        this.followedN = json.has(App.getContext().getString(R.string.followedNJsonKey)) ? json.getInt(App.getContext().getString(R.string.followedNJsonKey)) : 0;
         this.following = json.has(App.getContext().getString(R.string.followJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.followJsonKey)) : false;
      }
 
@@ -144,12 +142,12 @@ public class UserItem implements Parcelable {
         this.followerN = followerN;
     }
 
-    public int getFollowingN() {
-        return followingN;
+    public int getFollowedN() {
+        return followedN;
     }
 
-    public void setFollowingN(int followingN) {
-        this.followingN = followingN;
+    public void setFollowedN(int followedN) {
+        this.followedN = followedN;
     }
 
     public boolean isFollowing() {

@@ -1,6 +1,5 @@
 package com.example.popmovies.fragment;
 
-import android.app.Dialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -48,6 +47,12 @@ public class UserListFragment extends DialogFragment implements ListUserAdapter.
 
         adapter = new ListUserAdapter(userItems,this, new PreferencesManager(getApplicationContext()).loggedUser());
         mRecyclerView.setAdapter(adapter);
+    }
+
+    public void cleanList(){
+        this.userItems.clear();
+        if(adapter != null)
+            adapter.notifyDataSetChanged();
     }
 
     public void showUsers(ArrayList<UserItem> users) {

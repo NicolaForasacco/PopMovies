@@ -21,7 +21,6 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
-import com.example.popmovies.fragment.UserListFragment;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
@@ -91,7 +90,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         gridMovie.setAdapter(gridMovieAdapter);
     }
 
-    private void getUserFromServer(int userId){
+    private void getUserFromServer(final int userId){
         ServerManager.user(userId, new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -99,6 +98,10 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
 
                     user = new UserItem(response);
                     moviesIds = response.getJSONArray(getString(R.string.lastMoviesJsonKey));
+
+                    if(user.getIdUser() == pref.loggedUser()){
+                        db.updateUserDetails(user);
+                    }
 
                     showUserDetails();
                     showMovies();
@@ -189,17 +192,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
             ServerManager.getImage(user.getImageUrl(), userImage, R.drawable.avatar_placeholder);
 
         followerNumberTxt.setText(String.valueOf(user.getFollowerN()));
-        followingNumberTxt.setText(String.valueOf(user.getFollowingN()));
-
-        findViewById(R.id.followingLyt).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                Intent intent = new Intent(UserActivity.this, FollowerActivity.class);
-                intent.putExtra(getContext().getString(R.string.user), user);
-                startActivity(intent);
-            }
-        });
+        followingNumberTxt.setText(String.valueOf(user.getFollowedN()));
 
         findViewById(R.id.followerLyt).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -207,6 +200,18 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
 
                 Intent intent = new Intent(UserActivity.this, FollowerActivity.class);
                 intent.putExtra(getContext().getString(R.string.user), user);
+                intent.putExtra("followTabIndex",0);
+                startActivity(intent);
+            }
+        });
+
+        findViewById(R.id.followingLyt).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Intent intent = new Intent(UserActivity.this, FollowerActivity.class);
+                intent.putExtra(getContext().getString(R.string.user), user);
+                intent.putExtra("followTabIndex",1);
                 startActivity(intent);
             }
         });

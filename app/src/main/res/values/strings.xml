@@ -119,7 +119,8 @@
     <string name="followedIdJsonKey">followedId</string>
     <string name="followedNameJsonKey">followedName</string>
     <string name="followerNJsonKey">followerN</string>
-    <string name="followingNJsonKey">followingN</string>
-    <string name="title_activity_follower_acitvity">FollowerAcitvity</string>
+    <string name="followedNJsonKey">followedN</string>
+    <string name="followedUsersJsonKey">followedUsers</string>
+    <string name="followerUsersJsonKey">followerUsers</string>
 
 </resources>

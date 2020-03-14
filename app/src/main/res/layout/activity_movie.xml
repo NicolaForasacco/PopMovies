@@ -299,8 +299,7 @@
 
             <View
                 style="@style/Divider"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"/>
+                android:layout_marginVertical="10dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -316,8 +315,7 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
             <View style="@style/Divider"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"/>
+                android:layout_marginVertical="10dp"/>
 
             <LinearLayout
                 android:id="@+id/myReviewLyt"

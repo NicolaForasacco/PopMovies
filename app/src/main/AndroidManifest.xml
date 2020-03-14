@@ -19,7 +19,6 @@
 
         <activity
             android:name=".activity.FollowerActivity"
-            android:label="@string/title_activity_follower_acitvity"
             android:theme="@style/AppTheme.NoActionBar"></activity>
 
         <receiver
