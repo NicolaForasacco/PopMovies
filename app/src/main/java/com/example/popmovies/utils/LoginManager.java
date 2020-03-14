@@ -2,6 +2,7 @@ package com.example.popmovies.utils;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.util.Log;
 
 import com.example.popmovies.R;
 import com.facebook.AccessToken;
@@ -115,7 +116,11 @@ public class LoginManager {
         OptionalPendingResult<GoogleSignInResult> res = Auth.GoogleSignInApi.silentSignIn(googleApiClient);
         res.await();
         if (res.isDone())
-            res.get();
+            try {
+                res.get();
+            } catch (IllegalStateException e) {
+                Log.e("LOGIN", e.getMessage());
+            }
     }
 
     // Codice usato per ottenere le informazioni dell'utente da facebook

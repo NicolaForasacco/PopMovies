@@ -65,6 +65,7 @@
 
     <!-- Per il login con google -->
     <string name="server_client_id">YOUR_GOOGLE_SERVER_CLIENT_ID</string>
+
     <!--<string name="server">https://your-backend-server.example.com</string>-->
     <string name="server">https://localhost:8000</string>
     <string name="google_sign_in_endpoint">/googlesignin</string>
@@ -77,6 +78,8 @@
 
     <string name="movie">movie</string>
     <string name="user">user</string>
+
+    <string name="description">Track and share the films you watch and love!</string>
 
     <!-- chiavi json -->
 
@@ -122,5 +125,10 @@
     <string name="followedNJsonKey">followedN</string>
     <string name="followedUsersJsonKey">followedUsers</string>
     <string name="followerUsersJsonKey">followerUsers</string>
+    
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_with_facebook">Sign in with Facebook</string>
+    <string name="login_background">Login background</string>
+    <string name="big_logo">Big logo</string>
 
 </resources>
