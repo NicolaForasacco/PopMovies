@@ -33,14 +33,12 @@
             <TextView
                 android:id="@+id/user1"
                 android:layout_width="wrap_content"
-
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_marginLeft="10dp"
                 android:layout_toRightOf="@id/userImage"
                 android:text="User 1"
-                android:textColor="@android:color/black"
-                android:textSize="20dp" />
+                style="@style/userNameSmallStyle" />
 
             <ImageView
                 android:id="@+id/popScore"
@@ -125,7 +123,8 @@
                     android:id="@+id/likesImg"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:srcCompat="@drawable/ic_thumb_up_black_24dp"/>
+                    app:srcCompat="@drawable/ic_thumb_up_black_24dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"/>
 
                 <TextView
                     android:id="@+id/likesTxt"

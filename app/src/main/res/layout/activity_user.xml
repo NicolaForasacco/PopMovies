@@ -148,19 +148,11 @@
                     android:padding="10dp"
                     android:layout_margin="10dp" />
 
-                <Button
-                    android:id="@+id/followUser"
+                <include layout="@layout/button_follow"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:backgroundTint="@color/colorPrimary"
-                    android:text="@string/follow"
-                    android:textColor="@android:color/white"
-                    android:drawableLeft="@drawable/ic_person_add_white_24dp"
-                    android:textStyle="normal"
-                    android:drawablePadding="10dp"
                     android:padding="10dp"
-                    android:layout_margin="10dp"
-                    android:visibility="gone" />
+                    android:layout_margin="10dp" />
 
                 <LinearLayout
                     android:id="@+id/lastMoviesTitle"

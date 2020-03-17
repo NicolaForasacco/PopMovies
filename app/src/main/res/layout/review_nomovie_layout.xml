@@ -65,6 +65,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:srcCompat="@drawable/ic_thumb_up_black_24dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:layout_toLeftOf="@+id/likesTxt"/>
 
         <TextView

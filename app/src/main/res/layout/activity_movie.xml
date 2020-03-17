@@ -83,12 +83,12 @@
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="20dp"
                     android:gravity="center"
-                    android:weightSum="13">
+                    android:weightSum="14">
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="4"
+                        android:layout_weight="5"
                         android:gravity="center">
 
                         <TextView
@@ -119,15 +119,17 @@
                             android:layout_width="25dp"
                             android:layout_height="wrap_content"
                             android:adjustViewBounds="true"
-                            app:srcCompat="@drawable/imdb"
-                            android:layout_margin="5dp" />
+                            app:srcCompat="@drawable/imdb" />
 
                         <TextView
                             android:id="@+id/imdbRating"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="8.1"
+                            android:layout_marginStart="1dp"
+                            android:layout_marginLeft="2dp"
+                            android:text="0.0"
                             android:textColor="#000000"
+
                             android:textSize="20dp"
                             android:textStyle="bold" />
 
@@ -157,18 +159,19 @@
                             android:id="@+id/tomatoesRating"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="1dp"
+                            android:layout_marginLeft="2dp"
                             android:text="000"
                             android:textColor="#000000"
                             android:textSize="20dp"
-                            android:layout_margin="5dp"
-                            android:textStyle="bold"/>
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tomatoesMax"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="%"
-                            android:textSize="15dp"/>
+                            android:textSize="15dp" />
 
                     </LinearLayout>
 
@@ -183,13 +186,14 @@
                             android:layout_width="25dp"
                             android:layout_height="wrap_content"
                             android:adjustViewBounds="true"
-                            android:layout_margin="5dp"
                             app:srcCompat="@drawable/meta" />
 
                         <TextView
                             android:id="@+id/metaRating"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="1dp"
+                            android:layout_marginLeft="2dp"
                             android:text="000"
                             android:textColor="#000000"
                             android:textSize="20dp"
@@ -230,10 +234,10 @@
                         android:orientation="vertical"
                         android:gravity="center_horizontal">
 
-                        <ImageButton
+                        <ImageView
                             android:id="@+id/seenButton"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:scaleType="fitCenter"
                             android:tag="Not seen"
@@ -255,10 +259,10 @@
                         android:orientation="vertical"
                         android:gravity="center_horizontal">
 
-                        <ImageButton
+                        <ImageView
                             android:id="@+id/watchlistButton"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:scaleType="fitCenter"
                             app:srcCompat="@drawable/ic_watchlist_add_black_24dp"
@@ -280,10 +284,10 @@
                         android:orientation="vertical"
                         android:gravity="center_horizontal">
 
-                        <ImageButton
+                        <ImageView
                             android:id="@+id/shareButton"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:scaleType="fitCenter"
                             app:srcCompat="@drawable/ic_share_black_24dp"
@@ -451,6 +455,7 @@
                                 android:id="@+id/bestLikesImg"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:background="?android:attr/selectableItemBackgroundBorderless"
                                 app:srcCompat="@drawable/ic_thumb_up_black_24dp" />
 
                             <TextView
@@ -543,7 +548,8 @@
                                 android:id="@+id/worstLikesImg"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                app:srcCompat="@drawable/ic_thumb_up_black_24dp"/>
+                                app:srcCompat="@drawable/ic_thumb_up_black_24dp"
+                                android:background="?android:attr/selectableItemBackgroundBorderless"/>
 
                             <TextView
                                 android:id="@+id/worstLikesTxt"

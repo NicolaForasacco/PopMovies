@@ -9,7 +9,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
@@ -57,16 +59,21 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         db = new SQLiteHandler(getApplicationContext());
         pref = new PreferencesManager(getApplicationContext());
 
+        userInterfaceInit();
+
         user = getIntent().getParcelableExtra(getString(R.string.user));
 
-        if(user.getIdUser() == pref.loggedUser())
-            user = db.getUserDetails(pref.loggedUser());
+        if(user != null) {
+            if (user.getIdUser() == pref.loggedUser())
+                user = db.getUserDetails(pref.loggedUser());
 
-        componentInit();
-        showUserDetails();
+            showUserDetails();
+        }
+
+        handleIntent(getIntent());
     }
 
-    private void componentInit(){
+    private void userInterfaceInit(){
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setTitle("");
@@ -81,7 +88,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         followingNumberTxt = findViewById(R.id.followingNumber);
 
         editBtn = findViewById(R.id.editProfileBtn);
-        followBtn = findViewById(R.id.followUser);
+        followBtn = findViewById(R.id.followUserBtn);
 
         gridMovie = findViewById(R.id.movieGridView);
         gridMovie.setLayoutManager(new GridLayoutManager(getContext(),3));
@@ -258,21 +265,55 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         }
     }
 
+    private void handleIntent(Intent intent) {
+
+        String appLinkAction = intent.getAction();
+        Uri appLinkData = intent.getData();
+
+        if (Intent.ACTION_VIEW.equals(appLinkAction) && appLinkData != null){
+            int userId = Integer.parseInt(appLinkData.getLastPathSegment());
+
+            getUserFromServer(userId);
+        }
+    }
+
+    private void shareUserString(){
+        if(user != null) {
+            Intent sendIntent = new Intent();
+            sendIntent.setAction(Intent.ACTION_SEND);
+            sendIntent.putExtra(Intent.EXTRA_TEXT, "http://www.popmovies.com/user/" + user.getIdUser());
+            sendIntent.setType("text/plain");
+
+            Intent shareIntent = Intent.createChooser(sendIntent, null);
+            startActivity(shareIntent);
+        }
+    }
+
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case android.R.id.home:
                 super.onBackPressed();
                 return true;
+            case R.id.action_menu_share:
+                shareUserString();
+                return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_share, menu);
+        return true;
     }
 
     @Override
     protected void onResume() {
         super.onResume();
 
-        getUserFromServer(user.getIdUser());
+        if(user!= null)
+            getUserFromServer(user.getIdUser());
     }
 
     @Override
