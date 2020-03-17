@@ -48,7 +48,7 @@ public class MainActivity extends AppCompatActivity {
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
 
-        if(!LoginManager.logged()){
+        if(!LoginManager.logged() || !pref.isLoggedIn()){
             startActivity(new Intent(getApplicationContext(), LoginActivity.class));
             finish();
         }

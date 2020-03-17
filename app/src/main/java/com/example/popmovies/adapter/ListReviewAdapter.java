@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -39,7 +40,7 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
 
     public static class NewReviewViewHolder extends RecyclerView.ViewHolder {
 
-        private final LinearLayout likeLyt;
+        private final RelativeLayout likeLyt;
         // each data item is just a string in this case
         public TextView userTxt, reviewTxt, likeTxt;
         public ImageView popScoreImg, userImg, likeImg;

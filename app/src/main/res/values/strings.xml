@@ -125,10 +125,16 @@
     <string name="followedNJsonKey">followedN</string>
     <string name="followedUsersJsonKey">followedUsers</string>
     <string name="followerUsersJsonKey">followerUsers</string>
-    
+
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="sign_in_with_facebook">Sign in with Facebook</string>
     <string name="login_background">Login background</string>
     <string name="big_logo">Big logo</string>
 
+    <!-- test -->
+    <string name="LoremIpsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia convallis mi, vitae tincidunt sapien aliquam faucibus. Cras aliquet libero et maximus maximus. Sed commodo leo lectus, sit amet ultrices risus scelerisque a. Aenean id volutpat nisl.</string>
+    <string name="all_reviews">VEDI TUTTE LE REVIEW</string>
+    <string name="worst_review">Recensione più negativa</string>
+    <string name="best_review">Recensione più positiva</string>
+    <string name="your_review">La tua recensione</string>
 </resources>
