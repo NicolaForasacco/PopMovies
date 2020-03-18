@@ -78,19 +78,18 @@
 
                 <TextView
                     android:id="@+id/movieTitle"
-                    android:textStyle="bold"
                     android:text="Movie title"
 
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="20dp" />
+                    style="@style/movieTitleSmallStyle" />
 
                 <TextView
                     android:id="@+id/moviePlot"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="15dp"
-                    android:text="Review review review review review review review review review review review "/>
+                    style="@style/moviePlotSmallStyle"
+                    android:text="@string/LoremIpsum"/>
 
             </LinearLayout>
 

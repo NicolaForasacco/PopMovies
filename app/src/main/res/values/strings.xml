@@ -35,6 +35,14 @@
     <string name="secondAgo">second ago</string>
     <string name="secondsAgo">seconds ago</string>
 
+    <string name="all_reviews">VEDI TUTTE LE REVIEW</string>
+    <string name="worst_review">Recensione più negativa</string>
+    <string name="best_review">Recensione più positiva</string>
+    <string name="your_review">La tua recensione</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
+    <string name="cast">Cast</string>
+
     <!-- Chiavi shared preferences -->
     <string name="isLoggedInKey">isLoggedIn</string>
     <string name="PopMoviesPrefKey">PopMoviesPreferences</string>
@@ -133,13 +141,5 @@
 
     <!-- test -->
     <string name="LoremIpsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia convallis mi, vitae tincidunt sapien aliquam faucibus. Cras aliquet libero et maximus maximus. Sed commodo leo lectus, sit amet ultrices risus scelerisque a. Aenean id volutpat nisl.</string>
-    <string name="all_reviews">VEDI TUTTE LE REVIEW</string>
-    <string name="worst_review">Recensione più negativa</string>
-    <string name="best_review">Recensione più positiva</string>
-    <string name="your_review">La tua recensione</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="back">Back</string>
-    <string name="done">Done</string>
 </resources>

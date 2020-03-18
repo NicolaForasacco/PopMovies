@@ -64,9 +64,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Title"
-                    android:textColor="#333333"
-                    android:textSize="36sp"
-                    android:textStyle="bold" />
+                    style="@style/movieTitleBigStyle" />
 
                 <TextView
                     android:id="@+id/movieDirector"
@@ -320,7 +318,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Cast"
+                    android:text="@string/cast"
                     android:textColor="@android:color/black"/>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -372,7 +370,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="10dp"
                                 android:text="@string/LoremIpsum"
-                                android:textSize="15dp" />
+                                style="@style/reviewStyle" />
 
                     </LinearLayout>
 
@@ -422,9 +420,7 @@
                                 android:layout_marginLeft="10dp"
                                 android:layout_toRightOf="@id/userImageBest"
                                 android:text="User 1"
-                                android:textColor="@android:color/black"
-                                android:textSize="20dp"
-                                android:textStyle="normal" />
+                                style="@style/userNameSmallStyle" />
 
                             <ImageView
                                 android:id="@+id/popScoreBest"
@@ -439,7 +435,7 @@
                             android:id="@+id/reviewBest"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="15dp"
+                            style="@style/reviewStyle"
                             android:layout_marginVertical="5dp"
                             android:text="@string/LoremIpsum"/>
 
@@ -515,9 +511,7 @@
                                 android:layout_marginLeft="10dp"
                                 android:layout_toRightOf="@id/userImageWorst"
                                 android:text="User 1"
-                                android:textColor="@android:color/black"
-                                android:textSize="20dp"
-                                android:textStyle="normal" />
+                                style="@style/userNameSmallStyle" />
 
                             <ImageView
                                 android:id="@+id/popScoreWorst"
@@ -532,7 +526,7 @@
                             android:id="@+id/reviewWorst"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textSize="15dp"
+                            style="@style/reviewStyle"
                             android:text="@string/LoremIpsum"
                             android:layout_marginVertical="5dp"/>
 

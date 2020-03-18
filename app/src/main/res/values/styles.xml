@@ -29,4 +29,23 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="reviewStyle">
+        <item name="android:textSize">15dp</item>
+    </style>
+
+    <style name="moviePlotSmallStyle">
+        <item name="android:textSize">15dp</item>
+    </style>
+
+    <style name="movieTitleSmallStyle">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">20dp</item>
+    </style>
+
+    <style name="movieTitleBigStyle">
+        <item name="android:textColor">#333333</item>
+        <item name="android:textSize">36dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
 </resources>
