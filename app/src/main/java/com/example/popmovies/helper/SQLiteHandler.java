@@ -448,4 +448,14 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         db.close();
         return false;
     }
+
+    public boolean removeReview(String movieId, int userId){
+        SQLiteDatabase db = getWritableDatabase();
+        String selection = KEY_USER_ID + "=? AND " + KEY_MOVIE_ID + "=?";
+        // String[] selectionArgs = {Integer.toString(idUser), Integer.toString(idUser, idMovie)};
+        String[] selectionArgs = {Integer.toString(userId), movieId};
+        db.delete(SEEN_TABLE, selection, selectionArgs);
+        db.close();
+        return false;
+    }
 }

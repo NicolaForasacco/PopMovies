@@ -33,6 +33,8 @@ public class MovieItem implements Parcelable {
         director = in.readString();
     }
 
+    public MovieItem(){}
+
     public MovieItem(String id, String title, String posterUrl, String director, String plot){
         this.id = id;
         this.title = title;

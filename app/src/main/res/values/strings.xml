@@ -137,4 +137,9 @@
     <string name="worst_review">Recensione più negativa</string>
     <string name="best_review">Recensione più positiva</string>
     <string name="your_review">La tua recensione</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
 </resources>

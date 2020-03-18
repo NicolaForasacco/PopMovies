@@ -16,6 +16,8 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
+import com.example.popmovies.helper.PreferencesManager;
+import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.ServerManager;
@@ -123,5 +125,11 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
     @Override
     public void onItemClick(View view, int position) {
         App.openMovieActivity(gridMovieAdapter.getItem(position));
+    }
+
+    @Override
+    public void onItemLongClick(View view, int position) {
+        MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());
+        movieOptionFragment.show(getFragmentManager(),"movieOptionFragment");
     }
 }

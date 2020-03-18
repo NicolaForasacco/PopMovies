@@ -460,6 +460,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         else
             reviewDialog = new ReviewDialogFragment();
 
+        reviewDialog.setListener(this);
         reviewDialog.show(getSupportFragmentManager(),"ReviewDialog");
     }
 
@@ -500,8 +501,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
     private void sendReview(ReviewItem review){
 
-        try {
-            ServerManager.setSeen(movie.getId(), review, new Response.Listener<JSONObject>() {
+            Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
                 @Override
                 public void onResponse(JSONObject response) {
 
@@ -521,15 +521,20 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                     showReviews();
 
                 }
-            }, new Response.ErrorListener() {
+            };
+
+            Response.ErrorListener error = new Response.ErrorListener() {
                 @Override
                 public void onErrorResponse(VolleyError error) {
                     Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
                 }
-            });
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
+            };
+
+            try {
+                ServerManager.setSeen(movie.getId(), review, success, error);
+            } catch (JSONException e) {
+                e.printStackTrace();
+                Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
         }
     }
 

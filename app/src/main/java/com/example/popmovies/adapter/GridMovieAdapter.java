@@ -64,7 +64,7 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
     }
 
     // stores and recycles views as they are scrolled off screen
-    public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+    public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener {
         ImageView poster, movieStatus;
 
         ViewHolder(View itemView) {
@@ -74,11 +74,18 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
             movieStatus = itemView.findViewById(R.id.movieStatus);
 
             itemView.setOnClickListener(this);
+            itemView.setOnLongClickListener(this);
         }
 
         @Override
         public void onClick(View view) {
             if (mClickListener != null) mClickListener.onItemClick(view, getAdapterPosition());
+        }
+
+        @Override
+        public boolean onLongClick(View view) {
+            if(mClickListener != null) mClickListener.onItemLongClick(view,getAdapterPosition());
+            return true;
         }
     }
 
@@ -95,5 +102,6 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
     // parent activity will implement this method to respond to click events
     public interface ItemClickListener {
         void onItemClick(View view, int position);
+        void onItemLongClick(View view, int position);
     }
 }

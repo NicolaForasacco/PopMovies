@@ -23,6 +23,7 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
+import com.example.popmovies.fragment.MovieOptionFragment;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
@@ -319,5 +320,11 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
     @Override
     public void onItemClick(View view, int position) {
         App.openMovieActivity(gridMovieAdapter.getItem(position));
+    }
+
+    @Override
+    public void onItemLongClick(View view, int position) {
+        MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());
+        movieOptionFragment.show(getSupportFragmentManager(),"movieOptionFragment");
     }
 }

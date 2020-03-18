@@ -61,6 +61,7 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
         App.openMovieActivity(lisMovieAdapter.getItem(position));
     }
 
+
     @Override
     public void onResume() {
         super.onResume();

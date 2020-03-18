@@ -34,13 +34,13 @@ public class ReviewDialogFragment extends DialogFragment {
         View dialogView = inflater.inflate(R.layout.dialog_review, null);
         builder.setView(dialogView)
                 // Add action buttons
-                .setPositiveButton("Done", new DialogInterface.OnClickListener() {
+                .setPositiveButton(getContext().getString(R.string.done), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int id) {
                         listener.onDialogPositiveClick(ReviewDialogFragment.this);
                     }
                 })
-                .setNegativeButton("Back", new DialogInterface.OnClickListener() {
+                .setNegativeButton(getContext().getString(R.string.back), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         listener.onDialogNegativeClick(ReviewDialogFragment.this);
                     }
@@ -54,6 +54,10 @@ public class ReviewDialogFragment extends DialogFragment {
 
     public ReviewDialogFragment(ReviewItem reviewItem){
         this.review = reviewItem;
+    }
+
+    public void setListener(NoticeDialogListener listener){
+        this.listener = listener;
     }
 
     @Override
@@ -153,19 +157,4 @@ public class ReviewDialogFragment extends DialogFragment {
 
     // Use this instance of the interface to deliver action events
     NoticeDialogListener listener;
-
-    // Override the Fragment.onAttach() method to instantiate the NoticeDialogListener
-    @Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-        // Verify that the host activity implements the callback interface
-        try {
-            // Instantiate the NoticeDialogListener so we can send events to the host
-            listener = (NoticeDialogListener) context;
-        } catch (ClassCastException e) {
-            // The activity doesn't implement the interface, throw exception
-            throw new ClassCastException("must implement NoticeDialogListener");
-        }
-    }
-
 }
