@@ -3,7 +3,10 @@ package com.example.popmovies.activity;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.app.ActivityCompat;
 
+import android.Manifest;
+import android.content.BroadcastReceiver;
 import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Bitmap;
@@ -28,6 +31,7 @@ import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.DbBitmapUtility;
+import com.example.popmovies.utils.LocationNotificationManager;
 import com.example.popmovies.utils.PermissionController;
 import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.textfield.TextInputEditText;
@@ -37,7 +41,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 
-public class EditProfileActivity extends AppCompatActivity {
+public class EditProfileActivity extends AppCompatActivity implements ActivityCompat.OnRequestPermissionsResultCallback {
 
     private TextInputEditText nameEditText, bioEditText;
     private ConstraintLayout progressCircle;
@@ -76,8 +80,10 @@ public class EditProfileActivity extends AppCompatActivity {
         userImageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                PermissionController.isReadStoragePermissionGranted(EditProfileActivity.this);
-                loadImagefromGallery();
+                if (PermissionController.isReadStoragePermissionGranted())
+                    loadImagefromGallery();
+                else
+                    PermissionController.askReadStoragePermission(EditProfileActivity.this);
             }
         });
     }
@@ -98,6 +104,12 @@ public class EditProfileActivity extends AppCompatActivity {
         Intent galleryIntent = new Intent(Intent.ACTION_PICK,
                 android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         startActivityForResult(galleryIntent, RESULT_LOAD_IMG);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (PermissionController.isReadStoragePermissionGranted())
+            loadImagefromGallery();
     }
 
     @Override

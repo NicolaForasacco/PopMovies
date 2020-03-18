@@ -10,18 +10,15 @@ import androidx.core.app.ActivityCompat;
 
 public final class PermissionController {
 
-    public static boolean isReadStoragePermissionGranted(Activity activity) {
-        if (Build.VERSION.SDK_INT >= 23) {
-            if (activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
-                    == PackageManager.PERMISSION_GRANTED) {
-                return true;
-            } else {
-                ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 3);
-                return false;
-            }
-        }
-        else { //permission is automatically granted on sdk<23 upon installation
+    public static boolean isReadStoragePermissionGranted() {
+        if (Build.VERSION.SDK_INT >= 23)
+            return App.getContext().checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+        else {
             return true;
         }
+    }
+
+    public static void askReadStoragePermission(Activity activity) {
+        ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 3);
     }
 }
