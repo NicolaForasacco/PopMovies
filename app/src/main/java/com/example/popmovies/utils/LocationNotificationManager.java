@@ -43,12 +43,12 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
 
     private static final int DEFAULT_RADIUS_IN_METERS = 100;
     private static final int DEFAULT_DWELL_TIME_IN_MINUTES = 60;
-    private static final String TAG = "LocationNotificationManager";
+    private static final String TAG = "LocationNotification";
     private static final String NOTIFICATION_ID = "CinemaNotification";
     private static final PreferencesManager pref = new PreferencesManager(App.getContext());
 
     public static void init() {
-        if (hasPermission()) {
+        if (PermissionController.isFineLocationPermissionGranted()) {
             LocationServices.getFusedLocationProviderClient(App.getContext())
                     .getLastLocation()
                     .addOnSuccessListener(new OnSuccessListener<Location>() {
@@ -101,17 +101,6 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
     private static PendingIntent buildIntent() {
         Intent intent = new Intent(App.getContext(), LocationNotificationManager.class);
         return PendingIntent.getBroadcast(App.getContext(), 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
-    }
-
-    // Controlla se sono stati dati i permessi per accedere alla posizione
-    public static Boolean hasPermission() {
-        return ContextCompat.checkSelfPermission(App.getContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-    }
-
-    // Chiede i permessi
-    public static void askPermission(Activity activity) {
-        // show permission rationale
-        ActivityCompat.requestPermissions(activity, new String[] {Manifest.permission.ACCESS_FINE_LOCATION}, 1); // TODO questo uno solo soletto non va bene
     }
 
     // Handler del messaggio di Broadcast
