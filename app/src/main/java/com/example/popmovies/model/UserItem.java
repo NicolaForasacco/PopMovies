@@ -2,6 +2,7 @@ package com.example.popmovies.model;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.util.Base64;
 
 import com.example.popmovies.R;
 import com.example.popmovies.utils.App;
@@ -53,6 +54,10 @@ public class UserItem implements Parcelable {
         json.put(App.getContext().getString(R.string.nameJsonKey), name);
         json.put(App.getContext().getString(R.string.emailJsonKey), email);
         json.put(App.getContext().getString(R.string.bioJsonKey), bio);
+
+        if (image != null)
+            json.put(App.getContext().getString(R.string.avatarJsonKey), Base64.encodeToString(image, Base64.DEFAULT));
+
         return json;
     }
 

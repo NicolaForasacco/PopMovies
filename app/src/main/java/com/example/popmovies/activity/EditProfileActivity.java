@@ -2,11 +2,21 @@ package com.example.popmovies.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.constraintlayout.widget.ConstraintLayout;
 
+import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.Animation;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -17,16 +27,20 @@ import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.ResourceManager;
+import com.example.popmovies.utils.DbBitmapUtility;
+import com.example.popmovies.utils.PermissionController;
 import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.textfield.TextInputEditText;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+
 public class EditProfileActivity extends AppCompatActivity {
 
     private TextInputEditText nameEditText, bioEditText;
+    private ConstraintLayout progressCircle;
     private ImageView userImageView;
     private SQLiteHandler db;
     private PreferencesManager pref;
@@ -57,14 +71,15 @@ public class EditProfileActivity extends AppCompatActivity {
         nameEditText = findViewById(R.id.editName);
         bioEditText = findViewById(R.id.editBio);
         userImageView = findViewById(R.id.editImage);
+        progressCircle = findViewById(R.id.progressCircle);
 
-        /*userImageView.setOnClickListener(new View.OnClickListener() {
+        userImageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 PermissionController.isReadStoragePermissionGranted(EditProfileActivity.this);
                 loadImagefromGallery();
             }
-        });*/
+        });
     }
 
     private void showUserDetails(){
@@ -72,14 +87,14 @@ public class EditProfileActivity extends AppCompatActivity {
         nameEditText.setText(user.getName());
         bioEditText.setText(user.getBio());
 
-        /*if(user.getImage() != null)
-            userImageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));*/
+        if(user.getImage() != null)
+            userImageView.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));
 
         if(!user.getImageUrl().isEmpty())
             ServerManager.getImage(user.getImageUrl(), userImageView, R.drawable.avatar_placeholder);
     }
 
-    /*private void loadImagefromGallery() {
+    private void loadImagefromGallery() {
         Intent galleryIntent = new Intent(Intent.ACTION_PICK,
                 android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         startActivityForResult(galleryIntent, RESULT_LOAD_IMG);
@@ -89,7 +104,6 @@ public class EditProfileActivity extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         try {
-
             if (requestCode == RESULT_LOAD_IMG && resultCode == RESULT_OK && null != data) {
                 Uri selectedImage = data.getData();
                 String[] filePathColumn = { MediaStore.Images.Media.DATA };
@@ -101,53 +115,17 @@ public class EditProfileActivity extends AppCompatActivity {
                 int columnIndex = cursor.getColumnIndex(filePathColumn[0]);
                 String picturePath = cursor.getString(columnIndex);
                 cursor.close();
-                newImage = BitmapFactory.decodeFile(picturePath);
-                userImageView.setImageBitmap(newImage);
+
+                if (new File(picturePath).length() / Math.pow(2, 20) < 5) {
+                    newImage = BitmapFactory.decodeFile(picturePath);
+                    userImageView.setImageBitmap(newImage);
+                } else {
+                    Toast.makeText(this, "Image too large, max size 5MB", Toast.LENGTH_LONG).show();
+                }
             }
         } catch (Exception e) {
             Toast.makeText(this, "Something went wrong", Toast.LENGTH_LONG).show();
         }
-    }*/
-
-    private void confirmSendChanges(){
-
-        String newName = nameEditText.getText().toString();
-        String newBio = bioEditText.getText().toString();
-
-        if(!newName.equalsIgnoreCase(user.getName()))
-            user.setName(newName);
-
-        if(!newBio.equalsIgnoreCase(user.getBio()))
-            user.setBio(newBio);
-
-        /*if(newImage != null)
-            user.setImage(DbBitmapUtility.getBytes(newImage));*/
-
-        try {
-
-            ServerManager.updateUser(user, new Response.Listener<JSONObject>() {
-                @Override
-                public void onResponse(JSONObject response) {
-
-                    try {
-                        user = new UserItem(response);
-                    }catch (JSONException e){}
-
-                    db.updateUserDetails(user);
-                    finish();
-                }
-            }, new Response.ErrorListener() {
-                @Override
-                public void onErrorResponse(VolleyError error) {
-                    Toast.makeText(App.getContext(), "Request error", Toast.LENGTH_LONG);
-                }
-            });
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Toast.makeText(App.getContext(), "Json error", Toast.LENGTH_LONG);
-        }
-
-        return;
     }
 
     @Override
@@ -157,7 +135,7 @@ public class EditProfileActivity extends AppCompatActivity {
                 super.onBackPressed();
                 return true;
             case R.id.action_menu_done:
-                confirmSendChanges();
+                new UpdateTask().execute();
                 return true;
         }
         return super.onOptionsItemSelected(item);
@@ -167,5 +145,70 @@ public class EditProfileActivity extends AppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_done, menu);
         return true;
+    }
+
+    private void showProgress() {
+        progressCircle.setVisibility(View.VISIBLE);
+        Animation animation = new AlphaAnimation(0f, 1f);
+        animation.setDuration(200);
+        progressCircle.startAnimation(animation);
+    }
+
+    private void hideProgress() {
+        Animation animation = new AlphaAnimation(1f, 0f);
+        animation.setDuration(200);
+        progressCircle.startAnimation(animation);
+        progressCircle.setVisibility(View.GONE);
+    }
+
+    private class UpdateTask extends AsyncTask<Void, Void, Void> {
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            showProgress();
+        }
+
+        @Override
+        protected Void doInBackground(Void... voids) {
+            String newName = nameEditText.getText().toString();
+            String newBio = bioEditText.getText().toString();
+
+            if(!newName.equalsIgnoreCase(user.getName()))
+                user.setName(newName);
+
+            if(!newBio.equalsIgnoreCase(user.getBio()))
+                user.setBio(newBio);
+
+            if(newImage != null)
+                user.setImage(DbBitmapUtility.getBytes(newImage));
+
+            try {
+                ServerManager.updateUser(user, new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        try {
+                            user = new UserItem(response);
+                        }catch (JSONException e){}
+
+                        db.updateUserDetails(user);
+                        finish();
+                    }
+                }, new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(App.getContext(), "Request error", Toast.LENGTH_LONG);
+                        hideProgress();
+                    }
+                });
+            } catch (JSONException e) {
+                e.printStackTrace();
+                Toast.makeText(App.getContext(), "Json error", Toast.LENGTH_LONG);
+                hideProgress();
+            }
+
+            return null;
+        }
     }
 }

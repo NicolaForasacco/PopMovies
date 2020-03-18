@@ -60,7 +60,7 @@ public class ServerManager {
     }
 
     public static void updateUser(UserItem userItem, Response.Listener<JSONObject> success, Response.ErrorListener error) throws JSONException{
-        String url = BASE_URL + "/users/" + userItem.getIdUser();
+        String url = BASE_URL + "/me";
         jsonPost(url, userItem.toJson(), success, error);
     }
 
@@ -83,7 +83,6 @@ public class ServerManager {
         String url = BASE_URL + "/users/" + id + "/followerList";
         jsonRequest(url, success, error);
     }
-
 
     public static void user(int id, Response.Listener<JSONObject> success, Response.ErrorListener error) {
         String url = BASE_URL + "/users/" + id;
@@ -183,8 +182,8 @@ public class ServerManager {
 
     private static RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            // mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per getNextPageMoviesFromServer locali
-            mRequestQueue = Volley.newRequestQueue(App.getContext());
+            mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per getNextPageMoviesFromServer locali
+            // mRequestQueue = Volley.newRequestQueue(App.getContext());
         }
         return mRequestQueue;
     }
