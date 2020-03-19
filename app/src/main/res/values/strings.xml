@@ -81,6 +81,7 @@
 
     <string name="server">https://your-backend-server.example.com</string>
     <!--<string name="server">https://localhost:8000</string>-->
+    <!--<string name="server">https://localhost:8000</string>-->
     <string name="google_sign_in_endpoint">/googlesignin</string>
 
     <!-- Per il login con facebook -->
