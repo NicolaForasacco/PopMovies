@@ -42,6 +42,11 @@
     <string name="back">Back</string>
     <string name="done">Done</string>
     <string name="cast">Cast</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_with_facebook">Sign in with Facebook</string>
+    <string name="login_background">Login background</string>
+    <string name="big_logo">Big logo</string>
+    <string name="watchOn">Vedi su</string>
 
     <!-- Chiavi shared preferences -->
     <string name="isLoggedInKey">isLoggedIn</string>
@@ -74,8 +79,8 @@
     <!-- Per il login con google -->
     <string name="server_client_id">YOUR_GOOGLE_SERVER_CLIENT_ID</string>
 
-    <!--<string name="server">https://your-backend-server.example.com</string>-->
-    <string name="server">https://localhost:8000</string>
+    <string name="server">https://your-backend-server.example.com</string>
+    <!--<string name="server">https://localhost:8000</string>-->
     <string name="google_sign_in_endpoint">/googlesignin</string>
 
     <!-- Per il login con facebook -->
@@ -134,12 +139,12 @@
     <string name="followedUsersJsonKey">followedUsers</string>
     <string name="followerUsersJsonKey">followerUsers</string>
 
-    <string name="sign_in_with_google">Sign in with Google</string>
-    <string name="sign_in_with_facebook">Sign in with Facebook</string>
-    <string name="login_background">Login background</string>
-    <string name="big_logo">Big logo</string>
-
     <!-- test -->
     <string name="LoremIpsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia convallis mi, vitae tincidunt sapien aliquam faucibus. Cras aliquet libero et maximus maximus. Sed commodo leo lectus, sit amet ultrices risus scelerisque a. Aenean id volutpat nisl.</string>
+
+    <string name="imdbLink">https://www.imdb.com/title/</string>
+    <string name="amazonLink">https://www.google.com/search?q=Amazon</string>
+    <string name="googleLink">https://www.google.com/search?q=</string>
+    <string name="rottenTomatoesLink">https://www.rottentomatoes.com/search?search=</string>
 
 </resources>

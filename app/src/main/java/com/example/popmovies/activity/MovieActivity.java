@@ -128,6 +128,38 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             }
         });
 
+        findViewById(R.id.imdbLink).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String url = getApplicationContext().getString(R.string.imdbLink) + movie.getId();
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            }
+        });
+
+        findViewById(R.id.amazonLink).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String url = getApplicationContext().getString(R.string.amazonLink) + movie.getTitle();
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            }
+        });
+
+        findViewById(R.id.googleLink).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String url = getApplicationContext().getString(R.string.googleLink) + movie.getTitle();
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            }
+        });
+
+        findViewById(R.id.rottenTomatoesLink).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String url = getApplicationContext().getString(R.string.rottenTomatoesLink) + movie.getTitle();
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            }
+        });
+
         shareBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
