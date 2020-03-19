@@ -23,8 +23,8 @@ public class ResourceManager {
             case BEAUTIFUL:
                 image = App.getContext().getResources().getDrawable(R.drawable.love);
                 break;
-            default:
-                image = App.getContext().getResources().getDrawable(R.drawable.happy);
+            case NONE: default:
+                image = App.getContext().getResources().getDrawable(R.drawable.ic_seen_colored_24dp);
                 break;
         }
         return image;

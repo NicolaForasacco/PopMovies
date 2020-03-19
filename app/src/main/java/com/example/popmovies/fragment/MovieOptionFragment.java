@@ -100,9 +100,12 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         seenBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (!movie.isSeen())
-                    showReviewForm(null);
-                else
+                if (!movie.isSeen()) {
+                    if(pref.skipReview())
+                        sendEmptyReview();
+                    else
+                        showReviewForm(null);
+                }else
                     removeReview(pref.loggedUser());
             }
         });
@@ -205,6 +208,14 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         }
     }
 
+
+    private void sendEmptyReview(){
+        if(!movie.isSeen() && movie.isInWatchList())
+            deleteMovieFromWatchlist();
+
+        ReviewItem myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()), movie, "", ReviewItem.PopScore.NONE, 0);
+        sendReview(myReview);
+    }
 
     @Override
     public void onDialogPositiveClick(DialogFragment dialog) {

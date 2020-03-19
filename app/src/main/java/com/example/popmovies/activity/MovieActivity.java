@@ -62,6 +62,8 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
 
+        pref.setSkipReview(true);
+
         userInterfaceInit();
 
         movie = getIntent().getParcelableExtra(getString(R.string.movie));
@@ -121,9 +123,12 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         seenBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (!movie.isSeen())
-                    showReviewForm(null);
-                else
+                if (!movie.isSeen()) {
+                    if(pref.skipReview())
+                        sendEmptyReview();
+                    else
+                        showReviewForm(null);
+                }else
                     removeReview();
             }
         });
@@ -351,7 +356,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
     private void showReviews(){
 
-        if(myReview != null){
+        if(myReview != null && myReview.getPopScore() != ReviewItem.PopScore.NONE){
             myReviewLyt.setVisibility(View.VISIBLE);
             myReviewLyt.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -523,6 +528,14 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                                             ((EditText)dialog.getDialog().findViewById(R.id.reviewEdit)).getText().toString(),
                                             ((ReviewDialogFragment)dialog).getReview().getPopScore(),
                                             ((ReviewDialogFragment)dialog).getReview().getLikes());
+        sendReview(myReview);
+    }
+
+    private void sendEmptyReview(){
+        if(!movie.isSeen() && movie.isInWatchList())
+            deleteMovieFromWatchlist();
+
+        myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()), movie, "", ReviewItem.PopScore.NONE, 0);
         sendReview(myReview);
     }
 

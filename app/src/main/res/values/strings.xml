@@ -52,6 +52,9 @@
     <string name="isLoggedInKey">isLoggedIn</string>
     <string name="PopMoviesPrefKey">PopMoviesPreferences</string>
     <string name="userIdKey">uid</string>
+    <string name="wantLocationNotificationsKey">locationNotifications</string>
+    <string name="geofencesIdsKey">geofencesIds</string>
+    <string name="skipReviewKey">skipReview</string>
 
     <!-- Chiavi database -->
     <string name="KeyUserTable">users</string>

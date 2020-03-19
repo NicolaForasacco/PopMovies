@@ -44,16 +44,16 @@ public class PreferencesManager {
     }
 
     public boolean wantsLocationNotifications() {
-        return sharedPref.getBoolean("locationNotifications", false);
+        return sharedPref.getBoolean(context.getResources().getString(R.string.wantLocationNotificationsKey), false);
     }
 
     public void setLocationNotifications(boolean b) {
-        editor.putBoolean("locationNotifications", b);
+        editor.putBoolean(context.getResources().getString(R.string.wantLocationNotificationsKey), b);
         editor.commit();
     }
 
     public List<String> getGeofencesIds() {
-        HashSet<String> set = (HashSet<String>) sharedPref.getStringSet("geofencesIds", new HashSet<String>());
+        HashSet<String> set = (HashSet<String>) sharedPref.getStringSet(context.getResources().getString(R.string.geofencesIdsKey), new HashSet<String>());
         return new ArrayList<String>(set);
     }
 
@@ -62,7 +62,17 @@ public class PreferencesManager {
         for (Geofence g : geofences)
             ids.add(g.getRequestId());
 
-        editor.putStringSet("geofencesIds", ids);
+        editor.putStringSet(context.getResources().getString(R.string.geofencesIdsKey), ids);
         editor.commit();
     }
+
+    public boolean skipReview(){
+        return sharedPref.getBoolean(context.getResources().getString(R.string.skipReviewKey),false);
+    }
+
+    public void setSkipReview(boolean b){
+        editor.putBoolean(context.getResources().getString(R.string.skipReviewKey), b);
+        editor.commit();
+    }
+
 }

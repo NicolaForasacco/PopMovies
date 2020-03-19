@@ -49,12 +49,8 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
         if(movie.isInWatchList())
             holder.movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
 
-        if(movie.isSeen()) {
-            if (movie.getMyPopScore() != ReviewItem.PopScore.NONE)
-                holder.movieStatus.setImageDrawable(ResourceManager.getPopScoreImage(movie.getMyPopScore()));
-            else
-                holder.movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
-        }
+        if(movie.isSeen())
+            holder.movieStatus.setImageDrawable(ResourceManager.getPopScoreImage(movie.getMyPopScore()));
     }
 
     // total number of cells
