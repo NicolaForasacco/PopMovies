@@ -12,6 +12,7 @@ import android.widget.Switch;
 import com.example.popmovies.R;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.utils.LocationNotificationManager;
+import com.example.popmovies.utils.PermissionController;
 
 public class SettingsActivity extends AppCompatActivity implements View.OnClickListener, OnRequestPermissionsResultCallback {
 
@@ -39,7 +40,7 @@ public class SettingsActivity extends AppCompatActivity implements View.OnClickL
 
         notificationOption.setOnClickListener(this);
         notificationSwitch.setOnClickListener(this);
-        notificationSwitch.setChecked(pref.wantsLocationNotifications() && LocationNotificationManager.hasPermission());
+        notificationSwitch.setChecked(pref.wantsLocationNotifications() && PermissionController.isFineLocationPermissionGranted());
     }
 
     @Override
@@ -53,12 +54,13 @@ public class SettingsActivity extends AppCompatActivity implements View.OnClickL
     }
 
     private void toggleLocationNotifications() {
-        if (pref.wantsLocationNotifications() && LocationNotificationManager.hasPermission()) {
+        if (pref.wantsLocationNotifications() && PermissionController.isFineLocationPermissionGranted()) {
             pref.setLocationNotifications(false);
             notificationSwitch.setChecked(false);
         } else {
-            if (!LocationNotificationManager.hasPermission())
-                LocationNotificationManager.askPermission(this);
+            notificationSwitch.setChecked(true);
+            if (!PermissionController.isFineLocationPermissionGranted())
+                PermissionController.askFineLocationPermission(this);
             else
                 onRequestPermissionsResult(0, new String[0], new int[0]);
         }
@@ -66,10 +68,10 @@ public class SettingsActivity extends AppCompatActivity implements View.OnClickL
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        if (LocationNotificationManager.hasPermission()) {
+        if (PermissionController.isFineLocationPermissionGranted()) {
             LocationNotificationManager.init();
             pref.setLocationNotifications(true);
-            notificationSwitch.setChecked(true);
-        }
+        } else
+            notificationSwitch.setChecked(false);
     }
 }
