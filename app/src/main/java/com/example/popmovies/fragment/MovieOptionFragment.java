@@ -14,7 +14,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,7 +46,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
 
         // Inflate and set the layout for the dialog
         // Pass null as the parent view because its going in the dialog layout
-        View dialogView = inflater.inflate(R.layout.fragment_movie_option, null);
+        View dialogView = inflater.inflate(R.layout.fragment_dialog_movie_option, null);
         builder.setView(dialogView).setNegativeButton(getContext().getString(R.string.back), new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
                 dialog.cancel();

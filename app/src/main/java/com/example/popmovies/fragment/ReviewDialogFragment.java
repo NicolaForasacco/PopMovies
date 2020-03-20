@@ -33,7 +33,7 @@ public class ReviewDialogFragment extends DialogFragment {
 
         // Inflate and set the layout for the dialog
         // Pass null as the parent view because its going in the dialog layout
-        View dialogView = inflater.inflate(R.layout.dialog_review, null);
+        View dialogView = inflater.inflate(R.layout.fragment_dialog_review, null);
         builder.setView(dialogView)
                 // Add action buttons
                 .setPositiveButton(getContext().getString(R.string.done), null)

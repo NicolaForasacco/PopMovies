@@ -47,6 +47,12 @@
     <string name="login_background">Login background</string>
     <string name="big_logo">Big logo</string>
     <string name="watchOn">Vedi su</string>
+    <string name="score4Description">Loved it!</string>
+    <string name="score3Description">Nice one</string>
+    <string name="score2Description">Meh...</string>
+    <string name="score1Description">Awful</string>
+    <string name="reviewDialogTitle">Rate this film!</string>
+    <string name="your_review_optional">Your review (optional)</string>
 
     <!-- Chiavi shared preferences -->
     <string name="isLoggedInKey">isLoggedIn</string>
@@ -150,5 +156,6 @@
     <string name="amazonLink">https://www.google.com/search?q=Amazon</string>
     <string name="googleLink">https://www.google.com/search?q=</string>
     <string name="rottenTomatoesLink">https://www.rottentomatoes.com/search?search=</string>
+
 
 </resources>
