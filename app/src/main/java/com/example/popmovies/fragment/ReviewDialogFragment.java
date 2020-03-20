@@ -1,11 +1,11 @@
 package com.example.popmovies.fragment;
 
 import android.app.Dialog;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 
@@ -19,9 +19,11 @@ import com.example.popmovies.model.ReviewItem;
 
 public class ReviewDialogFragment extends DialogFragment {
 
+    private boolean isProgressBarShowingAtStart = false;
     private LinearLayout score1Btn, score2Btn, score3Btn, score4Btn;
     private float alpha = 0.4f;
-    private ReviewItem review = new ReviewItem();
+    private ReviewItem review;
+    private View progressBar, reviewLyt;
 
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
@@ -34,26 +36,44 @@ public class ReviewDialogFragment extends DialogFragment {
         View dialogView = inflater.inflate(R.layout.dialog_review, null);
         builder.setView(dialogView)
                 // Add action buttons
-                .setPositiveButton(getContext().getString(R.string.done), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int id) {
-                        listener.onDialogPositiveClick(ReviewDialogFragment.this);
-                    }
-                })
+                .setPositiveButton(getContext().getString(R.string.done), null)
                 .setNegativeButton(getContext().getString(R.string.back), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         listener.onDialogNegativeClick(ReviewDialogFragment.this);
                     }
                 });
-        Dialog d = builder.create();
+
+
+        final Dialog d = builder.create();
+
+        d.setOnShowListener(new DialogInterface.OnShowListener() {
+            @Override
+            public void onShow(DialogInterface dialogInterface) {
+
+                Button button = ((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE);
+                button.setOnClickListener(new View.OnClickListener() {
+
+                    @Override
+                    public void onClick(View view) {
+                        listener.onDialogPositiveClick(ReviewDialogFragment.this);
+                    }
+                });
+
+                if(isProgressBarShowingAtStart) {
+                    ((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(View.GONE);
+                    ((AlertDialog) d).getButton(AlertDialog.BUTTON_NEGATIVE).setVisibility(View.GONE);
+                }
+            }
+        });
+
         onViewCreated(dialogView, savedInstanceState);
         return d;
     }
 
-    public ReviewDialogFragment(){}
+    public ReviewDialogFragment(ReviewItem reviewItem, boolean isProgressBarShowingAtStart){
 
-    public ReviewDialogFragment(ReviewItem reviewItem){
-        this.review = reviewItem;
+        this.review = (reviewItem != null) ? reviewItem : new ReviewItem();
+        this.isProgressBarShowingAtStart = isProgressBarShowingAtStart;
     }
 
     public void setListener(NoticeDialogListener listener){
@@ -63,6 +83,12 @@ public class ReviewDialogFragment extends DialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        reviewLyt = view.findViewById(R.id.reviewLyt);
+        progressBar = view.findViewById(R.id.progress_loader);
+
+        if(isProgressBarShowingAtStart)
+            showProgressBar();
 
         score1Btn = view.findViewById(R.id.score1);
         score2Btn = view.findViewById(R.id.score2);
@@ -157,4 +183,28 @@ public class ReviewDialogFragment extends DialogFragment {
 
     // Use this instance of the interface to deliver action events
     NoticeDialogListener listener;
+
+    public void showProgressBar(){
+        reviewLyt.setVisibility(View.GONE);
+        progressBar.setVisibility(View.VISIBLE);
+
+        AlertDialog dialog = (AlertDialog) getDialog();
+
+        if(dialog != null) {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(View.GONE);
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setVisibility(View.GONE);
+        }
+    }
+
+    public void hideProgressBar(){
+        reviewLyt.setVisibility(View.VISIBLE);
+        progressBar.setVisibility(View.GONE);
+
+        AlertDialog dialog = (AlertDialog) getDialog();
+
+        if(dialog != null) {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(View.VISIBLE);
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setVisibility(View.VISIBLE);
+        }
+    }
 }

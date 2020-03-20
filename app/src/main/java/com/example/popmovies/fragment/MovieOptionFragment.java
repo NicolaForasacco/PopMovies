@@ -37,6 +37,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
     private SQLiteHandler db;
     private PreferencesManager pref;
     private ImageView watchListBtn, seenBtn;
+    private View optionsLyt, progressBar;
 
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
@@ -71,9 +72,15 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         watchListBtn = view.findViewById(R.id.watchlistButton);
         seenBtn = view.findViewById(R.id.seenButton);
 
+        optionsLyt = view.findViewById(R.id.optionsLyt);
+        progressBar = view.findViewById(R.id.progress_loader);
+
         watchListBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                showProgressBar();
+
                 if(movie.isInWatchList())
                     deleteMovieFromWatchlist();
                 else
@@ -100,6 +107,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         seenBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                showProgressBar();
                 if (!movie.isSeen()) {
                     if(pref.skipReview())
                         sendEmptyReview();
@@ -122,12 +130,14 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
+                hideProgressBar();
                 Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
             }
         });
     }
 
     private void putMovieInWatchlist(){
+
         ServerManager.putInWatchlist(movie.getId(), new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -139,6 +149,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
+                hideProgressBar();
                 Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
             }
         });
@@ -148,9 +159,9 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         ReviewDialogFragment reviewDialog;
 
         if(review != null)
-            reviewDialog = new ReviewDialogFragment(review);
+            reviewDialog = new ReviewDialogFragment(review,false);
         else
-            reviewDialog = new ReviewDialogFragment();
+            reviewDialog = new ReviewDialogFragment(null,false);
 
         reviewDialog.setListener(this);
         reviewDialog.show(getFragmentManager(),"ReviewDialog");
@@ -170,12 +181,13 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
+                hideProgressBar();
                 Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_LONG);
             }
         });
     }
 
-    private void sendReview(final ReviewItem review){
+    private void sendReview(final ReviewItem review, final ReviewDialogFragment dialog){
 
         try {
             ServerManager.setSeen(movie.getId(), review, new Response.Listener<JSONObject>() {
@@ -194,11 +206,16 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
 
                     movie.setSeen(true);
 
+                    if(dialog != null)
+                        dialog.getDialog().cancel();
+
                     if(getDialog()!= null) getDialog().cancel();
+
                 }
             }, new Response.ErrorListener() {
                 @Override
                 public void onErrorResponse(VolleyError error) {
+                    hideProgressBar();
                     Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
                 }
             });
@@ -210,15 +227,21 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
 
 
     private void sendEmptyReview(){
+
+        ReviewDialogFragment emptyDialog = new ReviewDialogFragment(null,true);
+        emptyDialog.show(getFragmentManager(),"ReviewDialog");
+
         if(!movie.isSeen() && movie.isInWatchList())
             deleteMovieFromWatchlist();
 
         ReviewItem myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()), movie, "", ReviewItem.PopScore.NONE, 0);
-        sendReview(myReview);
+        sendReview(myReview, emptyDialog);
     }
 
     @Override
     public void onDialogPositiveClick(DialogFragment dialog) {
+
+        ReviewDialogFragment dialogFragment = (ReviewDialogFragment)dialog;
 
         if(!movie.isSeen() && movie.isInWatchList())
             deleteMovieFromWatchlist();
@@ -226,14 +249,25 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         ReviewItem myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
                 movie,
                 ((EditText)dialog.getDialog().findViewById(R.id.reviewEdit)).getText().toString(),
-                ((ReviewDialogFragment)dialog).getReview().getPopScore(),
-                ((ReviewDialogFragment)dialog).getReview().getLikes());
+                dialogFragment.getReview().getPopScore(),
+                dialogFragment.getReview().getLikes());
 
-        sendReview(myReview);
+        sendReview(myReview, dialogFragment);
     }
 
     @Override
     public void onDialogNegativeClick(DialogFragment dialog) {
         dialog.getDialog().cancel();
+        hideProgressBar();
+    }
+
+    private void showProgressBar(){
+        optionsLyt.setVisibility(View.GONE);
+        progressBar.setVisibility(View.VISIBLE);
+    }
+
+    private void hideProgressBar(){
+        optionsLyt.setVisibility(View.VISIBLE);
+        progressBar.setVisibility(View.GONE);
     }
 }

@@ -62,8 +62,6 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
 
-        pref.setSkipReview(true);
-
         userInterfaceInit();
 
         movie = getIntent().getParcelableExtra(getString(R.string.movie));
@@ -489,16 +487,24 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             worstReviewLyt.setVisibility(View.GONE);
     }
 
-    private void showReviewForm(ReviewItem review){
+    private ReviewDialogFragment showReviewForm(ReviewItem review){
         ReviewDialogFragment reviewDialog;
 
         if(review != null)
-            reviewDialog = new ReviewDialogFragment(review);
+            reviewDialog = new ReviewDialogFragment(review,false);
         else
-            reviewDialog = new ReviewDialogFragment();
+            reviewDialog = new ReviewDialogFragment(null,false);
 
         reviewDialog.setListener(this);
         reviewDialog.show(getSupportFragmentManager(),"ReviewDialog");
+
+        return reviewDialog;
+    }
+
+    private ReviewDialogFragment showEmptyReviewForm(){
+        ReviewDialogFragment emptyDialog = new ReviewDialogFragment(null,true);
+        emptyDialog.show(getSupportFragmentManager(),"ReviewDialog");
+        return emptyDialog;
     }
 
     @Override
@@ -520,23 +526,29 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     @Override
     public void onDialogPositiveClick(DialogFragment dialog) {
 
+        ReviewDialogFragment reviewDialog = (ReviewDialogFragment)dialog;
+
+        reviewDialog.showProgressBar();
+
         if(!movie.isSeen() && movie.isInWatchList())
             deleteMovieFromWatchlist();
 
         myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()),
                                             movie,
                                             ((EditText)dialog.getDialog().findViewById(R.id.reviewEdit)).getText().toString(),
-                                            ((ReviewDialogFragment)dialog).getReview().getPopScore(),
-                                            ((ReviewDialogFragment)dialog).getReview().getLikes());
-        sendReview(myReview);
+                                            reviewDialog.getReview().getPopScore(),
+                                            reviewDialog.getReview().getLikes());
+        sendReview(myReview, reviewDialog);
     }
 
     private void sendEmptyReview(){
+        ReviewDialogFragment emptyDialog = showEmptyReviewForm();
+
         if(!movie.isSeen() && movie.isInWatchList())
             deleteMovieFromWatchlist();
 
         myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()), movie, "", ReviewItem.PopScore.NONE, 0);
-        sendReview(myReview);
+        sendReview(myReview, emptyDialog);
     }
 
     @Override
@@ -544,7 +556,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         dialog.getDialog().cancel();
     }
 
-    private void sendReview(ReviewItem review){
+    private void sendReview(ReviewItem review, final ReviewDialogFragment dialog){
 
             Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
                 @Override
@@ -562,15 +574,18 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
                     movie.setSeen(true);
 
+                    if(dialog != null)
+                        dialog.getDialog().cancel();
+
                     showMovieDetails(movie);
                     showReviews();
-
                 }
             };
 
             Response.ErrorListener error = new Response.ErrorListener() {
                 @Override
                 public void onErrorResponse(VolleyError error) {
+                    dialog.hideProgressBar();
                     Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
                 }
             };
@@ -578,12 +593,15 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             try {
                 ServerManager.setSeen(movie.getId(), review, success, error);
             } catch (JSONException e) {
-                e.printStackTrace();
+                dialog.hideProgressBar();
                 Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
         }
     }
 
     private void removeReview(){
+
+        final ReviewDialogFragment emptyDialog = showEmptyReviewForm();
+
         ServerManager.unSeen(movie.getId(), new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -594,11 +612,15 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 movie.setSeen(false);
                 myReview = null;
 
+                emptyDialog.getDialog().cancel();
+
                 getMovieDetailsFromServer(movie.getId());
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
+
+                emptyDialog.getDialog().cancel();
                 Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_LONG);
             }
         });
