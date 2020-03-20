@@ -2,38 +2,43 @@ package com.example.popmovies.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.app.ActivityCompat.OnRequestPermissionsResultCallback;
+
 
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Switch;
 
 import com.example.popmovies.R;
-import com.example.popmovies.helper.PreferencesManager;
-import com.example.popmovies.utils.LocationNotificationManager;
-import com.example.popmovies.utils.PermissionController;
+import com.example.popmovies.fragment.SettingsFragment;
 
-public class SettingsActivity extends AppCompatActivity implements View.OnClickListener, OnRequestPermissionsResultCallback {
+public class SettingsActivity extends AppCompatActivity  { // implements View.OnClickListener, OnRequestPermissionsResultCallback {
 
+    /*
     private PreferencesManager pref;
     private ConstraintLayout notificationOption;
     private Switch notificationSwitch;
+    */
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
+
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        /*
         notificationOption = findViewById(R.id.notificationOption);
         notificationSwitch = findViewById(R.id.notificationSwitch);
 
         pref = new PreferencesManager(getApplicationContext());
+        */
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.preferenceContainer, new SettingsFragment())
+                .commit();
     }
 
+    /*
     @Override
     public void onStart() {
         super.onStart();
@@ -74,4 +79,5 @@ public class SettingsActivity extends AppCompatActivity implements View.OnClickL
         } else
             notificationSwitch.setChecked(false);
     }
+    */
 }

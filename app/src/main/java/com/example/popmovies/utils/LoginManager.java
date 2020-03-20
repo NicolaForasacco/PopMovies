@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.util.Log;
 
 import com.example.popmovies.R;
+import com.example.popmovies.helper.PreferencesManager;
 import com.facebook.AccessToken;
 import com.google.android.gms.auth.api.Auth;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
@@ -94,6 +95,8 @@ public class LoginManager {
     }
 
     public static void logout(OnCompleteListener onCompleteListener) {
+        new PreferencesManager(App.getContext()).logout();
+
         if (googleLogged())
             googleLogout().addOnCompleteListener(onCompleteListener);
 
