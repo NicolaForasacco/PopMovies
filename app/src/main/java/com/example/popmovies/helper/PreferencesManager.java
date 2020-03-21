@@ -10,13 +10,16 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-public class PreferencesManager {
+import androidx.annotation.Nullable;
+import androidx.preference.PreferenceDataStore;
+
+public class PreferencesManager extends PreferenceDataStore {
 
     private final SharedPreferences sharedPref;
     private final SharedPreferences.Editor editor;
     private final Context context;
 
-    public PreferencesManager(Context ctx){
+    public PreferencesManager(Context ctx) {
         context = ctx;
         sharedPref = context.getSharedPreferences(context.getResources().getString(R.string.PopMoviesPrefKey), Context.MODE_PRIVATE);
         editor = sharedPref.edit();
@@ -75,4 +78,13 @@ public class PreferencesManager {
         editor.commit();
     }
 
+    @Override
+    public boolean getBoolean(String key, boolean defValue) {
+        return sharedPref.getBoolean(key, defValue);
+    }
+
+    public void putBoolean(String key, boolean value) {
+        editor.putBoolean(key, value);
+        editor.commit();
+    }
 }

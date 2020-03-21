@@ -4,7 +4,7 @@
     <SwitchPreference
         android:defaultValue="false"
         android:icon="@drawable/ic_place_gray_24dp"
-        android:key="switch_preference_1"
+        android:key="@string/wantLocationNotificationsKey"
         android:summary="Allow notification reminders based on location"
         android:title="Cinema notification" />
 </PreferenceScreen>

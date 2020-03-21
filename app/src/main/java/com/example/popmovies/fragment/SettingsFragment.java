@@ -3,12 +3,48 @@ package com.example.popmovies.fragment;
 import android.os.Bundle;
 
 import com.example.popmovies.R;
+import com.example.popmovies.activity.SettingsActivity;
+import com.example.popmovies.helper.PreferencesManager;
+import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.LocationNotificationManager;
+import com.example.popmovies.utils.LoginManager;
+import com.example.popmovies.utils.PermissionController;
 
+import androidx.core.app.ActivityCompat;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceDataStore;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceManager;
+import androidx.preference.SwitchPreference;
 
-public class SettingsFragment extends PreferenceFragmentCompat {
+public class SettingsFragment extends PreferenceFragmentCompat implements ActivityCompat.OnRequestPermissionsResultCallback {
+
+    private PreferencesManager pref;
+    private PreferenceManager preferenceManager;
+    private SwitchPreference location;
+
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.preference_hierarchy, rootKey);
+
+        pref = new PreferencesManager(App.getContext());
+        preferenceManager = getPreferenceManager();
+        preferenceManager.setPreferenceDataStore(pref);
+
+        location = findPreference(getString(R.string.wantLocationNotificationsKey));
+        location.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+            @Override
+            public boolean onPreferenceChange(Preference preference, Object newValue) {
+                return toggleLocationNotifications((SwitchPreference)preference, (Boolean)newValue);
+            }
+        });
+        location.setChecked(pref.wantsLocationNotifications() && PermissionController.isFineLocationPermissionGranted());
     }
+
+    private boolean toggleLocationNotifications(SwitchPreference preference, Boolean newValue) {
+        if (newValue && !PermissionController.isFineLocationPermissionGranted())
+            PermissionController.askFineLocationPermission(this.getActivity());
+        return true;
+    }
+
 }
