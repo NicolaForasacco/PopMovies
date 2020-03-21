@@ -41,7 +41,7 @@ public class ReviewDialogFragment extends DialogFragment {
                     public void onClick(DialogInterface dialog, int id) {
                         listener.onDialogNegativeClick(ReviewDialogFragment.this);
                     }
-                });
+                }).setTitle(getContext().getString(R.string.reviewDialogTitle));
 
 
         final Dialog d = builder.create();

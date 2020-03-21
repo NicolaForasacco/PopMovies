@@ -12,6 +12,7 @@ import androidx.fragment.app.DialogFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -26,11 +27,12 @@ import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.ServerManager;
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public class MovieOptionFragment extends DialogFragment implements ReviewDialogFragment.NoticeDialogListener{
+public class MovieOptionFragment extends BottomSheetDialogFragment implements ReviewDialogFragment.NoticeDialogListener{
 
     private MovieItem movie;
     private SQLiteHandler db;
@@ -38,7 +40,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
     private ImageView watchListBtn, seenBtn;
     private View optionsLyt, progressBar;
 
-    @Override
+    /*@Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         // Get the layout inflater
@@ -56,6 +58,11 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
         Dialog d = builder.create();
         onViewCreated(dialogView, savedInstanceState);
         return d;
+    }*/
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_dialog_movie_option, container, false);
     }
 
     public MovieOptionFragment(MovieItem movieItem, Context context){
@@ -124,7 +131,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
             public void onResponse(JSONObject response) {
                 movie.setInWatchList(false);
                 db.removeFromWatchList(pref.loggedUser(), movie.getId());
-                getDialog().cancel();
+                safeCloseDialog(getDialog());
             }
         }, new Response.ErrorListener() {
             @Override
@@ -143,7 +150,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
                 movie.setInWatchList(true);
                 db.addMovie(movie);
                 db.addMovieToWatchList(pref.loggedUser(), movie.getId());
-                getDialog().cancel();
+                safeCloseDialog(getDialog());
             }
         }, new Response.ErrorListener() {
             @Override
@@ -175,7 +182,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
                     db.removeReview(movie.getId(), userId);
 
                 movie.setSeen(false);
-                getDialog().cancel();
+                safeCloseDialog(getDialog());
             }
         }, new Response.ErrorListener() {
             @Override
@@ -205,11 +212,8 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
 
                     movie.setSeen(true);
 
-                    if(dialog != null)
-                        dialog.getDialog().cancel();
-
-                    if(getDialog()!= null) getDialog().cancel();
-
+                    safeCloseDialog(dialog);
+                    safeCloseDialog(getDialog());
                 }
             }, new Response.ErrorListener() {
                 @Override
@@ -256,7 +260,7 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
 
     @Override
     public void onDialogNegativeClick(DialogFragment dialog) {
-        dialog.getDialog().cancel();
+        safeCloseDialog(dialog);
         hideProgressBar();
     }
 
@@ -268,5 +272,15 @@ public class MovieOptionFragment extends DialogFragment implements ReviewDialogF
     private void hideProgressBar(){
         optionsLyt.setVisibility(View.VISIBLE);
         progressBar.setVisibility(View.GONE);
+    }
+
+    private void safeCloseDialog(DialogFragment dialog){
+        if(dialog != null && dialog.getDialog() != null)
+            dialog.getDialog().cancel();
+    }
+
+    private void safeCloseDialog(Dialog dialog){
+        if(dialog != null)
+            dialog.cancel();
     }
 }

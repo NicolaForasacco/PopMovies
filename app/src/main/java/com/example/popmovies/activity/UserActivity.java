@@ -325,6 +325,6 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
     @Override
     public void onItemLongClick(View view, int position) {
         MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());
-        movieOptionFragment.show(getSupportFragmentManager(),"movieOptionFragment");
+        movieOptionFragment.show(getSupportFragmentManager(),movieOptionFragment.getTag());
     }
 }
