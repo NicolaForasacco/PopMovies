@@ -48,11 +48,10 @@ public class MainActivity extends AppCompatActivity {
         pref = new PreferencesManager(getApplicationContext());
         db = new SQLiteHandler(getApplicationContext());
 
-        if(!LoginManager.logged() || !pref.isLoggedIn()){
+        if(false && (!LoginManager.logged() || !pref.isLoggedIn())){
             startActivity(new Intent(getApplicationContext(), LoginActivity.class));
             finish();
-        }
-        else {
+        } else {
             user = db.getUserDetails(pref.loggedUser());
             userInterfaceInit();
             if (pref.wantsLocationNotifications()) LocationNotificationManager.init();

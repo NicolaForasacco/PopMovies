@@ -53,528 +53,569 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <LinearLayout
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginHorizontal="15dp">
-
-                <TextView
-                    android:id="@+id/movieTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Title"
-                    style="@style/movieTitleBigStyle" />
-
-                <TextView
-                    android:id="@+id/movieDirector"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Director"
-                    android:textColor="#999999"
-                    android:textSize="18sp"
-                    app:fontFamily="sans-serif-light" />
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_marginVertical="@dimen/cardview_marginVertical"
+                card_view:cardCornerRadius="@dimen/cardview_radius"
+                card_view:cardElevation="@dimen/cardview_elevation">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="20dp"
-                    android:gravity="center"
-                    android:weightSum="14">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="5"
-                        android:gravity="center">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="PopScore:  "
-                            android:textColor="#000000"
-                            android:textSize="15dp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/popScore"
-                            android:layout_width="30dp"
-                            android:layout_height="wrap_content"
-                            android:adjustViewBounds="true"
-                            app:srcCompat="@drawable/love" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="3"
-                        android:gravity="center">
-
-                        <ImageView
-                            android:id="@+id/imdbIcon"
-                            android:layout_width="25dp"
-                            android:layout_height="wrap_content"
-                            android:adjustViewBounds="true"
-                            app:srcCompat="@drawable/imdb" />
-
-                        <TextView
-                            android:id="@+id/imdbRating"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="1dp"
-                            android:layout_marginLeft="2dp"
-                            android:text="0.0"
-                            android:textColor="#000000"
-
-                            android:textSize="20dp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/imdbMax"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="/10"
-                            android:textSize="15dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="3"
-                        android:gravity="center">
-
-                        <ImageView
-                            android:id="@+id/tomatoesIcon"
-                            android:layout_width="25dp"
-                            android:layout_height="wrap_content"
-                            android:adjustViewBounds="true"
-                            app:srcCompat="@drawable/tomatoes" />
-
-                        <TextView
-                            android:id="@+id/tomatoesRating"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="1dp"
-                            android:layout_marginLeft="2dp"
-                            android:text="000"
-                            android:textColor="#000000"
-                            android:textSize="20dp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tomatoesMax"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="%"
-                            android:textSize="15dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="3"
-                        android:gravity="center">
-
-                        <ImageView
-                            android:id="@+id/metaIcon"
-                            android:layout_width="25dp"
-                            android:layout_height="wrap_content"
-                            android:adjustViewBounds="true"
-                            app:srcCompat="@drawable/meta" />
-
-                        <TextView
-                            android:id="@+id/metaRating"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="1dp"
-                            android:layout_marginLeft="2dp"
-                            android:text="000"
-                            android:textColor="#000000"
-                            android:textSize="20dp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/metaMax"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="%"
-                            android:textSize="15dp" />
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/moviePlot"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clickable="false"
-                    android:text="@string/LoremIpsum"
-                    android:textColor="#000000"
-                    android:textSize="18sp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="80dp"
-                    android:orientation="horizontal"
-                    android:weightSum="3"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="10dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center_horizontal">
-
-                        <ImageView
-                            android:id="@+id/seenButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:scaleType="fitCenter"
-                            android:tag="Not seen"
-                            app:srcCompat="@drawable/ic_not_seen_black_24dp"
-                            android:background="?android:attr/selectableItemBackground"/>
-
-                        <TextView
-                            android:id="@+id/seenTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/not_seen"/>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center_horizontal">
-
-                        <ImageView
-                            android:id="@+id/watchlistButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:scaleType="fitCenter"
-                            app:srcCompat="@drawable/ic_watchlist_add_black_24dp"
-                            android:background="?android:attr/selectableItemBackground"/>
-
-                        <TextView
-                            android:id="@+id/watchListTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/add_to_watchlist"/>
-
-                    </LinearLayout>
-
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center_horizontal">
-
-                        <ImageView
-                            android:id="@+id/shareButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:scaleType="fitCenter"
-                            app:srcCompat="@drawable/ic_share_black_24dp"
-                            android:contentDescription="Share"
-                            android:background="?android:attr/selectableItemBackground"/>
-
-                        <TextView
-                            android:id="@+id/shareTxt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Share"/>
-
-                    </LinearLayout>
-
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <View
-                style="@style/Divider"
-                android:layout_marginVertical="10dp"/>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginHorizontal="15dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cast"
-                    style="@style/paragraphTitleSmallStyle"/>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/castList"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
-            </LinearLayout>
-
-            <View style="@style/Divider"
-                android:layout_marginVertical="10dp"/>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginHorizontal="15dp">
-
-                <LinearLayout
-                    android:id="@+id/myReviewLyt"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginTop="10dp">
+                    android:layout_marginHorizontal="15dp">
 
                     <TextView
-                        android:layout_width="match_parent"
+                        android:id="@+id/movieTitle"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/your_review"
-                        style="@style/paragraphTitleSmallStyle"/>
+                        android:text="Title"
+                        style="@style/movieTitleBigStyle" />
+
+                    <TextView
+                        android:id="@+id/movieDirector"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Director"
+                        android:textColor="#999999"
+                        android:textSize="18sp"
+                        app:fontFamily="sans-serif-light" />
 
                     <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="20dp"
+                        android:gravity="center"
+                        android:weightSum="14">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="5"
+                            android:gravity="center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="PopScore:  "
+                                android:textColor="#000000"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:id="@+id/popScore"
+                                android:layout_width="30dp"
+                                android:layout_height="wrap_content"
+                                android:adjustViewBounds="true"
+                                app:srcCompat="@drawable/love" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="3"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:id="@+id/imdbIcon"
+                                android:layout_width="25dp"
+                                android:layout_height="wrap_content"
+                                android:adjustViewBounds="true"
+                                app:srcCompat="@drawable/imdb" />
+
+                            <TextView
+                                android:id="@+id/imdbRating"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="1dp"
+                                android:layout_marginLeft="2dp"
+                                android:text="0.0"
+                                android:textColor="#000000"
+
+                                android:textSize="20dp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/imdbMax"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="/10"
+                                android:textSize="15dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="3"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:id="@+id/tomatoesIcon"
+                                android:layout_width="25dp"
+                                android:layout_height="wrap_content"
+                                android:adjustViewBounds="true"
+                                app:srcCompat="@drawable/tomatoes" />
+
+                            <TextView
+                                android:id="@+id/tomatoesRating"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="1dp"
+                                android:layout_marginLeft="2dp"
+                                android:text="000"
+                                android:textColor="#000000"
+                                android:textSize="20dp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tomatoesMax"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="%"
+                                android:textSize="15dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="3"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:id="@+id/metaIcon"
+                                android:layout_width="25dp"
+                                android:layout_height="wrap_content"
+                                android:adjustViewBounds="true"
+                                app:srcCompat="@drawable/meta" />
+
+                            <TextView
+                                android:id="@+id/metaRating"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="1dp"
+                                android:layout_marginLeft="2dp"
+                                android:text="000"
+                                android:textColor="#000000"
+                                android:textSize="20dp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/metaMax"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="%"
+                                android:textSize="15dp" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <View style="@style/Divider"/>
+
+                    <TextView
+                        android:id="@+id/moviePlot"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="false"
+                        android:text="@string/LoremIpsum"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:layout_marginVertical="10dp"/>
+
+                    <View style="@style/Divider"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp"
+                        android:orientation="horizontal"
+                        android:weightSum="3"
+                        android:layout_marginVertical="10dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
+
+                            <ImageView
+                                android:id="@+id/seenButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:scaleType="fitCenter"
+                                android:tag="Not seen"
+                                app:srcCompat="@drawable/ic_not_seen_black_24dp"
+                                android:background="?android:attr/selectableItemBackground"/>
+
+                            <TextView
+                                android:id="@+id/seenTxt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/not_seen"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
+
+                            <ImageView
+                                android:id="@+id/watchlistButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:scaleType="fitCenter"
+                                app:srcCompat="@drawable/ic_watchlist_add_black_24dp"
+                                android:background="?android:attr/selectableItemBackground"/>
+
+                            <TextView
+                                android:id="@+id/watchListTxt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/add_to_watchlist"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
+
+                            <ImageView
+                                android:id="@+id/shareButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:scaleType="fitCenter"
+                                app:srcCompat="@drawable/ic_share_black_24dp"
+                                android:contentDescription="Share"
+                                android:background="?android:attr/selectableItemBackground"/>
+
+                            <TextView
+                                android:id="@+id/shareTxt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Share"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_marginVertical="@dimen/cardview_marginVertical"
+                card_view:cardCornerRadius="@dimen/cardview_radius"
+                card_view:cardElevation="@dimen/cardview_elevation">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginHorizontal="15dp"
+                    android:layout_marginVertical="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cast"
+                        style="@style/paragraphTitleSmallStyle"/>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/castList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_marginVertical="@dimen/cardview_marginVertical"
+                card_view:cardCornerRadius="@dimen/cardview_radius"
+                card_view:cardElevation="@dimen/cardview_elevation">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginHorizontal="15dp">
+
+                    <LinearLayout
+                        android:id="@+id/myReviewLyt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="10dp">
+
+                        <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
+                            android:text="@string/your_review"
+                            style="@style/paragraphTitleSmallStyle"/>
+
+                        <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_margin="10dp">
+
+                                <ImageView
+                                    android:id="@+id/myPopScore"
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:src="@drawable/love" />
+
+                                <TextView
+                                    android:id="@+id/myReview"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:text="@string/LoremIpsum"
+                                    style="@style/reviewStyle" />
+
+                        </LinearLayout>
+
+                        <View style="@style/Divider"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/bestReviewLyt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="10dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/best_review"
+                            style="@style/paragraphTitleSmallStyle"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
                             android:layout_margin="10dp">
 
-                            <ImageView
-                                android:id="@+id/myPopScore"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:src="@drawable/love" />
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <de.hdodenhof.circleimageview.CircleImageView
+                                    xmlns:app="http://schemas.android.com/apk/res-auto"
+                                    android:id="@+id/userImageBest"
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:src="@drawable/tomatoes"
+                                    app:civ_border_width="0dp"
+                                    app:civ_border_color="#FFFFFF"
+                                    android:layout_alignParentTop="true"
+                                    android:layout_alignParentLeft="true"/>
+
+                                <TextView
+                                    android:id="@+id/userNameBest"
+                                    android:layout_width="wrap_content"
+
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerVertical="true"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_toRightOf="@id/userImageBest"
+                                    android:text="User 1"
+                                    style="@style/userNameSmallStyle" />
+
+                                <ImageView
+                                    android:id="@+id/popScoreBest"
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:src="@drawable/love"
+                                    android:layout_alignParentRight="true"/>
+
+                            </RelativeLayout>
 
                             <TextView
-                                android:id="@+id/myReview"
+                                android:id="@+id/reviewBest"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginLeft="10dp"
+                                style="@style/reviewStyle"
+                                android:layout_marginVertical="5dp"
+                                android:text="@string/LoremIpsum"/>
+
+                            <LinearLayout
+                                android:id="@+id/bestLikesLyt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:id="@+id/bestLikesImg"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                                    app:srcCompat="@drawable/ic_thumb_up_black_24dp" />
+
+                                <TextView
+                                    android:id="@+id/bestLikesTxt"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:text="30" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/worstReviewLyt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="10dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/worst_review"
+                            style="@style/paragraphTitleSmallStyle"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_margin="10dp">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <de.hdodenhof.circleimageview.CircleImageView
+                                    xmlns:app="http://schemas.android.com/apk/res-auto"
+                                    android:id="@+id/userImageWorst"
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:src="@drawable/tomatoes"
+                                    app:civ_border_width="0dp"
+                                    app:civ_border_color="#FFFFFF"
+                                    android:layout_alignParentTop="true"
+                                    android:layout_alignParentLeft="true"/>
+
+                                <TextView
+                                    android:id="@+id/userNameWorst"
+                                    android:layout_width="wrap_content"
+
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerVertical="true"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_toRightOf="@id/userImageWorst"
+                                    android:text="User 1"
+                                    style="@style/userNameSmallStyle" />
+
+                                <ImageView
+                                    android:id="@+id/popScoreWorst"
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_alignParentRight="true"
+                                    android:src="@drawable/love" />
+
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/reviewWorst"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                style="@style/reviewStyle"
                                 android:text="@string/LoremIpsum"
-                                style="@style/reviewStyle" />
+                                android:layout_marginVertical="5dp"/>
 
-                    </LinearLayout>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/bestReviewLyt"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginTop="10dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/best_review"
-                        style="@style/paragraphTitleSmallStyle"/>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_margin="10dp">
-
-                        <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <de.hdodenhof.circleimageview.CircleImageView
-                                xmlns:app="http://schemas.android.com/apk/res-auto"
-                                android:id="@+id/userImageBest"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:src="@drawable/tomatoes"
-                                app:civ_border_width="0dp"
-                                app:civ_border_color="#FFFFFF"
-                                android:layout_alignParentTop="true"
-                                android:layout_alignParentLeft="true"/>
-
-                            <TextView
-                                android:id="@+id/userNameBest"
-                                android:layout_width="wrap_content"
-
-                                android:layout_height="wrap_content"
-                                android:layout_centerVertical="true"
-                                android:layout_marginLeft="10dp"
-                                android:layout_toRightOf="@id/userImageBest"
-                                android:text="User 1"
-                                style="@style/userNameSmallStyle" />
-
-                            <ImageView
-                                android:id="@+id/popScoreBest"
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
-                                android:src="@drawable/love"
-                                android:layout_alignParentRight="true"/>
-
-                        </RelativeLayout>
-
-                        <TextView
-                            android:id="@+id/reviewBest"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            style="@style/reviewStyle"
-                            android:layout_marginVertical="5dp"
-                            android:text="@string/LoremIpsum"/>
-
-                        <LinearLayout
-                            android:id="@+id/bestLikesLyt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="right"
-                            android:gravity="center"
-                            android:orientation="horizontal">
-
-                            <ImageView
-                                android:id="@+id/bestLikesImg"
+                            <LinearLayout
+                                android:id="@+id/worstLikesLyt"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:background="?android:attr/selectableItemBackgroundBorderless"
-                                app:srcCompat="@drawable/ic_thumb_up_black_24dp" />
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:layout_gravity="right">
 
-                            <TextView
-                                android:id="@+id/bestLikesTxt"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginLeft="10dp"
-                                android:text="30" />
+                                <ImageView
+                                    android:id="@+id/worstLikesImg"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    app:srcCompat="@drawable/ic_thumb_up_black_24dp"
+                                    android:background="?android:attr/selectableItemBackgroundBorderless"/>
+
+                                <TextView
+                                    android:id="@+id/worstLikesTxt"
+                                    android:text="10"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"/>
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
                     </LinearLayout>
 
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/worstReviewLyt"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginTop="10dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/worst_review"
-                        style="@style/paragraphTitleSmallStyle"/>
 
                     <LinearLayout
+                        android:id="@+id/allReviewBtn"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_margin="10dp">
+                        android:layout_height="wrap_content">
 
-                        <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <de.hdodenhof.circleimageview.CircleImageView
-                                xmlns:app="http://schemas.android.com/apk/res-auto"
-                                android:id="@+id/userImageWorst"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:src="@drawable/tomatoes"
-                                app:civ_border_width="0dp"
-                                app:civ_border_color="#FFFFFF"
-                                android:layout_alignParentTop="true"
-                                android:layout_alignParentLeft="true"/>
-
-                            <TextView
-                                android:id="@+id/userNameWorst"
-                                android:layout_width="wrap_content"
-
-                                android:layout_height="wrap_content"
-                                android:layout_centerVertical="true"
-                                android:layout_marginLeft="10dp"
-                                android:layout_toRightOf="@id/userImageWorst"
-                                android:text="User 1"
-                                style="@style/userNameSmallStyle" />
-
-                            <ImageView
-                                android:id="@+id/popScoreWorst"
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
-                                android:layout_alignParentRight="true"
-                                android:src="@drawable/love" />
-
-                        </RelativeLayout>
+                        <View style="@style/Divider"/>
 
                         <TextView
-                            android:id="@+id/reviewWorst"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            style="@style/reviewStyle"
-                            android:text="@string/LoremIpsum"
-                            android:layout_marginVertical="5dp"/>
-
-                        <LinearLayout
-                            android:id="@+id/worstLikesLyt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
+                            android:layout_gravity="center_horizontal"
+                            android:padding="20dp"
                             android:gravity="center"
-                            android:layout_gravity="right">
-
-                            <ImageView
-                                android:id="@+id/worstLikesImg"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                app:srcCompat="@drawable/ic_thumb_up_black_24dp"
-                                android:background="?android:attr/selectableItemBackgroundBorderless"/>
-
-                            <TextView
-                                android:id="@+id/worstLikesTxt"
-                                android:text="10"
-                                android:layout_marginLeft="10dp"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"/>
-
-                        </LinearLayout>
+                            android:text="@string/all_reviews"
+                            android:textColor="@color/colorAccent"
+                            android:background="?android:attr/selectableItemBackground"/>
 
                     </LinearLayout>
-
-                </LinearLayout>
 
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/allReviewBtn"
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:padding="20dp"
-                android:gravity="center"
-                android:text="@string/all_reviews"
-                android:textColor="@color/colorAccent"
-                android:background="?android:attr/selectableItemBackground"/>
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_marginVertical="@dimen/cardview_marginVertical"
+                card_view:cardCornerRadius="@dimen/cardview_radius"
+                card_view:cardElevation="@dimen/cardview_elevation">
 
-            <View style="@style/Divider"
-                android:layout_marginVertical="10dp"/>
-
-            <LinearLayout
+                <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -615,6 +656,8 @@
 
                     </LinearLayout>
 
+                    <View style="@style/Divider"/>
+
                     <LinearLayout
                         android:id="@+id/rottenTomatoesLink"
                         android:layout_width="match_parent"
@@ -637,6 +680,8 @@
 
                     </LinearLayout>
 
+                    <View style="@style/Divider"/>
+
                     <LinearLayout
                         android:id="@+id/amazonLink"
                         android:layout_width="match_parent"
@@ -657,7 +702,11 @@
                             android:text="Amazon"
                             android:layout_marginLeft="10dp"/>
 
+
+
                     </LinearLayout>
+
+                    <View style="@style/Divider"/>
 
                     <LinearLayout
                         android:id="@+id/googleLink"
@@ -682,7 +731,10 @@
                     </LinearLayout>
 
                 </LinearLayout>
+
             </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
 
