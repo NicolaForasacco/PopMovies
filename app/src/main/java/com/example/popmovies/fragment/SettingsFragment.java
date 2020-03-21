@@ -22,6 +22,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Activi
     private PreferencesManager pref;
     private PreferenceManager preferenceManager;
     private SwitchPreference location;
+    private SwitchPreference skip;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -39,6 +40,9 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Activi
             }
         });
         location.setChecked(pref.wantsLocationNotifications() && PermissionController.isFineLocationPermissionGranted());
+
+        skip = findPreference(getString(R.string.skipReviewKey));
+        skip.setChecked(pref.skipReview());
     }
 
     private boolean toggleLocationNotifications(SwitchPreference preference, Boolean newValue) {
