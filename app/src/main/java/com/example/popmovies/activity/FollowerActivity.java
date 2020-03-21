@@ -30,7 +30,7 @@ import java.util.ArrayList;
 public class FollowerActivity extends AppCompatActivity {
 
     private UserItem user;
-    private LinearLayout progressBar;
+    private View progressBar;
     private UserListFragment followerFragment, followedFragment;
 
     @Override
@@ -59,15 +59,14 @@ public class FollowerActivity extends AppCompatActivity {
         followerFragment = (UserListFragment) adapter.getItem(0);
         followedFragment = (UserListFragment) adapter.getItem(1);
 
-        progressBar = findViewById(R.id.progress);
-
+        progressBar = findViewById(R.id.progress_loader);
     }
 
     private void update(){
 
+        progressBar.setVisibility(View.VISIBLE);
         followerFragment.cleanList();
         followedFragment.cleanList();
-        progressBar.setVisibility(View.VISIBLE);
 
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
             @Override

@@ -58,7 +58,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
         movieSearchFragment = (MovieSearchFragment) adapter.getItem(0);
         userSearchFragment = (UserSearchFragment) adapter.getItem(1);
-        progressBar = findViewById(R.id.progress);
+        progressBar = findViewById(R.id.progress_loader);
 
         // TODO: [FEATURE] Mostrare le ricerche recenti magari?
     }
