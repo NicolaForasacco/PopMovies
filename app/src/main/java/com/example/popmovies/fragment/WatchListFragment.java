@@ -6,14 +6,16 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.GridView;
 
 import com.example.popmovies.R;
-import com.example.popmovies.adapter.ListMovieAdapter;
+import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
@@ -25,13 +27,14 @@ import java.util.ArrayList;
 /**
  * A simple {@link Fragment} subclass.
  */
-public class WatchListFragment extends Fragment implements ListMovieAdapter.OnItemClick {
+public class WatchListFragment extends Fragment implements GridMovieAdapter.ItemClickListener{
 
     private SQLiteHandler db;
-    private GridView movieList;
+    private RecyclerView gridMovie;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
-    private ListMovieAdapter lisMovieAdapter;
+    private GridMovieAdapter gridMovieAdapter;
     private PreferencesManager pref;
+    private SwipeRefreshLayout refreshLyt;
 
     public WatchListFragment() {}
 
@@ -49,18 +52,22 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
         db = new SQLiteHandler(getContext());
         pref = new PreferencesManager(getContext());
 
-        movieList = getView().findViewById(R.id.movieWatchList);
-        lisMovieAdapter = new ListMovieAdapter(getContext(), movies, this );
-        movieList.setAdapter(lisMovieAdapter);
+        gridMovie = view.findViewById(R.id.movieWatchList);
+        gridMovie.setLayoutManager(new GridLayoutManager(getContext(),3));
+        gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
+        gridMovieAdapter.setClickListener(this);
+        gridMovie.setAdapter(gridMovieAdapter);
+
+        refreshLyt = (SwipeRefreshLayout)view.findViewById(R.id.refreshLayout);
+        refreshLyt.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+                updateMoviesList();
+            }
+        });
 
         updateMoviesList();
     }
-
-    @Override
-    public void onSelectItemClick(View view, int position){
-        App.openMovieActivity(lisMovieAdapter.getItem(position));
-    }
-
 
     @Override
     public void onResume() {
@@ -71,6 +78,18 @@ public class WatchListFragment extends Fragment implements ListMovieAdapter.OnIt
     private void updateMoviesList(){
         movies.clear();
         movies.addAll(db.getWatchList(pref.loggedUser()));
-        lisMovieAdapter.notifyDataSetChanged();
+        gridMovieAdapter.notifyDataSetChanged();
+        refreshLyt.setRefreshing(false);
+    }
+
+    @Override
+    public void onItemClick(View view, int position) {
+        App.openMovieActivity(gridMovieAdapter.getItem(position));
+    }
+
+    @Override
+    public void onItemLongClick(View view, int position) {
+        MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());
+        movieOptionFragment.show(getFragmentManager(), movieOptionFragment.getTag());
     }
 }

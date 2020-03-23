@@ -5,12 +5,18 @@
     android:layout_height="match_parent"
     tools:context=".fragment.WatchListFragment">
 
-    <GridView
-        android:id="@+id/movieWatchList"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refreshLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:numColumns="3">
+        android:layout_height="match_parent">
 
-    </GridView>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/movieWatchList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 </FrameLayout>
