@@ -38,4 +38,9 @@ public class ResourceManager {
         int id = (inWatchList)? R.drawable.ic_watchlist_add_colored_24dp : R.drawable.ic_watchlist_add_black_24dp;
         return App.getContext().getResources().getDrawable(id);
     }
+
+    public static  Drawable getLikeThumb(boolean like){
+        int id = (like) ? R.drawable.ic_thumb_up_colored_24dp : R.drawable.ic_thumb_up_black_24dp;
+        return App.getContext().getResources().getDrawable(id);
+    }
 }

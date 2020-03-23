@@ -135,14 +135,14 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             }
         });
 
-        setUpQuickLinks();
-
         shareBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 shareMovieString();
             }
         });
+
+        setUpQuickLinks();
     }
 
     private  void setUpQuickLinks(){
@@ -316,7 +316,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             } else
                 worstReview = null;
 
-            if(bestReview != null && worstReview != null) {
+            if(bestReview != null || worstReview != null) {
                 findViewById(R.id.allReviewBtn).setVisibility(View.VISIBLE);
                 findViewById(R.id.allReviewBtn).setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -424,20 +424,19 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             ImageView bestLikesImg = bestReviewLyt.findViewById(R.id.bestLikesImg);
             TextView bestLikesTxt = bestReviewLyt.findViewById(R.id.bestLikesTxt);
 
+            bestLikesImg.setImageDrawable(ResourceManager.getLikeThumb(bestReview.isMyLike()));
+
             if(bestReview.getLikes() > 0) {
                 bestReviewLyt.findViewById(R.id.bestLikesTxt).setVisibility(View.VISIBLE);
                 bestLikesTxt.setText(String.valueOf(bestReview.getLikes()));
 
-                if(bestReview.isMyLike()){
+                if(bestReview.isMyLike())
                     bestLikesTxt.setTextColor(getResources().getColor(R.color.colorAccent));
-                    bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_colored_24dp));
-                }else {
+                else
                     bestLikesTxt.setTextColor(Color.BLACK);
-                    bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
-                }
+
             }else {
                 bestLikesTxt.setTextColor(Color.BLACK);
-                bestLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
                 bestLikesTxt.setVisibility(View.GONE);
             }
         } else
@@ -483,20 +482,19 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             ImageView worstLikesImg = worstReviewLyt.findViewById(R.id.worstLikesImg);
             TextView worstLikesTxt = worstReviewLyt.findViewById(R.id.worstLikesTxt);
 
+            worstLikesImg.setImageDrawable(ResourceManager.getLikeThumb(worstReview.isMyLike()));
+
             if(worstReview.getLikes() > 0) {
                 worstReviewLyt.findViewById(R.id.worstLikesTxt).setVisibility(View.VISIBLE);
                 worstLikesTxt.setText(String.valueOf(worstReview.getLikes()));
 
-                if(worstReview.isMyLike()){
+                if(worstReview.isMyLike())
                     worstLikesTxt.setTextColor(getResources().getColor(R.color.colorAccent));
-                    worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_colored_24dp));
-                }else {
+                else
                     worstLikesTxt.setTextColor(Color.BLACK);
-                    worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
-                }
+
             }else {
                 worstLikesTxt.setTextColor(Color.BLACK);
-                worstLikesImg.setImageDrawable(getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
                 worstReviewLyt.findViewById(R.id.worstLikesTxt).setVisibility(View.GONE);
             }
         } else

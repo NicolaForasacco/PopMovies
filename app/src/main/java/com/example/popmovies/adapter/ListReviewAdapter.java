@@ -89,20 +89,19 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
                 }
             });
 
+            likeImg.setImageDrawable(ResourceManager.getLikeThumb(review.isMyLike()));
+
             if(review.getLikes() > 0) {
                 likeTxt.setVisibility(View.VISIBLE);
                 likeTxt.setText(String.valueOf(review.getLikes()));
 
-                if(review.isMyLike()){
+                if(review.isMyLike())
                     likeTxt.setTextColor(context.getResources().getColor(R.color.colorAccent));
-                    likeImg.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_thumb_up_colored_24dp));
-                }else {
+                else
                     likeTxt.setTextColor(Color.BLACK);
-                    likeImg.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
-                }
+
             }else {
                 likeTxt.setTextColor(Color.BLACK);
-                likeImg.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_thumb_up_black_24dp));
                 likeTxt.setVisibility(View.GONE);
             }
         }
