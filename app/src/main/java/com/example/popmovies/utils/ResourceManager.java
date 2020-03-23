@@ -1,6 +1,5 @@
 package com.example.popmovies.utils;
 
-import android.content.Context;
 import android.graphics.drawable.Drawable;
 
 import com.example.popmovies.R;
@@ -9,24 +8,34 @@ import com.example.popmovies.model.ReviewItem;
 public class ResourceManager {
 
     public static Drawable getPopScoreImage(ReviewItem.PopScore popScore){
-        Drawable image;
+        int id;
         switch (popScore){
             case AWFUL:
-                image = App.getContext().getResources().getDrawable(R.drawable.bleah);
+                id = R.drawable.bleah;
                 break;
             case MEH:
-                image = App.getContext().getResources().getDrawable(R.drawable.meh);
+                id = R.drawable.meh;
                 break;
             case GOOD:
-                image = App.getContext().getResources().getDrawable(R.drawable.happy);
+                id = R.drawable.happy;
                 break;
             case BEAUTIFUL:
-                image = App.getContext().getResources().getDrawable(R.drawable.love);
+                id = R.drawable.love;
                 break;
             case NONE: default:
-                image = App.getContext().getResources().getDrawable(R.drawable.ic_seen_colored_24dp);
+                id = R.drawable.ic_seen_colored_24dp;
                 break;
         }
-        return image;
+        return App.getContext().getResources().getDrawable(id);
+    }
+
+    public static Drawable getSeenImage(boolean seen){
+        int id = (seen) ? R.drawable.ic_seen_colored_24dp : R.drawable.ic_not_seen_black_24dp;
+        return App.getContext().getResources().getDrawable(id);
+    }
+
+    public static Drawable getInWatchListImage(boolean inWatchList){
+        int id = (inWatchList)? R.drawable.ic_watchlist_add_colored_24dp : R.drawable.ic_watchlist_add_black_24dp;
+        return App.getContext().getResources().getDrawable(id);
     }
 }

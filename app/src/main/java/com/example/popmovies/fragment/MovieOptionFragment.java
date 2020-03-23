@@ -26,6 +26,7 @@ import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.ResourceManager;
 import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
@@ -94,21 +95,21 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
             }
         });
 
-        if(movie.isInWatchList()) {
-            watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
-            ((TextView)view.findViewById(R.id.watchListTxt)).setText(getString(R.string.in_watchlist));
-        }else {
-            watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_watchlist_add_black_24dp));
-            ((TextView)view.findViewById(R.id.watchListTxt)).setText(getString(R.string.add_to_watchlist));
-        }
+        watchListBtn.setImageDrawable(ResourceManager.getInWatchListImage(movie.isInWatchList()));
 
-        if(movie.isSeen()) {
+        if(movie.isInWatchList())
+            ((TextView)view.findViewById(R.id.watchListTxt)).setText(getString(R.string.in_watchlist));
+        else
+            ((TextView)view.findViewById(R.id.watchListTxt)).setText(getString(R.string.add_to_watchlist));
+
+
+        seenBtn.setImageDrawable(ResourceManager.getSeenImage(movie.isSeen()));
+
+        if(movie.isSeen())
             ((TextView)view.findViewById(R.id.seenTxt)).setText(getString(R.string.seen));
-            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
-        }else {
+        else
             ((TextView)view.findViewById(R.id.seenTxt)).setText(getString(R.string.not_seen));
-            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_not_seen_black_24dp));
-        }
+
 
         seenBtn.setOnClickListener(new View.OnClickListener() {
             @Override

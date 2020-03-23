@@ -49,7 +49,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private PreferencesManager pref;
 
     private ImageView posterImageView, watchListBtn, seenBtn, shareBtn;
-    private TextView movieTitleTxt, movieDirectorTxt, moviePlotTxt, imdbRatingTxt, tomatoesRatingTxt, metaRatingTxt;
+    private TextView movieTitleTxt, movieDirectorTxt, moviePlotTxt, imdbRatingTxt, tomatoesRatingTxt, metaRatingTxt, seenTxt, watchListTxt;
     private LinearLayout bestReviewLyt, myReviewLyt, worstReviewLyt;
     private RecyclerView castRecyclerView;
     private CastAdapter castAdapter;
@@ -92,9 +92,13 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         imdbRatingTxt = findViewById(R.id.imdbRating);
         tomatoesRatingTxt = findViewById(R.id.tomatoesRating);
         metaRatingTxt = findViewById(R.id.metaRating);
+
         watchListBtn = findViewById(R.id.watchlistButton);
         seenBtn = findViewById(R.id.seenButton);
         shareBtn = findViewById(R.id.shareButton);
+
+        seenTxt = findViewById(R.id.seenTxt);
+        watchListTxt = findViewById(R.id.watchListTxt);
 
         myReviewLyt = findViewById(R.id.myReviewLyt);
         bestReviewLyt = findViewById(R.id.bestReviewLyt);
@@ -131,6 +135,17 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             }
         });
 
+        setUpQuickLinks();
+
+        shareBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                shareMovieString();
+            }
+        });
+    }
+
+    private  void setUpQuickLinks(){
         findViewById(R.id.imdbLink).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -162,13 +177,6 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
             }
         });
-
-        shareBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                shareMovieString();
-            }
-        });
     }
 
     private void shareMovieString(){
@@ -182,6 +190,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     }
 
     private void deleteMovieFromWatchlist(){
+
+        watchListBtn.setImageDrawable(ResourceManager.getInWatchListImage(!movie.isInWatchList()));
+
         ServerManager.deleteFromWatchlist(movie.getId(), new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -193,11 +204,15 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             @Override
             public void onErrorResponse(VolleyError error) {
                 Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                showMovieDetails(movie);
             }
         });
     }
 
     private void putMovieInWatchlist(){
+
+        watchListBtn.setImageDrawable(ResourceManager.getInWatchListImage(!movie.isInWatchList()));
+
         ServerManager.putInWatchlist(movie.getId(), new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -210,6 +225,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             @Override
             public void onErrorResponse(VolleyError error) {
                 Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                showMovieDetails(movie);
             }
         });
     }
@@ -319,6 +335,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     }
 
     private void showMovieDetails(MovieItem movie){
+
         ServerManager.getImage(movie.getPosterUrl(), posterImageView, R.drawable.poster_placeholder);
 
         movieTitleTxt.setText(movie.getTitle());
@@ -333,21 +350,20 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         tomatoesRatingTxt.setText(String.valueOf(movie.getRottenTomatoes()));
         metaRatingTxt.setText(String.valueOf(movie.getMetacritic()));
 
-        if(movie.isInWatchList()) {
-            watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
-            ((TextView)findViewById(R.id.watchListTxt)).setText(getString(R.string.in_watchlist));
-        }else {
-            watchListBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_watchlist_add_black_24dp));
-            ((TextView)findViewById(R.id.watchListTxt)).setText(getString(R.string.add_to_watchlist));
-        }
+        watchListBtn.setImageDrawable(ResourceManager.getInWatchListImage(movie.isInWatchList()));
 
-        if(movie.isSeen()) {
-            ((TextView)findViewById(R.id.seenTxt)).setText(getString(R.string.seen));
-            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_seen_colored_24dp));
-        }else {
-            ((TextView)findViewById(R.id.seenTxt)).setText(getString(R.string.not_seen));
-            seenBtn.setImageDrawable(getResources().getDrawable(R.drawable.ic_not_seen_black_24dp));
-        }
+        if(movie.isInWatchList())
+            watchListTxt.setText(getString(R.string.in_watchlist));
+        else
+            watchListTxt.setText(getString(R.string.add_to_watchlist));
+
+        seenBtn.setImageDrawable(ResourceManager.getSeenImage(movie.isSeen()));
+
+        if(movie.isSeen())
+            seenTxt.setText(getString(R.string.seen));
+        else
+            seenTxt.setText(getString(R.string.not_seen));
+
 
         castAdapter.notifyDataSetChanged();
     }
@@ -542,13 +558,11 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     }
 
     private void sendEmptyReview(){
-        ReviewDialogFragment emptyDialog = showEmptyReviewForm();
-
         if(!movie.isSeen() && movie.isInWatchList())
             deleteMovieFromWatchlist();
 
         myReview = new ReviewItem(db.getUserDetails(pref.loggedUser()), movie, "", ReviewItem.PopScore.NONE, 0);
-        sendReview(myReview, emptyDialog);
+        sendReview(myReview, null);
     }
 
     @Override
@@ -558,7 +572,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
     private void sendReview(ReviewItem review, final ReviewDialogFragment dialog){
 
-            Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
+        Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
                 @Override
                 public void onResponse(JSONObject response) {
 
@@ -586,13 +600,17 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 @Override
                 public void onErrorResponse(VolleyError error) {
                     dialog.hideProgressBar();
+                    seenBtn.setImageDrawable(ResourceManager.getSeenImage(movie.isSeen()));
                     Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
                 }
             };
 
             try {
+                seenBtn.setImageDrawable(ResourceManager.getSeenImage(!movie.isSeen()));
                 ServerManager.setSeen(movie.getId(), review, success, error);
+
             } catch (JSONException e) {
+                seenBtn.setImageDrawable(ResourceManager.getSeenImage(movie.isSeen()));
                 dialog.hideProgressBar();
                 Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
         }
@@ -600,7 +618,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
 
     private void removeReview(){
 
-        final ReviewDialogFragment emptyDialog = showEmptyReviewForm();
+        seenBtn.setImageDrawable(ResourceManager.getSeenImage(!movie.isSeen()));
 
         ServerManager.unSeen(movie.getId(), new Response.Listener<JSONObject>() {
             @Override
@@ -612,15 +630,13 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 movie.setSeen(false);
                 myReview = null;
 
-                emptyDialog.getDialog().cancel();
 
                 getMovieDetailsFromServer(movie.getId());
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-
-                emptyDialog.getDialog().cancel();
+                seenBtn.setImageDrawable(ResourceManager.getSeenImage(movie.isSeen()));
                 Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_LONG);
             }
         });
