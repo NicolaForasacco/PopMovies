@@ -173,14 +173,14 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         if(!following) {
 
             followBtn.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_person_add_white_24dp,0,0,0);
-            followBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getContext(), R.color.colorPrimary)));
+            followBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getContext(), R.color.colorAccent)));
             followBtn.setTextColor(Color.WHITE);
             followBtn.setText(getString(R.string.follow));
         }
         else {
             followBtn.setCompoundDrawablesWithIntrinsicBounds(0,0,0,0);
             followBtn.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
-            followBtn.setTextColor(getResources().getColor(R.color.colorSeen));
+            followBtn.setTextColor(getResources().getColor(R.color.colorAccent));
             followBtn.setText(getString(R.string.following));
         }
 

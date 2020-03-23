@@ -73,16 +73,15 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
                 followBtn.setVisibility(View.GONE);
 
             if(!userItem.isFollowing()) {
-
                 followBtn.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_person_add_white_24dp,0,0,0);
-                followBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getContext(), R.color.colorPrimary)));
+                followBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getContext(), R.color.colorAccent)));
                 followBtn.setTextColor(Color.WHITE);
                 followBtn.setText(getContext().getString(R.string.follow));
             }
             else {
                 followBtn.setCompoundDrawablesWithIntrinsicBounds(0,0,0,0);
                 followBtn.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
-                followBtn.setTextColor(getContext().getResources().getColor(R.color.colorSeen));
+                followBtn.setTextColor(getContext().getResources().getColor(R.color.colorAccent));
                 followBtn.setText(getContext().getString(R.string.following));
             }
 
