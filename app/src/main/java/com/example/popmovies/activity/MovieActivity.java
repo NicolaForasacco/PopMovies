@@ -316,7 +316,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             } else
                 worstReview = null;
 
-            if(bestReview != null || worstReview != null) {
+            if(bestReview != null && worstReview != null) {
                 findViewById(R.id.allReviewBtn).setVisibility(View.VISIBLE);
                 findViewById(R.id.allReviewBtn).setOnClickListener(new View.OnClickListener() {
                     @Override
