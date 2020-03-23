@@ -52,6 +52,10 @@
     <string name="score1Description">Awful</string>
     <string name="reviewDialogTitle">Rate this film!</string>
     <string name="your_review_optional">Your review (optional)</string>
+    <string name="description">Track and share the films you watch and love!</string>
+
+    <string name="Follower">Follower</string>
+    <string name="Followed">Followed</string>
 
     <!-- Chiavi shared preferences -->
     <string name="isLoggedInKey">isLoggedIn</string>
@@ -100,8 +104,9 @@
 
     <string name="movie">movie</string>
     <string name="user">user</string>
-
-    <string name="description">Track and share the films you watch and love!</string>
+    <string name="followTabIndex">followTabIndex</string>
+    <string name="shareMovieUrl">http://www.popmovies.com/movie/</string>
+    <string name="shareUserUrl">http://www.popmovies.com/user/</string>
 
     <!-- chiavi json -->
 
@@ -155,6 +160,5 @@
     <string name="amazonLink">https://www.google.com/search?q=Amazon</string>
     <string name="googleLink">https://www.google.com/search?q=</string>
     <string name="rottenTomatoesLink">https://www.rottentomatoes.com/search?search=</string>
-
 
 </resources>

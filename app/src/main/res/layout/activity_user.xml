@@ -117,7 +117,7 @@
                             </LinearLayout>
 
                             <LinearLayout
-                                android:id="@+id/followingLyt"
+                                android:id="@+id/followedLyt"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:orientation="horizontal"
@@ -126,7 +126,7 @@
                                 android:background="?android:attr/selectableItemBackground">
 
                                 <TextView
-                                    android:id="@+id/followingNumber"
+                                    android:id="@+id/followedNumber"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="0"

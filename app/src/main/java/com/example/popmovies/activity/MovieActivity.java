@@ -182,7 +182,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private void shareMovieString(){
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
-        sendIntent.putExtra(Intent.EXTRA_TEXT, "http://www.popmovies.com/movie/" + movie.getId());
+        sendIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.shareMovieUrl) + movie.getId());
         sendIntent.setType("text/plain");
 
         Intent shareIntent = Intent.createChooser(sendIntent, null);

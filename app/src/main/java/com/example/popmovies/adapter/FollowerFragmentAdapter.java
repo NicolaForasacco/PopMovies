@@ -19,6 +19,8 @@ import org.json.JSONObject;
 
 public class FollowerFragmentAdapter extends FragmentPagerAdapter{
 
+    public static final int FOLLOWER_TAB_ID = 0, FOLLOWED_TAB_ID = 1, TAB_NUM = 2;
+
     private Context mContext;
     private UserListFragment followerFragment, followingFragment;
 
@@ -30,7 +32,7 @@ public class FollowerFragmentAdapter extends FragmentPagerAdapter{
     // This determines the fragment for each tab
     @Override
     public Fragment getItem(int position) {
-        if (position == 0) {
+        if (position == FOLLOWER_TAB_ID) {
             if(followerFragment == null)
                 followerFragment = new UserListFragment();
             return followerFragment;
@@ -44,7 +46,7 @@ public class FollowerFragmentAdapter extends FragmentPagerAdapter{
     // This determines the number of tabs
     @Override
     public int getCount() {
-        return 2;
+        return TAB_NUM;
     }
 
     // This determines the title for each tab
@@ -52,10 +54,10 @@ public class FollowerFragmentAdapter extends FragmentPagerAdapter{
     public CharSequence getPageTitle(int position) {
         // Generate title based on item position
         switch (position) {
-            case 0:
-                return "Follower";
-            case 1:
-                return "Followed";
+            case FOLLOWER_TAB_ID:
+                return mContext.getString(R.string.Follower);
+            case FOLLOWED_TAB_ID:
+                return mContext.getString(R.string.Followed);
             default:
                 return null;
         }

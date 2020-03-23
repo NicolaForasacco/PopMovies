@@ -13,6 +13,7 @@ import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.tabs.TabLayout;
 
 import androidx.appcompat.widget.Toolbar;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.viewpager.widget.ViewPager;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -32,6 +33,8 @@ public class FollowerActivity extends AppCompatActivity {
     private UserItem user;
     private View progressBar;
     private UserListFragment followerFragment, followedFragment;
+    private TabLayout tabs;
+    private FollowerFragmentAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,27 +48,62 @@ public class FollowerActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        FollowerFragmentAdapter adapter = new FollowerFragmentAdapter(this, getSupportFragmentManager());
+        adapter = new FollowerFragmentAdapter(this, getSupportFragmentManager());
 
         ViewPager viewPager = findViewById(R.id.viewPager);
         viewPager.setAdapter(adapter);
 
-        TabLayout tabs = findViewById(R.id.tab_slides);
+        tabs = findViewById(R.id.tab_slides);
         tabs.setupWithViewPager(viewPager);
 
-        int tabIndex = getIntent().getIntExtra("followTabIndex",0);
+        int tabIndex = getIntent().getIntExtra(getString(R.string.followTabIndex),0);
+        int followerNumber = getIntent().getIntExtra(getString(R.string.followerNJsonKey), 0);
+        int followedNumber = getIntent().getIntExtra(getString(R.string.followedNJsonKey), 0);
+
+        tabs.getTabAt(FollowerFragmentAdapter.FOLLOWER_TAB_ID).setText(adapter.getPageTitle(FollowerFragmentAdapter.FOLLOWER_TAB_ID) + ": " + followerNumber);
+        tabs.getTabAt(FollowerFragmentAdapter.FOLLOWED_TAB_ID).setText(adapter.getPageTitle(FollowerFragmentAdapter.FOLLOWED_TAB_ID) + ": " + followedNumber);
+
         tabs.getTabAt(tabIndex).select();
 
-        followerFragment = (UserListFragment) adapter.getItem(0);
-        followedFragment = (UserListFragment) adapter.getItem(1);
+        followerFragment = (UserListFragment) adapter.getItem(FollowerFragmentAdapter.FOLLOWER_TAB_ID);
+        followedFragment = (UserListFragment) adapter.getItem(FollowerFragmentAdapter.FOLLOWED_TAB_ID);
 
         progressBar = findViewById(R.id.progress_loader);
     }
 
-    private void update(){
+    private void updateFollower(){
 
         progressBar.setVisibility(View.VISIBLE);
         followerFragment.cleanList();
+
+        Response.ErrorListener error = new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(FollowerActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        };
+
+        Response.Listener<JSONObject> success1 = new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                JSONArray users = null;
+                try {
+                    users = response.getJSONArray(getString(R.string.followerUsersJsonKey));
+                    progressBar.setVisibility(View.GONE);
+                    tabs.getTabAt(FollowerFragmentAdapter.FOLLOWER_TAB_ID).setText(adapter.getPageTitle(FollowerFragmentAdapter.FOLLOWER_TAB_ID) + ": " + users.length());
+                    showList(users, followerFragment);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        };
+
+        ServerManager.getFollowerList(user.getIdUser(), success1, error);
+    }
+
+    private void updateFollowed(){
+
+        progressBar.setVisibility(View.VISIBLE);
         followedFragment.cleanList();
 
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
@@ -76,6 +114,7 @@ public class FollowerActivity extends AppCompatActivity {
                 try {
                     users = response.getJSONArray(getString(R.string.followedUsersJsonKey));
                     progressBar.setVisibility(View.GONE);
+                    tabs.getTabAt(FollowerFragmentAdapter.FOLLOWED_TAB_ID).setText(adapter.getPageTitle(FollowerFragmentAdapter.FOLLOWED_TAB_ID) + ": " + users.length());
                     showList(users, followedFragment);
                 } catch (JSONException e) {
                     e.printStackTrace();
@@ -91,22 +130,6 @@ public class FollowerActivity extends AppCompatActivity {
         };
 
         ServerManager.getFollowingList(user.getIdUser(), success, error);
-
-        Response.Listener<JSONObject> success1 = new Response.Listener<JSONObject>() {
-            @Override
-            public void onResponse(JSONObject response) {
-                JSONArray users = null;
-                try {
-                    users = response.getJSONArray(getString(R.string.followerUsersJsonKey));
-                    progressBar.setVisibility(View.GONE);
-                    showList(users, followerFragment);
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-            }
-        };
-
-        ServerManager.getFollowerList(user.getIdUser(), success1, error);
     }
 
     private void showList(JSONArray users, UserListFragment fragment) throws JSONException {
@@ -133,6 +156,7 @@ public class FollowerActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        update();
+        updateFollower();
+        updateFollowed();
     }
 }
