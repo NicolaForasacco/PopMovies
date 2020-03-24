@@ -39,6 +39,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     private MovieSearchFragment movieSearchFragment;
     private UserSearchFragment userSearchFragment;
     private View progressBar;
+    private TabLayout tabLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,16 +50,18 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        TabLayout tabLayout = findViewById(R.id.tab_slides);
+        tabLayout = findViewById(R.id.tab_slides);
         ViewPager viewPager =  findViewById(R.id.viewPager);
         tabLayout.setupWithViewPager(viewPager);
 
         SearchFragmentAdapter adapter = new SearchFragmentAdapter(this, getSupportFragmentManager());
         viewPager.setAdapter(adapter);
 
-        movieSearchFragment = (MovieSearchFragment) adapter.getItem(0);
-        userSearchFragment = (UserSearchFragment) adapter.getItem(1);
+        movieSearchFragment = (MovieSearchFragment) adapter.getItem(SearchFragmentAdapter.MOVIE_TAB_ID);
+        userSearchFragment = (UserSearchFragment) adapter.getItem(SearchFragmentAdapter.USER_TAB_ID);
         progressBar = findViewById(R.id.progress_loader);
+
+        showTrending();
 
         // TODO: [FEATURE] Mostrare le ricerche recenti magari?
     }
@@ -117,12 +120,42 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
             progressBar.setVisibility(View.VISIBLE);
             doSearch(query);
         }else
-            progressBar.setVisibility(View.GONE);
+            showTrending();
+
 
         return false;
     }
 
+    private void showTrending(){
+
+        tabLayout.getTabAt(SearchFragmentAdapter.MOVIE_TAB_ID).setText(getString(R.string.trendingMovies));
+
+        ServerManager.cleanSearches();
+        progressBar.setVisibility(View.VISIBLE);
+        ServerManager.getTrending(new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+                    movies.clear();
+                    movies.addAll(parseMovieListFromJson(response.getJSONArray(getString(R.string.results))));
+                    progressBar.setVisibility(View.GONE);
+                    movieSearchFragment.showMovie(movies, "", 1);
+                } catch (JSONException e) {
+                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                progressBar.setVisibility(View.GONE);
+                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     private void doSearch(final String query){
+
+        tabLayout.getTabAt(SearchFragmentAdapter.MOVIE_TAB_ID).setText(getString(R.string.movies));
 
         ServerManager.cleanSearches();
 
@@ -141,6 +174,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
+                progressBar.setVisibility(View.GONE);
                 Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
             }
         });

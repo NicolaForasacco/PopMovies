@@ -12,6 +12,8 @@ import com.example.popmovies.fragment.UserSearchFragment;
 
 public class SearchFragmentAdapter extends FragmentPagerAdapter {
 
+    public static final int MOVIE_TAB_ID = 0, USER_TAB_ID = 1, TAB_NUM = 2;
+
     private Context mContext;
     private MovieSearchFragment movieFragment;
     private UserSearchFragment userFragment;
@@ -24,7 +26,7 @@ public class SearchFragmentAdapter extends FragmentPagerAdapter {
     // This determines the fragment for each tab
     @Override
     public Fragment getItem(int position) {
-        if (position == 0) {
+        if (position == MOVIE_TAB_ID) {
             if(movieFragment == null)
                 movieFragment = new MovieSearchFragment();
             return movieFragment;
@@ -38,7 +40,7 @@ public class SearchFragmentAdapter extends FragmentPagerAdapter {
     // This determines the number of tabs
     @Override
     public int getCount() {
-        return 2;
+        return TAB_NUM;
     }
 
     // This determines the title for each tab
@@ -46,9 +48,9 @@ public class SearchFragmentAdapter extends FragmentPagerAdapter {
     public CharSequence getPageTitle(int position) {
         // Generate title based on item position
         switch (position) {
-            case 0:
+            case MOVIE_TAB_ID:
                 return mContext.getString(R.string.movies);
-            case 1:
+            case USER_TAB_ID:
                 return mContext.getString(R.string.users);
             default:
                 return null;

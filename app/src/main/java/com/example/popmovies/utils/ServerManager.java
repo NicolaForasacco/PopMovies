@@ -38,6 +38,10 @@ public class ServerManager {
         jsonRequest(BASE_URL + "/movies/" + id, success, error);
     }
 
+    public static void getTrending(Response.Listener<JSONObject> success, Response.ErrorListener error) {
+        jsonRequest(BASE_URL + "/trending", success, error);
+    }
+
     public static void searchMovies(String query, int page, Response.Listener<JSONObject> success, Response.ErrorListener error) {
         String url = BASE_URL + "/movies/search/" + query + '/' + page;
         jsonRequest(url, success, error);

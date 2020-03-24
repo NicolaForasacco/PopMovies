@@ -61,6 +61,7 @@
     <string name="skipReviewTitle">Skip review</string>
     <string name="skipReviewSummary">Don\'t ask for a review when a movie has been seen.</string>
     <string name="gridDimensionTitle">Grid dimension</string>
+    <string name="trendingMovies">Trending Movies</string>
 
     <string name="Follower">Follower</string>
     <string name="Followed">Followed</string>
