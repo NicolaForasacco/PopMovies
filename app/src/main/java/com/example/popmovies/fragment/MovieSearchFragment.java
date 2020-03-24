@@ -51,7 +51,7 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
         super.onViewCreated(view, savedInstanceState);
 
         gridMovie = getView().findViewById(R.id.gridView);
-        gridMovie.setLayoutManager(new GridLayoutManager(getContext(),3));
+        gridMovie.setLayoutManager(new GridLayoutManager(getContext(), new PreferencesManager(getContext()).getGridDim()));
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovieAdapter.setClickListener(this);
 

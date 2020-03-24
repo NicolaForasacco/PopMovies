@@ -53,7 +53,7 @@ public class WatchListFragment extends Fragment implements GridMovieAdapter.Item
         pref = new PreferencesManager(getContext());
 
         gridMovie = view.findViewById(R.id.movieWatchList);
-        gridMovie.setLayoutManager(new GridLayoutManager(getContext(),3));
+        gridMovie.setLayoutManager(new GridLayoutManager(getContext(),pref.getGridDim()));
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovieAdapter.setClickListener(this);
         gridMovie.setAdapter(gridMovieAdapter);

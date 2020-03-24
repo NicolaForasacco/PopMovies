@@ -54,6 +54,14 @@
     <string name="your_review_optional">Your review (optional)</string>
     <string name="description">Track and share the films you watch and love!</string>
 
+    <string name="notificationsSettingCategoryTitle">Notifications</string>
+    <string name="locationNotificationTitle">Cinema notifications</string>
+    <string name="locationNotificationSummary">Allow notification reminders based on location</string>
+    <string name="InteractionsSettingCategoryTitle">Interactions</string>
+    <string name="skipReviewTitle">Skip review</string>
+    <string name="skipReviewSummary">Don\'t ask for a review when a movie has been seen.</string>
+    <string name="gridDimensionTitle">Grid dimension</string>
+
     <string name="Follower">Follower</string>
     <string name="Followed">Followed</string>
 
@@ -64,6 +72,7 @@
     <string name="wantLocationNotificationsKey">locationNotifications</string>
     <string name="geofencesIdsKey">geofencesIds</string>
     <string name="skipReviewKey">skipReview</string>
+    <string name="gridDim">gridDim</string>
 
     <!-- Chiavi database -->
     <string name="KeyUserTable">users</string>
@@ -160,11 +169,5 @@
     <string name="amazonLink">https://www.google.com/search?q=Amazon</string>
     <string name="googleLink">https://www.google.com/search?q=</string>
     <string name="rottenTomatoesLink">https://www.rottentomatoes.com/search?search=</string>
-    <string name="notificationsSettingCategoryTitle">Notifications</string>
-    <string name="locationNotificationTitle">Cinema notifications</string>
-    <string name="locationNotificationSummary">Allow notification reminders based on location</string>
-    <string name="InteractionsSettingCategoryTitle">Interactions</string>
-    <string name="skipReviewTitle">Skip review</string>
-    <string name="skipReviewSummary">Don\'t ask for a review when a movie has been seen.</string>
 
 </resources>

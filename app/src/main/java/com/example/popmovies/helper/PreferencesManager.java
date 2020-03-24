@@ -87,4 +87,32 @@ public class PreferencesManager extends PreferenceDataStore {
         editor.putBoolean(key, value);
         editor.commit();
     }
+
+    @Override
+    public void putInt(String key, int value) {
+        editor.putInt(key,value);
+        editor.commit();
+    }
+
+    @Override
+    public int getInt(String key, int defValue) {
+        return sharedPref.getInt(key, defValue);
+    }
+
+    @Override
+    public void putString(String key, @Nullable String value) {
+        editor.putString(key,value);
+        editor.commit();
+    }
+
+    @Nullable
+    @Override
+    public String getString(String key, @Nullable String defValue) {
+        return sharedPref.getString(key,defValue);
+    }
+
+    public int getGridDim(){
+        return Integer.parseInt(sharedPref.getString(context.getResources().getString(R.string.gridDim),"3"));
+    }
+
 }

@@ -11,6 +11,7 @@ import com.example.popmovies.utils.LoginManager;
 import com.example.popmovies.utils.PermissionController;
 
 import androidx.core.app.ActivityCompat;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceDataStore;
 import androidx.preference.PreferenceFragmentCompat;
@@ -23,6 +24,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Activi
     private PreferenceManager preferenceManager;
     private SwitchPreference location;
     private SwitchPreference skip;
+    private ListPreference gridDim;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -43,6 +45,21 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Activi
 
         skip = findPreference(getString(R.string.skipReviewKey));
         skip.setChecked(pref.skipReview());
+
+        gridDim = findPreference(getString(R.string.gridDim));
+        gridDim.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+            @Override
+            public boolean onPreferenceChange(Preference preference, Object newValue) {
+                String summary = String.valueOf(gridDim.getEntries()[gridDim.findIndexOfValue(String.valueOf(newValue))]);
+                gridDim.setSummary(summary);
+
+                return true;
+            }
+        });
+
+        gridDim.setValue(String.valueOf(pref.getGridDim()));
+        String summary = String.valueOf(gridDim.getEntries()[gridDim.findIndexOfValue(String.valueOf(pref.getGridDim()))]);
+        gridDim.setSummary(summary);
     }
 
     private boolean toggleLocationNotifications(SwitchPreference preference, Boolean newValue) {

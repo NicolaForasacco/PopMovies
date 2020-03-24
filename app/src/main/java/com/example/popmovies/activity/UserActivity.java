@@ -93,7 +93,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         followBtn = findViewById(R.id.followUserBtn);
 
         gridMovie = findViewById(R.id.movieGridView);
-        gridMovie.setLayoutManager(new GridLayoutManager(getContext(),3));
+        gridMovie.setLayoutManager(new GridLayoutManager(getContext(),pref.getGridDim()));
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovieAdapter.setClickListener(this);
         gridMovie.setAdapter(gridMovieAdapter);
