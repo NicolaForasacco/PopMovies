@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="gridDimensionArrayLabel">
+
+        <item>2 Film in una riga</item>
+        <item>3 Film in una riga</item>
+        <item>4 Film in una riga</item>
+    </string-array>
+
+</resources>

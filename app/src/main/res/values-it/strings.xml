@@ -3,20 +3,20 @@
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_desc">Navigation header</string>
-    <string name="action_settings">Settings</string>
+    <string name="action_settings">Impostazioni</string>
 
     <string name="menu_home">Home</string>
     <string name="menu_share">Condividi</string>
     <string name="menu_profile">Profilo</string>
-    <string name="menu_logout">Logout</string>
+    <string name="menu_logout">Esci</string>
 
-    <string name="globalSearch">Global Search</string>
+    <string name="globalSearch">Ricerca globale</string>
     <string name="movies">Film</string>
     <string name="users">Utenti</string>
     <string name="feed">"Feed"</string>
     <string name="watchlist">"Watchlist"</string>
 
-    <string name="add_to_watchlist">Aggiungi alla watchlist</string>
+    <string name="add_to_watchlist">Salva in watchlist</string>
     <string name="in_watchlist">Nella watchlist</string>
     <string name="not_seen">Non visto</string>
     <string name="seen">Visto</string>
@@ -40,11 +40,11 @@
     <string name="worst_review">Recensione più negativa</string>
     <string name="best_review">Recensione più positiva</string>
     <string name="your_review">La tua recensione</string>
-    <string name="back">Back</string>
-    <string name="done">Done</string>
+    <string name="back">Indietro</string>
+    <string name="done">Fatto</string>
     <string name="cast">Cast</string>
-    <string name="sign_in_with_google">Sign in with Google</string>
-    <string name="sign_in_with_facebook">Sign in with Facebook</string>
+    <string name="sign_in_with_google">Accedi con Google</string>
+    <string name="sign_in_with_facebook">Accedi con Facebook</string>
     <string name="login_background">Login background</string>
     <string name="big_logo">Big logo</string>
     <string name="watchOn">Vedi su</string>
@@ -52,19 +52,20 @@
     <string name="score3Description">Nice one</string>
     <string name="score2Description">Meh...</string>
     <string name="score1Description">Awful</string>
-    <string name="reviewDialogTitle">Rate this film!</string>
+    <string name="reviewDialogTitle">Valuta questo film!</string>
     <string name="your_review_optional">La tua recensione (opzionale)</string>
-    <string name="description">Track and share the films you watch and love!</string>
+    <string name="description">Tieni traccia e condividi i film che guardi e ami!</string>
 
-    <string name="notificationsSettingCategoryTitle">Notifications</string>
-    <string name="locationNotificationTitle">Cinema notifications</string>
-    <string name="locationNotificationSummary">Allow notification reminders based on location</string>
-    <string name="InteractionsSettingCategoryTitle">Interactions</string>
-    <string name="skipReviewTitle">Skip review</string>
-    <string name="skipReviewSummary">Don\'t ask for a review when a movie has been seen.</string>
-    <string name="gridDimensionTitle">Grid dimension</string>
-    <string name="trendingMovies">Trending Movies</string>
+    <string name="notificationsSettingCategoryTitle">Notifiche</string>
+    <string name="locationNotificationTitle">Notifiche cinema vicini</string>
+    <string name="locationNotificationSummary">Permetti notifiche in base alla tua posizione</string>
+    <string name="InteractionsSettingCategoryTitle">Interazioni</string>
+    <string name="skipReviewTitle">Salta recensione</string>
+    <string name="skipReviewSummary">Non chiedere una recensione quando un film è stato visto</string>
+    <string name="gridDimensionTitle">Dimensione griglia</string>
+    <string name="trendingMovies">Film in evidenza</string>
 
     <string name="Follower">Follower</string>
     <string name="Followed">Seguiti</string>
+    <string name="share">Condividi</string>
 </resources>

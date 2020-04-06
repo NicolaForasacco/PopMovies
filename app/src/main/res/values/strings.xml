@@ -171,5 +171,6 @@
     <string name="amazonLink">https://www.google.com/search?q=Amazon</string>
     <string name="googleLink">https://www.google.com/search?q=</string>
     <string name="rottenTomatoesLink">https://www.rottentomatoes.com/search?search=</string>
+    <string name="share">Share</string>
 
 </resources>

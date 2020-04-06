@@ -56,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
             userInterfaceInit();
             if (pref.wantsLocationNotifications()) LocationNotificationManager.init();
         }
+
     }
 
     private void userInterfaceInit(){
