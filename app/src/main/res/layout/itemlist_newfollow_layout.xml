@@ -44,7 +44,7 @@
                     style="@style/userNameSmallStyle" />
 
                 <TextView
-                    android:text=" started following "
+                    android:text="@string/started_following"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="15dp" />
