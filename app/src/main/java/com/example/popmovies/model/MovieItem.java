@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class MovieItem implements Parcelable {
 
     private ReviewItem.PopScore myPopScore;
-    private int year, runtime, metacritic, rottenTomatoes;
+    private int year, runtime, metacritic, rottenTomatoes, seenN, inWatchListN;
     private ReviewItem.PopScore popScore = ReviewItem.PopScore.NONE;
     private String id, title, director, plot, rated, posterUrl;
     private float imdbRating;
@@ -61,6 +61,8 @@ public class MovieItem implements Parcelable {
         this.seen = json.has(App.getContext().getString(R.string.seenJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.seenJsonKey)) : false;
         this.myPopScore = this.seen ? ReviewItem.PopScore.of(json.getInt(App.getContext().getString(R.string.myPopScoreJsonKey))) : ReviewItem.PopScore.NONE;
         this.inWatchList = json.has(App.getContext().getString(R.string.inWatchListJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.inWatchListJsonKey)) : false;
+        this.seenN = json.has(App.getContext().getString(R.string.seenNJsonKey)) ? json.getInt(App.getContext().getString(R.string.seenNJsonKey)) : 0;
+        this.inWatchListN = json.has(App.getContext().getString(R.string.inWatchListNJsonKey)) ? json.getInt(App.getContext().getString(R.string.inWatchListNJsonKey)) : 0;
     }
 
     @Override
@@ -223,5 +225,21 @@ public class MovieItem implements Parcelable {
 
     public void setMyPopScore(ReviewItem.PopScore myPopScore) {
         this.myPopScore = myPopScore;
+    }
+
+    public int getSeenN() {
+        return seenN;
+    }
+
+    public void setSeenN(int seenN) {
+        this.seenN = seenN;
+    }
+
+    public int getInWatchListN() {
+        return inWatchListN;
+    }
+
+    public void setInWatchListN(int inWatchListN) {
+        this.inWatchListN = inWatchListN;
     }
 }

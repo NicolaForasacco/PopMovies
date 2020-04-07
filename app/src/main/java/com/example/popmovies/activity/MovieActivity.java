@@ -350,6 +350,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         tomatoesRatingTxt.setText(String.valueOf(movie.getRottenTomatoes()));
         metaRatingTxt.setText(String.valueOf(movie.getMetacritic()));
 
+        ((TextView)findViewById(R.id.seenNumber)).setText(String.valueOf(movie.getSeenN()));
+        ((TextView)findViewById(R.id.watchlistNumber)).setText(String.valueOf(movie.getInWatchListN()));
+
         watchListBtn.setImageDrawable(ResourceManager.getInWatchListImage(movie.isInWatchList()));
 
         if(movie.isInWatchList())
