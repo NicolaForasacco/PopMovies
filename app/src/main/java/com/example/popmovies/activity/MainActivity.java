@@ -11,6 +11,7 @@ import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.LocationNotificationManager;
 import com.example.popmovies.utils.LoginManager;
+import com.example.popmovies.utils.MyFirebaseMessagingService;
 import com.example.popmovies.utils.ServerManager;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -22,6 +23,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle;
 
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
+import com.google.firebase.messaging.FirebaseMessagingService;
 
 import androidx.drawerlayout.widget.DrawerLayout;
 
@@ -58,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
             userInterfaceInit();
             if (pref.wantsLocationNotifications()) LocationNotificationManager.init();
         }
-
+        new MyFirebaseMessagingService().requestToken();
     }
 
     private void userInterfaceInit(){
