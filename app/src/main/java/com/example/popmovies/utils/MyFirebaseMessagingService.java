@@ -3,7 +3,12 @@ package com.example.popmovies.utils;
 import android.content.Intent;
 import android.util.Log;
 
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
 import com.example.popmovies.activity.UserActivity;
+import com.example.popmovies.helper.PreferencesManager;
+import com.example.popmovies.helper.SQLiteHandler;
+import com.example.popmovies.model.UserItem;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.iid.FirebaseInstanceId;
@@ -11,10 +16,13 @@ import com.google.firebase.iid.InstanceIdResult;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import androidx.annotation.NonNull;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
-    private final String TAG = "FIREBASE";
+    private static final String TAG = "FIREBASE";
 
     @Override
     public void onNewToken(String token) {
@@ -23,10 +31,33 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     }
 
     private void sendRegistrationToServer(String token) {
+        SQLiteHandler db = new SQLiteHandler(App.getContext());
+        PreferencesManager pref = new PreferencesManager(App.getContext());
+        UserItem user = db.getUserDetails(pref.loggedUser());
+        user.setFirebaseToken(token);
 
+
+        Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                Log.d(TAG, "Token sent to server");
+            }
+        };
+        Response.ErrorListener error = new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Log.d(TAG, "Error while sending token to server");
+            }
+        };
+
+        try {
+            ServerManager.updateUser(user, success, error);
+        } catch (JSONException e) {
+            Log.d(TAG, "Error while converting user to json");
+        }
     }
 
-    public void requestToken() {
+    public static void requestToken() {
         FirebaseInstanceId.getInstance().getInstanceId()
                 .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
                     @Override
@@ -38,7 +69,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
                         // Get new Instance ID token
                         String token = task.getResult().getToken();
-                        MyFirebaseMessagingService.this.onNewToken(token);
+                        new MyFirebaseMessagingService().onNewToken(token);
                     }
                 });
     }

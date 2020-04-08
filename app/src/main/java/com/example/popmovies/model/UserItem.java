@@ -13,8 +13,7 @@ import org.json.JSONObject;
 public class UserItem implements Parcelable {
 
     private int idUser;
-
-    private String name, email, imageUrl = "", bio = "";
+    private String name, email, imageUrl = "", bio = "", firebase = "";
     private int followerN, followedN, seenN, inWatchListN;
     private byte[] image;
     private boolean following;
@@ -56,6 +55,7 @@ public class UserItem implements Parcelable {
         json.put(App.getContext().getString(R.string.nameJsonKey), name);
         json.put(App.getContext().getString(R.string.emailJsonKey), email);
         json.put(App.getContext().getString(R.string.bioJsonKey), bio);
+        json.put(App.getContext().getString(R.string.firebaseJsonKey), firebase);
 
         if (image != null)
             json.put(App.getContext().getString(R.string.avatarJsonKey), Base64.encodeToString(image, Base64.DEFAULT));
@@ -179,5 +179,9 @@ public class UserItem implements Parcelable {
 
     public void setInWatchListN(int inWatchListN) {
         this.inWatchListN = inWatchListN;
+    }
+
+    public void setFirebaseToken(String token) {
+        this.firebase = token;
     }
 }

@@ -13,6 +13,7 @@ import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.LoginManager;
+import com.example.popmovies.utils.MyFirebaseMessagingService;
 import com.example.popmovies.utils.ServerManager;
 import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
@@ -107,6 +108,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                     UserItem user = new UserItem(response);
                     pref.setLogin(user.getIdUser(),true);
                     db.addUser(user);
+                    MyFirebaseMessagingService.requestToken();
                     startActivity(new Intent(App.getContext(), MainActivity.class));
                     finish();
                 } catch (JSONException e) {

@@ -171,6 +171,7 @@
     <string name="amazonLink">https://www.google.com/search?q=Amazon</string>
     <string name="googleLink">https://www.google.com/search?q=</string>
     <string name="rottenTomatoesLink">https://www.rottentomatoes.com/search?search=</string>
+
     <string name="share">Share</string>
     <string name="seenNJsonKey">seenN</string>
     <string name="inWatchListNJsonKey">inWatchlistN</string>
@@ -180,4 +181,5 @@
     <string name="last_movies_seen">Last movies seen</string>
     <string name="my_movies">My movies</string>
 
+    <string name="firebaseJsonKey">firebase</string>
 </resources>

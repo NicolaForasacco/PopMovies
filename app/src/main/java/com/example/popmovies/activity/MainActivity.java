@@ -60,7 +60,6 @@ public class MainActivity extends AppCompatActivity {
             userInterfaceInit();
             if (pref.wantsLocationNotifications()) LocationNotificationManager.init();
         }
-        new MyFirebaseMessagingService().requestToken();
     }
 
     private void userInterfaceInit(){
