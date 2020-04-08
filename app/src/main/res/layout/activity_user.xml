@@ -168,6 +168,66 @@
                 </androidx.cardview.widget.CardView>
 
                 <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                    android:layout_marginVertical="@dimen/cardview_marginVertical"
+                    card_view:cardCornerRadius="@dimen/cardview_radius"
+                    card_view:cardElevation="@dimen/cardview_elevation">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="15dp"
+                        android:orientation="vertical">
+
+                        <RelativeLayout
+                            android:id="@+id/allMoviesLyt"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?android:attr/selectableItemBackground"
+                            android:layout_marginVertical="5dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/movies_seen"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:id="@+id/movieN"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:layout_alignParentRight="true"/>
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginVertical="5dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/movie_in_watchlist"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:id="@+id/watchlistN"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:layout_alignParentRight="true"/>
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
                     android:id="@+id/lastMoviesTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -186,7 +246,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Last movie seen"
+                            android:text="@string/last_movies_seen"
                             android:layout_marginVertical="10dp"/>
 
                         <androidx.recyclerview.widget.RecyclerView

@@ -23,7 +23,7 @@
     <string name="edit">Modifica</string>
     <string name="follow">Segui</string>
     <string name="following">Segui già</string>
-    <string name="AllReviewsTitle">Tutte le review</string>
+    <string name="AllReviewsTitle">Tutte le recensioni</string>
 
     <string name="dayAgo">giorno fa</string>
     <string name="daysAgo">giorni fa</string>
@@ -36,7 +36,7 @@
 
 
     <string name="started_following">ha iniziato a seguire</string>
-    <string name="all_reviews">VEDI TUTTE LE REVIEW</string>
+    <string name="all_reviews">VEDI TUTTE LE RECENSIONI</string>
     <string name="worst_review">Recensione più negativa</string>
     <string name="best_review">Recensione più positiva</string>
     <string name="your_review">La tua recensione</string>
@@ -69,4 +69,7 @@
     <string name="Followed">Seguiti</string>
     <string name="share">Condividi</string>
     <string name="people">Persone</string>
+    <string name="movies_seen">Film visti</string>
+    <string name="movie_in_watchlist">Film in watchlist</string>
+    <string name="last_movies_seen">Ultimi film visti</string>
 </resources>

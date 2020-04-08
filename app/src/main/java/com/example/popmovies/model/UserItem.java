@@ -15,7 +15,7 @@ public class UserItem implements Parcelable {
     private int idUser;
 
     private String name, email, imageUrl = "", bio = "";
-    private int followerN, followedN;
+    private int followerN, followedN, seenN, inWatchListN;
     private byte[] image;
     private boolean following;
 
@@ -44,6 +44,8 @@ public class UserItem implements Parcelable {
         this.followerN = json.has(App.getContext().getString(R.string.followerNJsonKey)) ? json.getInt(App.getContext().getString(R.string.followerNJsonKey)) : 0;
         this.followedN = json.has(App.getContext().getString(R.string.followedNJsonKey)) ? json.getInt(App.getContext().getString(R.string.followedNJsonKey)) : 0;
         this.following = json.has(App.getContext().getString(R.string.followJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.followJsonKey)) : false;
+        this.seenN = json.has(App.getContext().getString(R.string.seenNJsonKey)) ? json.getInt(App.getContext().getString(R.string.seenNJsonKey)) : 0;
+        this.inWatchListN = json.has(App.getContext().getString(R.string.inWatchListNJsonKey)) ? json.getInt(App.getContext().getString(R.string.inWatchListNJsonKey)) : 0;
      }
 
     public UserItem(){}
@@ -161,5 +163,21 @@ public class UserItem implements Parcelable {
 
     public void setFollowing(boolean following) {
         this.following = following;
+    }
+
+    public int getSeenN() {
+        return seenN;
+    }
+
+    public void setSeenN(int seenN) {
+        this.seenN = seenN;
+    }
+
+    public int getInWatchListN() {
+        return inWatchListN;
+    }
+
+    public void setInWatchListN(int inWatchListN) {
+        this.inWatchListN = inWatchListN;
     }
 }

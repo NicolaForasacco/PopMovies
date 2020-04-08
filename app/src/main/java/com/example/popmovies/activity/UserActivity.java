@@ -136,6 +136,13 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         else
             findViewById(R.id.lastMoviesTitle).setVisibility(View.GONE);
 
+        findViewById(R.id.lastMoviesTitle).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+            showAllMoviesSeen();
+            }
+        });
+
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -202,6 +209,18 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
 
         followerNumberTxt.setText(String.valueOf(user.getFollowerN()));
         followedNumberTxt.setText(String.valueOf(user.getFollowedN()));
+
+        ((TextView)findViewById(R.id.movieN)).setText(String.valueOf(user.getSeenN()));
+        ((TextView)findViewById(R.id.watchlistN)).setText(String.valueOf(user.getInWatchListN()));
+
+        if(user.getSeenN() > 0)
+            findViewById(R.id.allMoviesLyt).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    showAllMoviesSeen();
+                }
+            });
+
 
         findViewById(R.id.followerLyt).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -285,6 +304,12 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
 
             getUserFromServer(userId);
         }
+    }
+
+    private void showAllMoviesSeen(){
+        Intent intent = new Intent(getContext(), AllMoviesActivity.class);
+        intent.putExtra(getString(R.string.user), user);
+        startActivity(intent);
     }
 
     private void shareUserString(){

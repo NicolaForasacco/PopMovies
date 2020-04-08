@@ -78,6 +78,11 @@ public class ServerManager {
         jsonRequest(url, success, error);
     }
 
+    public static void getAllSeenMovies(int id, Response.Listener<JSONObject> success, Response.ErrorListener error){
+        String url = BASE_URL + "/users/" + id + "/seen";
+        jsonRequest(url, success, error);
+    }
+
     public static void getFollowingList(int id, Response.Listener<JSONObject> success, Response.ErrorListener error){
         String url = BASE_URL + "/users/" + id + "/followedList";
         jsonRequest(url, success, error);
@@ -186,8 +191,8 @@ public class ServerManager {
 
     private static RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            //mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per getNextPageMoviesFromServer locali
-            mRequestQueue = Volley.newRequestQueue(App.getContext());
+            mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per getNextPageMoviesFromServer locali
+            //mRequestQueue = Volley.newRequestQueue(App.getContext());
         }
         return mRequestQueue;
     }

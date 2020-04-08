@@ -1,0 +1,142 @@
+package com.example.popmovies.activity;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.Toast;
+
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.example.popmovies.R;
+import com.example.popmovies.adapter.GridMovieAdapter;
+import com.example.popmovies.helper.PreferencesManager;
+import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.ServerManager;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+
+public class AllMoviesActivity extends AppCompatActivity {
+
+    private static int PAGE_LENGTH = 6;
+    private RecyclerView recyclerView;
+    private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+    private GridMovieAdapter moviesAdapter;
+    private UserItem user;
+    private JSONArray moviesIds;
+    private int currentStart = 0;
+    private boolean isLoading;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_all_movies);
+
+        user = getIntent().getParcelableExtra(getString(R.string.user));
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle(user.getName() + " " + getString(R.string.movies));
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+        PAGE_LENGTH = 2 * new PreferencesManager(getApplicationContext()).getGridDim();
+
+        recyclerView = findViewById(R.id.movies);
+        recyclerView.setLayoutManager(new GridLayoutManager(getApplicationContext(), new PreferencesManager(getApplicationContext()).getGridDim()));
+        moviesAdapter = new GridMovieAdapter(getApplicationContext(),movies);
+        recyclerView.setAdapter(moviesAdapter);
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+                if (((GridLayoutManager)recyclerView.getLayoutManager()).findLastVisibleItemPosition() + 1 == moviesAdapter.getItemCount() && !isLoading)
+                    getMovieInfo(currentStart);
+            }
+        });
+
+        getAllSeenMovies(user.getIdUser());
+    }
+
+    private void getAllSeenMovies(int userId){
+        ServerManager.getAllSeenMovies(userId, new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+
+                try {
+                    moviesIds = response.getJSONArray(getString(R.string.results));
+                    currentStart = 0;
+                    getMovieInfo(currentStart);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void getMovieInfo(int start){
+        isLoading = true;
+
+        Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+                    movies.add(new MovieItem(response));
+                    moviesAdapter.notifyDataSetChanged();
+                    isLoading = false;
+                } catch (JSONException e) {
+                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                }
+            }
+        };
+
+        Response.ErrorListener error = new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(AllMoviesActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+            }
+        };
+
+        try {
+
+            int end = (moviesIds.length() >= start + PAGE_LENGTH) ? start + PAGE_LENGTH : moviesIds.length();
+
+            for (int i = start; i < end; i++) {
+                String movieId = moviesIds.getJSONObject(i).getString(getString(R.string.movieIdJsonKey));
+                ServerManager.movies(movieId, success, error);
+            }
+
+            currentStart = end;
+
+        } catch (JSONException e) {
+            Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home:
+                super.onBackPressed();
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+}
