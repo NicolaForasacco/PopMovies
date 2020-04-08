@@ -31,7 +31,7 @@ public class Notification {
                 .setContentText(text)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setAutoCancel(true)
-                .setContentIntent(notificationIntent(0, intent));
+                .setContentIntent(notificationIntent(PendingIntent.FLAG_CANCEL_CURRENT, intent));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
             builder.setColor(App.getContext().getColor(R.color.colorPrimary));

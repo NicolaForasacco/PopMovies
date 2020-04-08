@@ -1,10 +1,13 @@
 package com.example.popmovies.utils;
 
 import android.content.Intent;
+import android.nfc.Tag;
+import android.util.JsonReader;
 import android.util.Log;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.example.popmovies.R;
 import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
@@ -20,6 +23,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import androidx.annotation.NonNull;
+
+import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
     private static final String TAG = "FIREBASE";
@@ -85,10 +90,18 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         if (remoteMessage.getData().size() > 0) {
             Log.d(TAG, "Message data payload: " + remoteMessage.getData());
 
-            String title = remoteMessage.getData().get("title");
-            String content = remoteMessage.getData().get("content");
-            Intent intent = new Intent(App.getContext(), UserActivity.class);
-            new Notification().send("FollowNotificatoin", "Notification for when someone follows you", title, content, content.hashCode(), intent);
+            final String title = remoteMessage.getData().get("title");
+            final String content = remoteMessage.getData().get("content");
+            String json = remoteMessage.getData().get("user");
+
+            try {
+                UserItem user = new UserItem(new JSONObject(json));
+                Intent intent = new Intent(App.getContext(), UserActivity.class);
+                intent.putExtra(App.getContext().getString(R.string.user), user);
+                new Notification().send("FollowNotificatoin", "Notification for when someone follows you", title, content, content.hashCode(), intent);
+            } catch (JSONException e) {
+                Log.e(TAG, "Error while reading json for user notification");
+            }
 
             if (/* Check if data needs to be processed by long running job */ true) {
                 // For long-running tasks (10 seconds or more) use WorkManager.
