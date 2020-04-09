@@ -16,6 +16,7 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
+import com.example.popmovies.fragment.MovieOptionFragment;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
@@ -28,7 +29,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-public class AllMoviesActivity extends AppCompatActivity {
+public class AllMoviesActivity extends AppCompatActivity implements GridMovieAdapter.ItemClickListener {
 
     private static int PAGE_LENGTH = 6;
     private RecyclerView recyclerView;
@@ -56,6 +57,7 @@ public class AllMoviesActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.movies);
         recyclerView.setLayoutManager(new GridLayoutManager(getApplicationContext(), new PreferencesManager(getApplicationContext()).getGridDim()));
         moviesAdapter = new GridMovieAdapter(getApplicationContext(),movies);
+        moviesAdapter.setClickListener(this);
         recyclerView.setAdapter(moviesAdapter);
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
@@ -66,6 +68,8 @@ public class AllMoviesActivity extends AppCompatActivity {
                     getMovieInfo(currentStart);
             }
         });
+
+
 
         getAllSeenMovies(user.getIdUser());
     }
@@ -138,5 +142,16 @@ public class AllMoviesActivity extends AppCompatActivity {
                 return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public void onItemClick(View view, int position) {
+        App.openMovieActivity(moviesAdapter.getItem(position));
+    }
+
+    @Override
+    public void onItemLongClick(View view, int position) {
+        MovieOptionFragment movieOptionFragment = new MovieOptionFragment(moviesAdapter.getItem(position), getApplicationContext());
+        movieOptionFragment.show(getSupportFragmentManager(),movieOptionFragment.getTag());
     }
 }
