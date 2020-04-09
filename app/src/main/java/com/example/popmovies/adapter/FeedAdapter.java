@@ -2,6 +2,7 @@ package com.example.popmovies.adapter;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,7 +22,6 @@ import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.ResourceManager;
 import com.example.popmovies.utils.ServerManager;
 
-import java.text.BreakIterator;
 import java.util.ArrayList;
 
 public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -127,22 +127,46 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             final ReviewItem review = (ReviewItem) item;
 
-            userTxt.setText(review.getUser().getName());
-            movieTitleTxt.setText(review.getMovie().getTitle());
-            reviewTxt.setText(review.getReview().equals("") ? review.getMovie().getPlot() : review.getReview());
-            dateTxt.setText(review.getDateStringFromNow());
-
-            ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
-            ServerManager.getImage(review.getMovie().getPosterUrl(), posterImg, R.drawable.poster_placeholder);
-
-            popScoreImg.setImageDrawable(ResourceManager.getPopScoreImage(review.getPopScore()));
-
             View.OnClickListener movieClick = new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     App.openMovieActivity(((ReviewItem) item).getMovie());
                 }
             };
+
+            userTxt.setText(review.getUser().getName());
+            movieTitleTxt.setText(review.getMovie().getTitle());
+
+            dateTxt.setText(review.getDateStringFromNow());
+
+            if(review.getReview().equals("") || review.getPopScore() == ReviewItem.PopScore.NONE){
+                reviewTxt.setText(review.getMovie().getPlot());
+                reviewTxt.setOnClickListener(movieClick);
+            }else{
+                reviewTxt.setText(review.getReview());
+                reviewTxt.setOnClickListener(new View.OnClickListener() {
+                    boolean fullShowed = false;
+                    @Override
+                    public void onClick(View view) {
+
+                        if(!fullShowed) {
+                            reviewTxt.setMaxLines(Integer.MAX_VALUE);
+                            reviewTxt.setEllipsize(null);
+                        }else {
+
+                            reviewTxt.setMaxLines(context.getResources().getInteger(R.integer.maxTextLinesBig));
+                            reviewTxt.setEllipsize(TextUtils.TruncateAt.END);
+                        }
+
+                        fullShowed = !fullShowed;
+                    }
+                });
+            }
+
+            ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
+            ServerManager.getImage(review.getMovie().getPosterUrl(), posterImg, R.drawable.poster_placeholder);
+
+            popScoreImg.setImageDrawable(ResourceManager.getPopScoreImage(review.getPopScore()));
 
             movieTitleTxt.setOnClickListener(movieClick);
             posterImg.setOnClickListener(movieClick);
@@ -218,7 +242,6 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             };
 
             movieTitleTxt.setOnClickListener(movieClick);
-            plotTxt.setOnClickListener(movieClick);
             posterImg.setOnClickListener(movieClick);
 
             View.OnClickListener userClick = new View.OnClickListener() {
@@ -230,6 +253,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             userTxt.setOnClickListener(userClick);
             userImg.setOnClickListener(userClick);
+            plotTxt.setOnClickListener(movieClick);
         }
     }
 

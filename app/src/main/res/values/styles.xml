@@ -29,17 +29,31 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="reviewStyle">
+    <style name="reviewStyleBig">
         <item name="android:textSize">15dp</item>
+        <item name="android:maxLines">@integer/maxTextLinesBig</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+    </style>
+
+    <style name="reviewStyleSmall">
+        <item name="android:textSize">15dp</item>
+        <item name="android:maxLines">@integer/maxTextLinesSmall</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
     </style>
 
     <style name="moviePlotSmallStyle">
         <item name="android:textSize">15dp</item>
+        <item name="android:maxLines">@integer/maxTextLinesBig</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
     </style>
 
     <style name="movieTitleSmallStyle">
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">20dp</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
     </style>
 
     <style name="movieTitleBigStyle">

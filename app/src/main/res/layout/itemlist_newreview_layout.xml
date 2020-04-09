@@ -90,7 +90,7 @@
                     android:id="@+id/review"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/reviewStyle"
+                    style="@style/reviewStyleBig"
                     android:text="Review review review review review review review review review review review "/>
 
             </LinearLayout>

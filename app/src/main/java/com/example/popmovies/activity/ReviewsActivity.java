@@ -94,7 +94,9 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
 
                 items.add(reviewItem);
             }
-        }catch(JSONException e){}
+        }catch(JSONException e){
+            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
+        }
 
         return  items;
     }

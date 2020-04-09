@@ -469,7 +469,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginLeft="10dp"
                                     android:text="@string/LoremIpsum"
-                                    style="@style/reviewStyle" />
+                                    style="@style/reviewStyleSmall" />
 
                         </LinearLayout>
 
@@ -537,8 +537,8 @@
                                 android:id="@+id/reviewBest"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                style="@style/reviewStyle"
                                 android:layout_marginVertical="5dp"
+                                style="@style/reviewStyleSmall"
                                 android:text="@string/LoremIpsum"/>
 
                             <LinearLayout
@@ -629,7 +629,7 @@
                                 android:id="@+id/reviewWorst"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                style="@style/reviewStyle"
+                                style="@style/reviewStyleSmall"
                                 android:text="@string/LoremIpsum"
                                 android:layout_marginVertical="5dp"/>
 

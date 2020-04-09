@@ -46,8 +46,8 @@ public class MovieItem implements Parcelable {
     public MovieItem(String s, String test1, String posterUrl, String director1, Object plot){}
 
     public MovieItem(JSONObject json) throws JSONException {
-        this.id = json.getString(App.getContext().getString(R.string.movieIdJsonKey));
-        this.title = json.getString(App.getContext().getString(R.string.titleJsonKey));
+        this.id = json.has(App.getContext().getString(R.string.movieIdJsonKey)) ? json.getString(App.getContext().getString(R.string.movieIdJsonKey)) : "";
+        this.title = json.has(App.getContext().getString(R.string.titleJsonKey)) ? json.getString(App.getContext().getString(R.string.titleJsonKey)) : "";
         this.director = json.has(App.getContext().getString(R.string.directorJsonKey)) ? json.getString(App.getContext().getString(R.string.directorJsonKey)) : "";
         this.year = json.has(App.getContext().getString(R.string.yearJsonKey)) ? Integer.parseInt(json.getString(App.getContext().getString(R.string.yearJsonKey))) : 0;
         this.runtime = json.has(App.getContext().getString(R.string.runtimeJsonKey))? Integer.parseInt(json.getString(App.getContext().getString(R.string.runtimeJsonKey))) : 0;

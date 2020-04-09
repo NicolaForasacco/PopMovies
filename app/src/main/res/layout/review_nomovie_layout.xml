@@ -47,7 +47,7 @@
         android:id="@+id/reviewTxt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        style="@style/reviewStyle"
+        style="@style/reviewStyleSmall"
         android:text="@string/LoremIpsum"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp"/>

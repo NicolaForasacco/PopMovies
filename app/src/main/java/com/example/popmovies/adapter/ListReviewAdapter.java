@@ -2,6 +2,7 @@ package com.example.popmovies.adapter;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -67,6 +68,24 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
 
             userTxt.setText(review.getUser().getName());
             reviewTxt.setText(review.getReview());
+
+            reviewTxt.setOnClickListener(new View.OnClickListener() {
+                boolean fullShowed = false;
+                @Override
+                public void onClick(View view) {
+
+                    if(!fullShowed) {
+                        reviewTxt.setMaxLines(Integer.MAX_VALUE);
+                        reviewTxt.setEllipsize(null);
+                    }else {
+
+                        reviewTxt.setMaxLines(context.getResources().getInteger(R.integer.maxTextLinesSmall));
+                        reviewTxt.setEllipsize(TextUtils.TruncateAt.END);
+                    }
+
+                    fullShowed = !fullShowed;
+                }
+            });
 
             ServerManager.getImage(review.getUser().getImageUrl(), userImg, R.drawable.avatar_placeholder);
 

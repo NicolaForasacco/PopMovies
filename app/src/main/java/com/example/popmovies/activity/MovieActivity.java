@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
@@ -328,7 +329,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 findViewById(R.id.allReviewBtn).setVisibility(View.GONE);
 
         }catch (JSONException e){
-            Log.e("Error", e.getMessage());
+            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
         }
 
         return;
@@ -403,7 +404,27 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             ((TextView)bestReviewLyt.findViewById(R.id.userNameBest)).setText(bestReview.getUser().getName());
             ((TextView)bestReviewLyt.findViewById(R.id.userNameBest)).setOnClickListener(userClick);
 
-            ((TextView)bestReviewLyt.findViewById(R.id.reviewBest)).setText(bestReview.getReview());
+            final TextView reviewTxt = (TextView)bestReviewLyt.findViewById(R.id.reviewBest);
+
+            reviewTxt.setText(bestReview.getReview());
+            reviewTxt.setOnClickListener(new View.OnClickListener() {
+                boolean fullShowed = false;
+                @Override
+                public void onClick(View view) {
+
+                    if(!fullShowed) {
+                        reviewTxt.setMaxLines(Integer.MAX_VALUE);
+                        reviewTxt.setEllipsize(null);
+                    }else {
+
+                        reviewTxt.setMaxLines(getResources().getInteger(R.integer.maxTextLinesSmall));
+                        reviewTxt.setEllipsize(TextUtils.TruncateAt.END);
+                    }
+
+                    fullShowed = !fullShowed;
+                }
+            });
+
             ((ImageView)bestReviewLyt.findViewById(R.id.popScoreBest)).setImageDrawable(ResourceManager.getPopScoreImage(bestReview.getPopScore()));
 
             bestReviewLyt.findViewById(R.id.bestLikesLyt).setOnClickListener(new View.OnClickListener() {
@@ -461,7 +482,27 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             ((TextView)worstReviewLyt.findViewById(R.id.userNameWorst)).setText(worstReview.getUser().getName());
             ((TextView)worstReviewLyt.findViewById(R.id.userNameWorst)).setOnClickListener(userClick);
 
-            ((TextView)worstReviewLyt.findViewById(R.id.reviewWorst)).setText(worstReview.getReview());
+            final TextView reviewTxt = (TextView)worstReviewLyt.findViewById(R.id.reviewWorst);
+
+            reviewTxt.setText(worstReview.getReview());
+            reviewTxt.setOnClickListener(new View.OnClickListener() {
+                boolean fullShowed = false;
+                @Override
+                public void onClick(View view) {
+
+                    if(!fullShowed) {
+                        reviewTxt.setMaxLines(Integer.MAX_VALUE);
+                        reviewTxt.setEllipsize(null);
+                    }else {
+
+                        reviewTxt.setMaxLines(getResources().getInteger(R.integer.maxTextLinesSmall));
+                        reviewTxt.setEllipsize(TextUtils.TruncateAt.END);
+                    }
+
+                    fullShowed = !fullShowed;
+                }
+            });
+
             ((ImageView)worstReviewLyt.findViewById(R.id.popScoreWorst)).setImageDrawable(ResourceManager.getPopScoreImage(worstReview.getPopScore()));
 
             worstReviewLyt.findViewById(R.id.worstLikesLyt).setOnClickListener(new View.OnClickListener() {
