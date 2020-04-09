@@ -42,8 +42,8 @@ import androidx.core.content.ContextCompat;
 public class LocationNotificationManager extends BroadcastReceiver implements Response.Listener<JSONArray>, Response.ErrorListener {
 
     private static final int DEFAULT_RADIUS_IN_METERS = 100;
-    private static final int DEFAULT_DWELL_TIME_IN_MINUTES = 60;
-    private static final String TAG = "LocationNotification";
+    private static final int DEFAULT_DWELL_TIME_IN_MINUTES = 1; // 60;
+    private static final String TAG = "Location Notification";
     private static final String NOTIFICATION_ID = "CinemaNotification";
     private static final PreferencesManager pref = new PreferencesManager(App.getContext());
 
@@ -119,39 +119,11 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
         }
     }
 
-    private PendingIntent notificationIntent(int flags) {
-        Intent notificationIntent = new Intent(App.getContext(), MainActivity.class); // TODO magari un'altra activity(?)
-        notificationIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP); // Così non dovrebbe creare una nuova activity se c'è già
-        return PendingIntent.getActivity(App.getContext(), 0, notificationIntent, flags);
-    }
-
-    // Manda una notifica standard per ogni cinema
     private void sendNotification() {
-        CharSequence name = App.getContext().getString(R.string.app_name);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            String description = "On location reminder";
-            int importance = NotificationManager.IMPORTANCE_DEFAULT;
-            NotificationChannel channel = new NotificationChannel((String) name, name, importance);
-            channel.setDescription(description);
-
-            NotificationManager manager = App.getContext().getSystemService(NotificationManager.class);
-            manager.createNotificationChannel(channel);
-        }
-
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(App.getContext(), (String) name)
-                .setSmallIcon(R.drawable.ic_notification_icon)
-                .setContentTitle("Have you been to the cinema recently?")
-                .setContentText("If you saw something interesting maybe you would like to share your thoughts about it")
-                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                .setAutoCancel(true)
-                .setContentIntent(notificationIntent(0));
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
-            builder.setColor(App.getContext().getColor(R.color.colorPrimary));
-
-        NotificationManagerCompat manager = NotificationManagerCompat.from(App.getContext());
-        manager.notify(NOTIFICATION_ID.hashCode(), builder.build());
+        Notification notification = new Notification(App.getContext().getString(R.string.locationNotificationHead), App.getContext().getString(R.string.locationNotificationContent));
+        notification.setChannel(App.getContext().getString(R.string.locationNotificationTitle), App.getContext().getString(R.string.locationNotificationChannelDescription));
+        notification.setId(NOTIFICATION_ID.hashCode());
+        notification.send();
     }
 
     // Handler per la risposta dal server con la lista dei cinema vicini

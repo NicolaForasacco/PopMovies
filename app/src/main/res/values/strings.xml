@@ -181,6 +181,9 @@
     <string name="like_notification_content">liked your review</string>
     <string name="like_channel_name">Like Notification</string>
     <string name="like_channel_description">Notifications for you liked reviews</string>
+    <string name="locationNotificationChannelDescription">On location reminder</string>
+    <string name="locationNotificationHead">Have you been to the cinema recently?</string>
+    <string name="locationNotificationContent">If you saw something interesting maybe you would like to share your thoughts about it</string>
 
     <string name="share">Share</string>
     <string name="seenNJsonKey">seenN</string>
