@@ -14,30 +14,64 @@ import androidx.core.app.NotificationManagerCompat;
 
 // TODO modificare questa "api"
 public class Notification {
-    public void send(CharSequence channelName, String channelDescription, String title, String text, int id, Intent intent) {
+    private String mChannelName;
+    private String mChannelDescription;
+    private String mTitle;
+    private String mContent;
+    private int mId;
+    private Intent mIntent;
+
+    public Notification(String title, String content) {
+        mChannelName = "Popmovies";
+        mChannelDescription = "Popmovies' notification";
+        mTitle = title;
+        mContent = content;
+        mId = mContent.hashCode();
+        mIntent = new Intent(App.getContext(), MainActivity.class);
+    }
+
+    public void setChannel(String name, String description) {
+        mChannelName = name;
+        mChannelDescription = description;
+    }
+
+    public void setContent(String title, String text) {
+        mTitle = title;
+        mContent = text;
+    }
+
+    public void setIntent(Intent intent) {
+        mIntent = intent;
+    }
+
+    public void setId(int id) {
+        mId = id;
+    }
+
+    public void send() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            String description = channelDescription;
+            String description = mChannelDescription;
             int importance = NotificationManager.IMPORTANCE_DEFAULT;
-            NotificationChannel channel = new NotificationChannel((String) channelName, channelName, importance);
+            NotificationChannel channel = new NotificationChannel(mChannelName, mChannelName, importance);
             channel.setDescription(description);
 
             NotificationManager manager = App.getContext().getSystemService(NotificationManager.class);
             manager.createNotificationChannel(channel);
         }
 
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(App.getContext(), (String) channelName)
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(App.getContext(), mChannelName)
                 .setSmallIcon(R.drawable.ic_notification_icon)
-                .setContentTitle(title)
-                .setContentText(text)
+                .setContentTitle(mTitle)
+                .setContentText(mContent)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setAutoCancel(true)
-                .setContentIntent(notificationIntent(PendingIntent.FLAG_CANCEL_CURRENT, intent));
+                .setContentIntent(notificationIntent(PendingIntent.FLAG_CANCEL_CURRENT, mIntent));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
             builder.setColor(App.getContext().getColor(R.color.colorPrimary));
 
         NotificationManagerCompat manager = NotificationManagerCompat.from(App.getContext());
-        manager.notify(id, builder.build());
+        manager.notify(mId, builder.build());
     }
 
     private PendingIntent notificationIntent(int flags, Intent notificationIntent) {

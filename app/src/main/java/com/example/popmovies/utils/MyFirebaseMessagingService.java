@@ -89,19 +89,36 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         // Check if message contains a data payload.
         if (remoteMessage.getData().size() > 0) {
             Log.d(TAG, "Message data payload: " + remoteMessage.getData());
-
-            final String title = remoteMessage.getData().get("title");
-            final String content = remoteMessage.getData().get("content");
-            String json = remoteMessage.getData().get("user");
-
             try {
+                String json = remoteMessage.getData().get("user");
                 UserItem user = new UserItem(new JSONObject(json));
+
                 Intent intent = new Intent(App.getContext(), UserActivity.class);
                 intent.putExtra(App.getContext().getString(R.string.user), user);
-                new Notification().send("FollowNotificatoin", "Notification for when someone follows you", title, content, content.hashCode(), intent);
+
+                String type = remoteMessage.getData().get("type");
+                String title, content, channelName, channelDescription;
+                if (type.equals("follow")) {
+                    title = App.getContext().getString(R.string.follow_notification_title);
+                    content = App.getContext().getString(R.string.follow_notification_content);
+                    channelName = App.getContext().getString(R.string.follow_channel_name);
+                    channelDescription = App.getContext().getString(R.string.follow_channel_description);
+                } else {
+                    title = App.getContext().getString(R.string.like_notification_title);
+                    content = App.getContext().getString(R.string.like_notification_content);
+                    channelName = App.getContext().getString(R.string.like_channel_name);
+                    channelDescription = App.getContext().getString(R.string.like_channel_description);
+                }
+
+                Notification notification = new Notification(title, user.getName() + " " + content);
+                notification.setChannel(channelName, channelDescription);
+                notification.setIntent(intent);
+                notification.send();
             } catch (JSONException e) {
                 Log.e(TAG, "Error while reading json for user notification");
             }
+
+
 
             if (/* Check if data needs to be processed by long running job */ true) {
                 // For long-running tasks (10 seconds or more) use WorkManager.

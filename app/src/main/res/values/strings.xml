@@ -172,6 +172,16 @@
     <string name="googleLink">https://www.google.com/search?q=</string>
     <string name="rottenTomatoesLink">https://www.rottentomatoes.com/search?search=</string>
 
+    <string name="firebaseJsonKey">firebase</string>
+    <string name="follow_channel_name">Follow Notification</string>
+    <string name="follow_channel_description">Notification for when someone follows you</string>
+    <string name="follow_notification_title">You have a new follower!</string>
+    <string name="follow_notification_content">started following you</string>
+    <string name="like_notification_title">Your review got a like</string>
+    <string name="like_notification_content">liked your review</string>
+    <string name="like_channel_name">Like Notification</string>
+    <string name="like_channel_description">Notifications for you liked reviews</string>
+
     <string name="share">Share</string>
     <string name="seenNJsonKey">seenN</string>
     <string name="inWatchListNJsonKey">inWatchlistN</string>
