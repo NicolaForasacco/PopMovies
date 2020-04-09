@@ -23,6 +23,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Activi
     private PreferencesManager pref;
     private PreferenceManager preferenceManager;
     private SwitchPreference location;
+    private SwitchPreference follow;
+    private SwitchPreference like;
     private SwitchPreference skip;
     private ListPreference gridDim;
 
@@ -42,6 +44,12 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Activi
             }
         });
         location.setChecked(pref.wantsLocationNotifications() && PermissionController.isFineLocationPermissionGranted());
+
+        follow = findPreference(getString(R.string.follow_notification_setting_key));
+        follow.setChecked(pref.canNotifyFollow());
+
+        like = findPreference(getString(R.string.like_notification_setting_key));
+        like.setChecked(pref.canNotifyLike());
 
         skip = findPreference(getString(R.string.skipReviewKey));
         skip.setChecked(pref.skipReview());

@@ -42,7 +42,7 @@ import androidx.core.content.ContextCompat;
 public class LocationNotificationManager extends BroadcastReceiver implements Response.Listener<JSONArray>, Response.ErrorListener {
 
     private static final int DEFAULT_RADIUS_IN_METERS = 100;
-    private static final int DEFAULT_DWELL_TIME_IN_MINUTES = 1; // 60;
+    private static final int DEFAULT_DWELL_TIME_IN_MINUTES = 60;
     private static final String TAG = "Location Notification";
     private static final String NOTIFICATION_ID = "CinemaNotification";
     private static final PreferencesManager pref = new PreferencesManager(App.getContext());

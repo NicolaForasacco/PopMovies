@@ -83,6 +83,7 @@ public class PreferencesManager extends PreferenceDataStore {
         return sharedPref.getBoolean(key, defValue);
     }
 
+    @Override
     public void putBoolean(String key, boolean value) {
         editor.putBoolean(key, value);
         editor.commit();
@@ -115,4 +116,11 @@ public class PreferencesManager extends PreferenceDataStore {
         return Integer.parseInt(sharedPref.getString(context.getResources().getString(R.string.gridDim),"3"));
     }
 
+    public boolean canNotifyFollow() {
+        return sharedPref.getBoolean(context.getResources().getString(R.string.follow_notification_setting_key), true);
+    }
+
+    public boolean canNotifyLike() {
+        return sharedPref.getBoolean(context.getResources().getString(R.string.like_notification_setting_key), true);
+    }
 }

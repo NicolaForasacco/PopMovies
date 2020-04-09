@@ -27,7 +27,16 @@ import androidx.annotation.NonNull;
 import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
+
+    private SQLiteHandler db;
+    private PreferencesManager pref;
+
     private static final String TAG = "FIREBASE";
+
+    public MyFirebaseMessagingService() {
+        db = new SQLiteHandler(App.getContext());
+        pref = new PreferencesManager(App.getContext());
+    }
 
     @Override
     public void onNewToken(String token) {
@@ -36,29 +45,28 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     }
 
     private void sendRegistrationToServer(String token) {
-        SQLiteHandler db = new SQLiteHandler(App.getContext());
-        PreferencesManager pref = new PreferencesManager(App.getContext());
         UserItem user = db.getUserDetails(pref.loggedUser());
-        user.setFirebaseToken(token);
+        if (user != null) {
+            user.setFirebaseToken(token);
 
+            Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
+                @Override
+                public void onResponse(JSONObject response) {
+                    Log.d(TAG, "Token sent to server");
+                }
+            };
+            Response.ErrorListener error = new Response.ErrorListener() {
+                @Override
+                public void onErrorResponse(VolleyError error) {
+                    Log.d(TAG, "Error while sending token to server");
+                }
+            };
 
-        Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
-            @Override
-            public void onResponse(JSONObject response) {
-                Log.d(TAG, "Token sent to server");
+            try {
+                ServerManager.updateUser(user, success, error);
+            } catch (JSONException e) {
+                Log.d(TAG, "Error while converting user to json");
             }
-        };
-        Response.ErrorListener error = new Response.ErrorListener() {
-            @Override
-            public void onErrorResponse(VolleyError error) {
-                Log.d(TAG, "Error while sending token to server");
-            }
-        };
-
-        try {
-            ServerManager.updateUser(user, success, error);
-        } catch (JSONException e) {
-            Log.d(TAG, "Error while converting user to json");
         }
     }
 
@@ -81,61 +89,44 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
-
-        // TODO(developer): Handle FCM messages here.
-        // Not getting messages here? See why this may be: https://goo.gl/39bRNJ
         Log.d(TAG, "From: " + remoteMessage.getFrom());
 
-        // Check if message contains a data payload.
         if (remoteMessage.getData().size() > 0) {
             Log.d(TAG, "Message data payload: " + remoteMessage.getData());
-            try {
-                String json = remoteMessage.getData().get("user");
-                UserItem user = new UserItem(new JSONObject(json));
+            String type = remoteMessage.getData().get("type");
 
-                Intent intent = new Intent(App.getContext(), UserActivity.class);
-                intent.putExtra(App.getContext().getString(R.string.user), user);
+            if (type.equals("follow") && pref.canNotifyFollow() || type.equals("like") && pref.canNotifyLike())
+                try {
+                    String json = remoteMessage.getData().get("user");
+                    UserItem user = new UserItem(new JSONObject(json));
 
-                String type = remoteMessage.getData().get("type");
-                String title, content, channelName, channelDescription;
-                if (type.equals("follow")) {
-                    title = App.getContext().getString(R.string.follow_notification_title);
-                    content = App.getContext().getString(R.string.follow_notification_content);
-                    channelName = App.getContext().getString(R.string.follow_channel_name);
-                    channelDescription = App.getContext().getString(R.string.follow_channel_description);
-                } else {
-                    title = App.getContext().getString(R.string.like_notification_title);
-                    content = App.getContext().getString(R.string.like_notification_content);
-                    channelName = App.getContext().getString(R.string.like_channel_name);
-                    channelDescription = App.getContext().getString(R.string.like_channel_description);
+                    Intent intent = new Intent(App.getContext(), UserActivity.class);
+                    intent.putExtra(App.getContext().getString(R.string.user), user);
+
+                    String title, content, channelName, channelDescription;
+                    if (type.equals("follow")) {
+                        title = App.getContext().getString(R.string.follow_notification_title);
+                        content = App.getContext().getString(R.string.follow_notification_content);
+                        channelName = App.getContext().getString(R.string.follow_channel_name);
+                        channelDescription = App.getContext().getString(R.string.follow_channel_description);
+                    } else {
+                        title = App.getContext().getString(R.string.like_notification_title);
+                        content = App.getContext().getString(R.string.like_notification_content);
+                        channelName = App.getContext().getString(R.string.like_channel_name);
+                        channelDescription = App.getContext().getString(R.string.like_channel_description);
+                    }
+
+                    Notification notification = new Notification(title, user.getName() + " " + content);
+                    notification.setChannel(channelName, channelDescription);
+                    notification.setIntent(intent);
+                    notification.send();
+                } catch (JSONException e) {
+                    Log.e(TAG, "Error while reading json for user notification");
                 }
-
-                Notification notification = new Notification(title, user.getName() + " " + content);
-                notification.setChannel(channelName, channelDescription);
-                notification.setIntent(intent);
-                notification.send();
-            } catch (JSONException e) {
-                Log.e(TAG, "Error while reading json for user notification");
-            }
-
-
-
-            if (/* Check if data needs to be processed by long running job */ true) {
-                // For long-running tasks (10 seconds or more) use WorkManager.
-                // scheduleJob();
-            } else {
-                // Handle message within 10 seconds
-                // handleNow();
-            }
-
         }
 
-        // Check if message contains a notification payload.
         if (remoteMessage.getNotification() != null) {
             Log.d(TAG, "Message Notification Body: " + remoteMessage.getNotification().getBody());
         }
-
-        // Also if you intend on generating your own notifications as a result of a received FCM
-        // message, here is where that should be initiated. See sendNotification method below.
     }
 }

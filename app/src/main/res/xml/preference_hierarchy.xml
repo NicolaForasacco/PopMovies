@@ -10,6 +10,18 @@
             android:key="@string/wantLocationNotificationsKey"
             android:summary="@string/locationNotificationSummary"
             android:title="@string/locationNotificationTitle" />
+        <SwitchPreference
+            android:defaultValue="true"
+            android:icon="@drawable/ic_person_add_black_24dp"
+            android:key="@string/follow_notification_setting_key"
+            android:summary="@string/follow_notification_setting_summary"
+            android:title="@string/follow_notification_setting_title" />
+        <SwitchPreference
+            android:defaultValue="true"
+            android:icon="@drawable/ic_thumb_up_gray_24dp"
+            android:key="@string/like_notification_setting_key"
+            android:summary="@string/like_notification_setting_summary"
+            android:title="@string/like_notification_setting_title" />
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/InteractionsSettingCategoryTitle">
 

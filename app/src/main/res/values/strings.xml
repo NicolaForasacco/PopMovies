@@ -184,6 +184,12 @@
     <string name="locationNotificationChannelDescription">On location reminder</string>
     <string name="locationNotificationHead">Have you been to the cinema recently?</string>
     <string name="locationNotificationContent">If you saw something interesting maybe you would like to share your thoughts about it</string>
+    <string name="follow_notification_setting_title">Follow</string>
+    <string name="follow_notification_setting_key">follownotificationkey</string>
+    <string name="follow_notification_setting_summary">Notification when someone follows you</string>
+    <string name="like_notification_setting_title">Like</string>
+    <string name="like_notification_setting_key">likenotificationkey</string>
+    <string name="like_notification_setting_summary">Notification when someone like your review</string>
 
     <string name="share">Share</string>
     <string name="seenNJsonKey">seenN</string>
