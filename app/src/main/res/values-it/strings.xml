@@ -72,4 +72,5 @@
     <string name="movies_seen">Film visti</string>
     <string name="movie_in_watchlist">Film in watchlist</string>
     <string name="last_movies_seen">Ultimi film visti</string>
+    <string name="my_movies">I miei film</string>
 </resources>

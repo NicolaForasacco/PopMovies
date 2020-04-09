@@ -34,6 +34,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import static com.example.popmovies.utils.App.getContext;
+
 public class MainActivity extends AppCompatActivity {
 
     private PreferencesManager pref;
@@ -83,19 +85,25 @@ public class MainActivity extends AppCompatActivity {
 
     private void setUpDrawer(Toolbar toolbar){
 
-        DrawerLayout drawer = findViewById(R.id.drawer_layout);
+        final DrawerLayout drawer = findViewById(R.id.drawer_layout);
+
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         drawer.addDrawerListener(toggle);
         toggle.syncState();
 
-        NavigationView navigationView = findViewById(R.id.nav_view);
+        final NavigationView navigationView = findViewById(R.id.nav_view);
 
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 switch (id) {
+                    case R.id.nav_home:
+
+                        drawer.closeDrawers();
+                        break;
                     case R.id.profile:
+                        drawer.closeDrawers();
                         App.openUserActivity(user);
                         break;
                     case R.id.nav_logout:
@@ -108,14 +116,18 @@ public class MainActivity extends AppCompatActivity {
                         });
                         break;
                     case R.id.nav_settings:
+                        drawer.closeDrawers();
                         startActivity(new Intent(getApplicationContext(), SettingsActivity.class));
                         break;
-                    case R.id.nav_share:
-                        Toast.makeText(MainActivity.this, "share", Toast.LENGTH_SHORT).show();
-                        break;
+                    case R.id.myMovies:
+                        drawer.closeDrawers();
+                        Intent intent = new Intent(getContext(), AllMoviesActivity.class);
+                        intent.putExtra(getString(R.string.user), user);
+                        startActivity(intent);
                     default:
                         return true;
                 }
+
                 return true;
 
             }

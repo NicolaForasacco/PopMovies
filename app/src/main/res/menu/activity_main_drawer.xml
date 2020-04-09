@@ -3,7 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:showIn="navigation_view">
 
-    <group android:checkableBehavior="single">
+    <group
+        android:id="@+id/menu_top"
+        android:checkableBehavior="single">
         <item
             android:id="@+id/nav_home"
             android:icon="@drawable/ic_home_black_24dp"
@@ -15,22 +17,25 @@
             android:title="@string/menu_profile" />
 
         <item
-            android:id="@+id/nav_logout"
-            android:icon="@drawable/ic_input_black_24dp"
-            android:title="@string/menu_logout" />
-        <item
-            android:id="@+id/nav_settings"
-            android:icon="@drawable/ic_menu_manage"
-            android:title="@string/action_settings" />
+            android:id="@+id/myMovies"
+            android:icon="@drawable/ic_seen_colored_24dp"
+            android:title="@string/my_movies"/>
+
     </group>
 
-    <item android:title="Communicate">
-        <menu>
+    <group
+        android:id="@+id/menu_bottom"
+        android:checkableBehavior="none">
+
             <item
-                android:id="@+id/nav_share"
-                android:icon="@drawable/ic_menu_share"
-                android:title="@string/menu_share" />
-        </menu>
-    </item>
+                android:id="@+id/nav_settings"
+                android:icon="@drawable/ic_menu_manage"
+                android:title="@string/action_settings" />
+
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@drawable/ic_input_black_24dp"
+                android:title="@string/menu_logout" />
+    </group>
 
 </menu>

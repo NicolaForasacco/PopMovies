@@ -178,5 +178,6 @@
     <string name="movies_seen">Movies seen</string>
     <string name="movie_in_watchlist">Movie in watchlist</string>
     <string name="last_movies_seen">Last movies seen</string>
+    <string name="my_movies">My movies</string>
 
 </resources>
