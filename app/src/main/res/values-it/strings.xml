@@ -73,4 +73,19 @@
     <string name="movie_in_watchlist">Film in watchlist</string>
     <string name="last_movies_seen">Ultimi film visti</string>
     <string name="my_movies">I miei film</string>
+    <string name="follow_channel_description">Notifiche per quando qualcuno inizia a seguirti</string>
+    <string name="follow_channel_name">Notifiche Follow</string>
+    <string name="follow_notification_content">ha iniziato a seguirti</string>
+    <string name="follow_notification_setting_title">Seguaci</string>
+    <string name="follow_notification_title">Hai un nuovo seguace</string>
+    <string name="follow_notification_setting_summary">Notifiche per quando qualcuno inizia a seguirti</string>
+    <string name="like_channel_description">Notifiche per i like alle recensioni</string>
+    <string name="like_channel_name">Notifiche Like</string>
+    <string name="like_notification_content">ha messo mi piace alla tua recensione</string>
+    <string name="like_notification_setting_summary">Notifiche per i like alle recensioni</string>
+    <string name="like_notification_setting_title">Mi Piace</string>
+    <string name="like_notification_title">A qualcuno piace una tua recensione</string>
+    <string name="locationNotificationHead">Sei stato al cinema recentemente?</string>
+    <string name="locationNotificationContent">Se hai visto qualcosa che ti ha interessato potresti condividere cosa ne pensi</string>
+    <string name="locationNotificationChannelDescription">Promemoria localizzati</string>
 </resources>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">PopMovies</string>
+    <string name="app_name" translatable="false">PopMovies</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_desc">Navigation header</string>
@@ -68,137 +68,138 @@
     <string name="Followed">Followed</string>
 
     <!-- Chiavi shared preferences -->
-    <string name="isLoggedInKey">isLoggedIn</string>
-    <string name="PopMoviesPrefKey">PopMoviesPreferences</string>
-    <string name="userIdKey">uid</string>
-    <string name="wantLocationNotificationsKey">locationNotifications</string>
-    <string name="geofencesIdsKey">geofencesIds</string>
-    <string name="skipReviewKey">skipReview</string>
-    <string name="gridDim">gridDim</string>
+    <string name="isLoggedInKey" translatable="false">isLoggedIn</string>
+    <string name="PopMoviesPrefKey" translatable="false">PopMoviesPreferences</string>
+    <string name="userIdKey" translatable="false">uid</string>
+    <string name="wantLocationNotificationsKey" translatable="false">locationNotifications</string>
+    <string name="geofencesIdsKey" translatable="false">geofencesIds</string>
+    <string name="skipReviewKey" translatable="false">skipReview</string>
+    <string name="gridDim" translatable="false">gridDim</string>
 
     <!-- Chiavi database -->
-    <string name="KeyUserTable">users</string>
-    <string name="KeyUserId">userId</string>
-    <string name="KeyUserName">name</string>
-    <string name="KeyUserEmail">email</string>
-    <string name="KeyUserImage">image</string>
-    <string name="KeyUserImageUrl">imageUrl</string>
-    <string name="KeyUserBio">bio</string>
+    <string name="KeyUserTable" translatable="false">users</string>
+    <string name="KeyUserId" translatable="false">userId</string>
+    <string name="KeyUserName" translatable="false">name</string>
+    <string name="KeyUserEmail" translatable="false">email</string>
+    <string name="KeyUserImage" translatable="false">image</string>
+    <string name="KeyUserImageUrl" translatable="false">imageUrl</string>
+    <string name="KeyUserBio" translatable="false">bio</string>
 
-    <string name="KeyMovieTable">movies</string>
-    <string name="KeyMovieId">movieId</string>
-    <string name="KeyMovieTitle">title</string>
-    <string name="KeyMoviePosterUrl">posterUrl</string>
-    <string name="KeyMovieDirector">director</string>
-    <string name="KeyMovieYear">year</string>
-    <string name="KeyMovieRunTime">runtime</string>
-    <string name="KeyWatchlistTable">watchlist</string>
+    <string name="KeyMovieTable" translatable="false">movies</string>
+    <string name="KeyMovieId" translatable="false">movieId</string>
+    <string name="KeyMovieTitle" translatable="false">title</string>
+    <string name="KeyMoviePosterUrl" translatable="false">posterUrl</string>
+    <string name="KeyMovieDirector" translatable="false">director</string>
+    <string name="KeyMovieYear" translatable="false">year</string>
+    <string name="KeyMovieRunTime" translatable="false">runtime</string>
+    <string name="KeyWatchlistTable" translatable="false">watchlist</string>
 
-    <string name="KeySeenTable">seen</string>
-    <string name="KeyReview">review</string>
-    <string name="KeyPopScore">popScore</string>
-    <string name="KeyLikes">likes</string>
+    <string name="KeySeenTable" translatable="false">seen</string>
+    <string name="KeyReview" translatable="false">review</string>
+    <string name="KeyPopScore" translatable="false">popScore</string>
+    <string name="KeyLikes" translatable="false">likes</string>
 
     <!-- Per il login con google -->
-    <string name="server_client_id">YOUR_GOOGLE_SERVER_CLIENT_ID</string>
-
-    <string name="server">https://your-backend-server.example.com</string>
-    <!--<string name="server">https://localhost:8000</string>-->
-    <!--<string name="server">https://localhost:8000</string>-->
-    <string name="google_sign_in_endpoint">/googlesignin</string>
+    <string name="server_client_id" translatable="false">YOUR_GOOGLE_SERVER_CLIENT_ID</string>
+    <string name="server" translatable="false">https://your-backend-server.example.com</string>
+    <!--<string name="server" translatable="false">https://localhost:8000</string>-->
+    <!--<string name="server" translatable="false">https://localhost:8000</string>-->
+    <string name="google_sign_in_endpoint" translatable="false">/googlesignin</string>
 
     <!-- Per il login con facebook -->
-    <string name="facebook_app_id">YOUR_FACEBOOK_APP_ID</string>
-    <string name="fb_login_protocol_scheme">fbYOUR_FACEBOOK_APP_ID</string>
+    <string name="facebook_app_id" translatable="false">YOUR_FACEBOOK_APP_ID</string>
+    <string name="fb_login_protocol_scheme" translatable="false">fbYOUR_FACEBOOK_APP_ID</string>
 
     <!-- Varie -->
 
-    <string name="movie">movie</string>
-    <string name="user">user</string>
-    <string name="followTabIndex">followTabIndex</string>
-    <string name="shareMovieUrl">http://www.popmovies.com/movie/</string>
-    <string name="shareUserUrl">http://www.popmovies.com/user/</string>
+    <string name="movie" translatable="false">movie</string>
+    <string name="user" translatable="false">user</string>
+    <string name="followTabIndex" translatable="false">followTabIndex</string>
+    <string name="shareMovieUrl" translatable="false">http://www.popmovies.com/movie/</string>
+    <string name="shareUserUrl" translatable="false">http://www.popmovies.com/user/</string>
 
     <!-- chiavi json -->
 
-    <string name="userIdJsonKey">userId</string>
-    <string name="nameJsonKey">name</string>
-    <string name="avatarJsonKey">avatar</string>
-    <string name="emailJsonKey">email</string>
-    <string name="bioJsonKey">bio</string>
+    <string name="userIdJsonKey" translatable="false">userId</string>
+    <string name="nameJsonKey" translatable="false">name</string>
+    <string name="avatarJsonKey" translatable="false">avatar</string>
+    <string name="emailJsonKey" translatable="false">email</string>
+    <string name="bioJsonKey" translatable="false">bio</string>
+    <string name="firebaseJsonKey" translatable="false">firebase</string>
+    <string name="seenNJsonKey" translatable="false">seenN</string>
+    <string name="inWatchListNJsonKey" translatable="false">inWatchlistN</string>
 
-    <string name="movieIdJsonKey">movieId</string>
-    <string name="titleJsonKey">title</string>
-    <string name="directorJsonKey">director</string>
-    <string name="yearJsonKey">year</string>
-    <string name="runtimeJsonKey">runtime</string>
-    <string name="plotJsonKey">plot</string>
-    <string name="imdbRatingJsonKey">imdbRating</string>
-    <string name="metacriticJsonKey">metacritic</string>
-    <string name="rottenTomatoesJsonKey">rottenTomatoes</string>
-    <string name="posterUrlJsonKey">posterUrl</string>
-    <string name="ratedJsonKey">rated</string>
-    <string name="mainCastJsonKey">mainCast</string>
-    <string name="popScoreJsonKey">popScore</string>
-    <string name="seenJsonKey">seen</string>
-    <string name="inWatchListJsonKey">inWatchlist</string>
+    <string name="movieIdJsonKey" translatable="false">movieId</string>
+    <string name="titleJsonKey" translatable="false">title</string>
+    <string name="directorJsonKey" translatable="false">director</string>
+    <string name="yearJsonKey" translatable="false">year</string>
+    <string name="runtimeJsonKey" translatable="false">runtime</string>
+    <string name="plotJsonKey" translatable="false">plot</string>
+    <string name="imdbRatingJsonKey" translatable="false">imdbRating</string>
+    <string name="metacriticJsonKey" translatable="false">metacritic</string>
+    <string name="rottenTomatoesJsonKey" translatable="false">rottenTomatoes</string>
+    <string name="posterUrlJsonKey" translatable="false">posterUrl</string>
+    <string name="ratedJsonKey" translatable="false">rated</string>
+    <string name="mainCastJsonKey" translatable="false">mainCast</string>
+    <string name="popScoreJsonKey" translatable="false">popScore</string>
+    <string name="seenJsonKey" translatable="false">seen</string>
+    <string name="inWatchListJsonKey" translatable="false">inWatchlist</string>
 
-    <string name="myReviewJsonKey">myReview</string>
-    <string name="myPopScoreJsonKey">myPopScore</string>
-    <string name="bestReviewJsonKey">bestReview</string>
-    <string name="worstReviewJsonKey">worstReview</string>
-    <string name="reviewJsonKey">review</string>
-    <string name="likesJsonKey">likes</string>
-    <string name="myLikeJsonKey">myLike</string>
+    <string name="myReviewJsonKey" translatable="false">myReview</string>
+    <string name="myPopScoreJsonKey" translatable="false">myPopScore</string>
+    <string name="bestReviewJsonKey" translatable="false">bestReview</string>
+    <string name="worstReviewJsonKey" translatable="false">worstReview</string>
+    <string name="reviewJsonKey" translatable="false">review</string>
+    <string name="likesJsonKey" translatable="false">likes</string>
+    <string name="myLikeJsonKey" translatable="false">myLike</string>
 
-    <string name="reviewsJsonKey">reviews</string>
-    <string name="results">results</string>
-    <string name="totalPages">total_pages</string>
+    <string name="reviewsJsonKey" translatable="false">reviews</string>
+    <string name="results" translatable="false">results</string>
+    <string name="totalPages" translatable="false">total_pages</string>
 
-    <string name="followJsonKey">following</string>
-    <string name="lastMoviesJsonKey">lastMovies</string>
-    <string name="followedIdJsonKey">followedId</string>
-    <string name="followedNameJsonKey">followedName</string>
-    <string name="followerNJsonKey">followerN</string>
-    <string name="followedNJsonKey">followedN</string>
-    <string name="followedUsersJsonKey">followedUsers</string>
-    <string name="followerUsersJsonKey">followerUsers</string>
+    <string name="followJsonKey" translatable="false">following</string>
+    <string name="lastMoviesJsonKey" translatable="false">lastMovies</string>
+    <string name="followedIdJsonKey" translatable="false">followedId</string>
+    <string name="followedNameJsonKey" translatable="false">followedName</string>
+    <string name="followerNJsonKey" translatable="false">followerN</string>
+    <string name="followedNJsonKey" translatable="false">followedN</string>
+    <string name="followedUsersJsonKey" translatable="false">followedUsers</string>
+    <string name="followerUsersJsonKey" translatable="false">followerUsers</string>
 
     <!-- test -->
-    <string name="LoremIpsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia convallis mi, vitae tincidunt sapien aliquam faucibus. Cras aliquet libero et maximus maximus. Sed commodo leo lectus, sit amet ultrices risus scelerisque a. Aenean id volutpat nisl.</string>
+    <string name="LoremIpsum" translatable="false">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia convallis mi, vitae tincidunt sapien aliquam faucibus. Cras aliquet libero et maximus maximus. Sed commodo leo lectus, sit amet ultrices risus scelerisque a. Aenean id volutpat nisl.</string>
 
-    <string name="imdbLink">https://www.imdb.com/title/</string>
-    <string name="amazonLink">https://www.google.com/search?q=Amazon</string>
-    <string name="googleLink">https://www.google.com/search?q=</string>
-    <string name="rottenTomatoesLink">https://www.rottentomatoes.com/search?search=</string>
+    <string name="imdbLink" translatable="false">https://www.imdb.com/title/</string>
+    <string name="amazonLink" translatable="false">https://www.google.com/search?q=Amazon</string>
+    <string name="googleLink" translatable="false">https://www.google.com/search?q=</string>
+    <string name="rottenTomatoesLink" translatable="false">https://www.rottentomatoes.com/search?search=</string>
 
-    <string name="firebaseJsonKey">firebase</string>
     <string name="follow_channel_name">Follow Notification</string>
     <string name="follow_channel_description">Notification for when someone follows you</string>
     <string name="follow_notification_title">You have a new follower!</string>
     <string name="follow_notification_content">started following you</string>
+
     <string name="like_notification_title">Your review got a like</string>
     <string name="like_notification_content">liked your review</string>
     <string name="like_channel_name">Like Notification</string>
     <string name="like_channel_description">Notifications for you liked reviews</string>
+
     <string name="locationNotificationChannelDescription">On location reminder</string>
     <string name="locationNotificationHead">Have you been to the cinema recently?</string>
     <string name="locationNotificationContent">If you saw something interesting maybe you would like to share your thoughts about it</string>
+
     <string name="follow_notification_setting_title">Follow</string>
-    <string name="follow_notification_setting_key">follownotificationkey</string>
+    <string name="follow_notification_setting_key" translatable="false">follownotificationkey</string>
     <string name="follow_notification_setting_summary">Notification when someone follows you</string>
+
     <string name="like_notification_setting_title">Like</string>
-    <string name="like_notification_setting_key">likenotificationkey</string>
+    <string name="like_notification_setting_key" translatable="false">likenotificationkey</string>
     <string name="like_notification_setting_summary">Notification when someone like your review</string>
 
     <string name="share">Share</string>
-    <string name="seenNJsonKey">seenN</string>
-    <string name="inWatchListNJsonKey">inWatchlistN</string>
     <string name="people">People</string>
     <string name="movies_seen">Movies seen</string>
     <string name="movie_in_watchlist">Movie in watchlist</string>
     <string name="last_movies_seen">Last movies seen</string>
     <string name="my_movies">My movies</string>
-
-    <string name="firebaseJsonKey">firebase</string>
 </resources>
