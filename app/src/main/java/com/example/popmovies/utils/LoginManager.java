@@ -2,6 +2,7 @@ package com.example.popmovies.utils;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.os.Build;
 import android.util.Log;
 
 import com.example.popmovies.R;
@@ -24,6 +25,7 @@ import com.google.android.gms.tasks.Task;
 
 import java.security.acl.AclEntry;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
@@ -40,13 +42,14 @@ public class LoginManager {
             .build();
 
     public static Map<String, String> getHeaders() {
-        if (fbLogged())
-            return fbHeaders();
+        Map<String, String> headers = fbLogged() ? fbHeaders() : googleHeaders();
 
-        if (googleLogged())
-            return googleHeaders();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
+            headers.put("language", Locale.getDefault().toLanguageTag());
+        else
+            headers.put("language", Locale.getDefault().getISO3Language().substring(0, 2));
 
-        return null; // ???
+        return headers;
     }
 
     private static Map<String, String> googleHeaders() {
