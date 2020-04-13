@@ -618,7 +618,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 @Override
                 public void onResponse(JSONObject response) {
 
-                    if(movie.isInWatchList()) {
+                    if(!movie.isSeen() && movie.isInWatchList()) {
                         movie.setInWatchList(false);
                         db.removeFromWatchList(pref.loggedUser(), movie.getId());
                     }
