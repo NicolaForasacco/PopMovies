@@ -16,9 +16,9 @@ public class MovieItem implements Parcelable {
 
     private ReviewItem.PopScore myPopScore;
     private int year, runtime, metacritic, rottenTomatoes, seenN, inWatchListN;
-    private ReviewItem.PopScore popScore = ReviewItem.PopScore.NONE;
     private String id, title, director, plot, rated, posterUrl;
     private float imdbRating;
+    private double popScore = 0;
 
     private byte[] poster;
 
@@ -57,7 +57,7 @@ public class MovieItem implements Parcelable {
         this.rottenTomatoes = json.has(App.getContext().getString(R.string.rottenTomatoesJsonKey)) ? Integer.parseInt(json.getString(App.getContext().getString(R.string.rottenTomatoesJsonKey))) : 0;
         this.posterUrl = json.has(App.getContext().getString(R.string.posterUrlJsonKey)) ? json.getString(App.getContext().getString(R.string.posterUrlJsonKey)) : "";
         this.rated = json.has(App.getContext().getString(R.string.ratedJsonKey)) ? json.getString(App.getContext().getString(R.string.ratedJsonKey)) : "";
-        this.popScore = json.has(App.getContext().getString(R.string.popScoreJsonKey)) ? ReviewItem.PopScore.of(json.getInt(App.getContext().getString(R.string.popScoreJsonKey))) : ReviewItem.PopScore.NONE;
+        this.popScore = json.has(App.getContext().getString(R.string.popScoreJsonKey)) ? json.getDouble(App.getContext().getString(R.string.popScoreJsonKey)) : 0;
         this.seen = json.has(App.getContext().getString(R.string.seenJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.seenJsonKey)) : false;
         this.myPopScore = this.seen ? ReviewItem.PopScore.of(json.getInt(App.getContext().getString(R.string.myPopScoreJsonKey))) : ReviewItem.PopScore.NONE;
         this.inWatchList = json.has(App.getContext().getString(R.string.inWatchListJsonKey)) ? json.getBoolean(App.getContext().getString(R.string.inWatchListJsonKey)) : false;
@@ -163,11 +163,15 @@ public class MovieItem implements Parcelable {
         this.metacritic = metacritic;
     }
 
-    public ReviewItem.PopScore getPopScore() {
+    public double getDoublePopScore() {
         return popScore;
     }
 
-    public void setPopScore(ReviewItem.PopScore popScore) {
+    public ReviewItem.PopScore getPopScore(){
+        return ReviewItem.PopScore.of((int)popScore);
+    }
+
+    public void setPopScore(double popScore) {
         this.popScore = popScore;
     }
 
