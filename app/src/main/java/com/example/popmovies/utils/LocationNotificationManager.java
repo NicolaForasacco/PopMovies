@@ -156,6 +156,6 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
 
     @Override
     public void onErrorResponse(VolleyError error) {
-        Log.e(TAG, error.getMessage());
+        // Log.e(TAG, error.getMessage());
     }
 }

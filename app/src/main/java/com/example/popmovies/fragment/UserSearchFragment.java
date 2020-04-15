@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.GridView;
+import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -25,6 +26,7 @@ public class UserSearchFragment extends Fragment implements GridUserAdapter.Item
     private RecyclerView gridUser;
     private ArrayList<UserItem> users = new ArrayList<UserItem>();
     private GridUserAdapter gridUserAdapter;
+    private ProgressBar progressBar;
 
 
     public UserSearchFragment() {}
@@ -45,6 +47,8 @@ public class UserSearchFragment extends Fragment implements GridUserAdapter.Item
         gridUserAdapter = new GridUserAdapter(getContext(), users);
         gridUser.setAdapter(gridUserAdapter);
         gridUserAdapter.setClickListener(this);
+
+        progressBar = getView().findViewById(R.id.progress_loader);
     }
 
     /*
@@ -60,5 +64,13 @@ public class UserSearchFragment extends Fragment implements GridUserAdapter.Item
     @Override
     public void onItemClick(View view, int position) {
         App.openUserActivity(gridUserAdapter.getItem(position));
+    }
+
+    public void showProgressBar() {
+        progressBar.setVisibility(View.VISIBLE);
+    }
+
+    public void hideProgressBar() {
+        progressBar.setVisibility(View.GONE);
     }
 }
