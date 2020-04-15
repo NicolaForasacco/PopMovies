@@ -17,6 +17,7 @@ import com.example.popmovies.R;
 import com.example.popmovies.adapter.ListUserAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.ServerManager;
 
 import org.json.JSONObject;
@@ -77,7 +78,10 @@ public class UserListFragment extends DialogFragment implements ListUserAdapter.
 
         Response.ErrorListener error = new Response.ErrorListener() {
             @Override
-            public void onErrorResponse(VolleyError error) {}
+            public void onErrorResponse(VolleyError error) {
+                App.showGeneralErrorMessage(null);
+
+            }
         };
 
         if (!userItem.isFollowing())

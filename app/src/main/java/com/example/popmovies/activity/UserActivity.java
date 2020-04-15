@@ -17,7 +17,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
@@ -116,13 +115,13 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                     showMovies();
 
                 } catch (JSONException e) {
-                    Toast.makeText(UserActivity.this, "Something went wrong with json", Toast.LENGTH_LONG).show();
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(UserActivity.this, "Something went wrong", Toast.LENGTH_LONG).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         });
     }
@@ -151,7 +150,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
 
                     gridMovieAdapter.notifyDataSetChanged();
                 } catch (JSONException e) {
-                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             }
         };
@@ -159,7 +158,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
         Response.ErrorListener error = new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(UserActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         };
 
@@ -169,7 +168,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                 ServerManager.movies(movieId, success, error);
             }
         } catch (JSONException e) {
-            Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+            App.showGeneralErrorMessage(getCurrentFocus());
         }
     }
 
@@ -281,7 +280,7 @@ public class UserActivity extends AppCompatActivity implements GridMovieAdapter.
                     Response.ErrorListener error = new Response.ErrorListener() {
                         @Override
                         public void onErrorResponse(VolleyError error) {
-                            Toast.makeText(UserActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+                            App.showGeneralErrorMessage(getCurrentFocus());
                         }
                     };
 

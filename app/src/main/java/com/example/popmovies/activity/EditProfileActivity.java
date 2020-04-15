@@ -136,7 +136,7 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
                 }
             }
         } catch (Exception e) {
-            Toast.makeText(this, "Something went wrong", Toast.LENGTH_LONG).show();
+            App.showGeneralErrorMessage(getCurrentFocus());
         }
     }
 
@@ -210,13 +210,13 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
                 }, new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(App.getContext(), "Request error", Toast.LENGTH_LONG);
+                        App.showGeneralErrorMessage(getCurrentFocus());
                         hideProgress();
                     }
                 });
             } catch (JSONException e) {
                 e.printStackTrace();
-                Toast.makeText(App.getContext(), "Json error", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(getCurrentFocus());
                 hideProgress();
             }
 

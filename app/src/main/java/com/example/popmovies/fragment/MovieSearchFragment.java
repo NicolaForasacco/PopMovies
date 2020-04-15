@@ -109,13 +109,14 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
                         if (hasMorePages)
                             isRefreshing = false;
                     } catch (JSONException e) {
-                        Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_LONG).show();
+                        App.showGeneralErrorMessage(null);
                     }
                 }
             }, new Response.ErrorListener() {
                 @Override
                 public void onErrorResponse(VolleyError error) {
-                    Toast.makeText(App.getContext(), "Something went wrong with the request", Toast.LENGTH_LONG).show();
+                    App.showGeneralErrorMessage(null);
+
                 }
             });
         }

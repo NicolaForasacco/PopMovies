@@ -9,6 +9,7 @@ import com.example.popmovies.adapter.FollowerFragmentAdapter;
 import com.example.popmovies.fragment.UserListFragment;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.model.UserItem;
+import com.example.popmovies.utils.App;
 import com.example.popmovies.utils.ServerManager;
 import com.google.android.material.tabs.TabLayout;
 
@@ -79,7 +80,7 @@ public class FollowerActivity extends AppCompatActivity {
         Response.ErrorListener error = new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(FollowerActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         };
 
@@ -94,6 +95,7 @@ public class FollowerActivity extends AppCompatActivity {
                     showList(users, followerFragment);
                 } catch (JSONException e) {
                     e.printStackTrace();
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             }
         };
@@ -118,6 +120,7 @@ public class FollowerActivity extends AppCompatActivity {
                     showList(users, followedFragment);
                 } catch (JSONException e) {
                     e.printStackTrace();
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             }
         };
@@ -125,7 +128,7 @@ public class FollowerActivity extends AppCompatActivity {
         Response.ErrorListener error = new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(FollowerActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         };
 

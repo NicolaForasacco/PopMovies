@@ -10,7 +10,6 @@ import android.os.Bundle;
 import android.os.Parcelable;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
@@ -90,7 +89,7 @@ public class AllMoviesActivity extends AppCompatActivity implements GridMovieAda
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+               App.showGeneralErrorMessage(getCurrentFocus());
             }
         });
     }
@@ -106,7 +105,7 @@ public class AllMoviesActivity extends AppCompatActivity implements GridMovieAda
                     moviesAdapter.notifyDataSetChanged();
                     isLoading = false;
                 } catch (JSONException e) {
-                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             }
         };
@@ -114,7 +113,7 @@ public class AllMoviesActivity extends AppCompatActivity implements GridMovieAda
         Response.ErrorListener error = new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(AllMoviesActivity.this, "Something went wrong", Toast.LENGTH_SHORT).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         };
 
@@ -130,7 +129,7 @@ public class AllMoviesActivity extends AppCompatActivity implements GridMovieAda
             currentStart = end;
 
         } catch (JSONException e) {
-            Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+            App.showGeneralErrorMessage(getCurrentFocus());
         }
     }
 

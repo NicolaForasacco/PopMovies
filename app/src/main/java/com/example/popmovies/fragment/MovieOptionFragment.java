@@ -16,7 +16,6 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
@@ -138,7 +137,7 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
             @Override
             public void onErrorResponse(VolleyError error) {
                 hideProgressBar();
-                Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(null);
             }
         });
     }
@@ -152,12 +151,13 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
                 db.addMovie(movie);
                 db.addMovieToWatchList(pref.loggedUser(), movie.getId());
                 safeCloseDialog(getDialog());
+
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
                 hideProgressBar();
-                Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(null);
             }
         });
     }
@@ -189,7 +189,8 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
             @Override
             public void onErrorResponse(VolleyError error) {
                 hideProgressBar();
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(null);
+
             }
         });
     }
@@ -220,12 +221,14 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
                 @Override
                 public void onErrorResponse(VolleyError error) {
                     hideProgressBar();
-                    Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                    App.showGeneralErrorMessage(null);
+
                 }
             });
         } catch (JSONException e) {
             e.printStackTrace();
-            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
+            App.showGeneralErrorMessage(null);
+
         }
     }
 

@@ -17,7 +17,6 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
@@ -204,7 +203,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(getCurrentFocus());
                 showMovieDetails(movie);
             }
         });
@@ -221,11 +220,12 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 db.addMovie(movie);
                 db.addMovieToWatchList(pref.loggedUser(), movie.getId());
                 showMovieDetails(movie);
+
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(getCurrentFocus());
                 showMovieDetails(movie);
             }
         });
@@ -329,7 +329,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 findViewById(R.id.allReviewBtn).setVisibility(View.GONE);
 
         }catch (JSONException e){
-            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
+            App.showGeneralErrorMessage(getCurrentFocus());
         }
 
         return;
@@ -644,7 +644,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
                 public void onErrorResponse(VolleyError error) {
                     dialog.hideProgressBar();
                     seenBtn.setImageDrawable(ResourceManager.getSeenImage(movie.isSeen()));
-                    Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG);
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             };
 
@@ -655,7 +655,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             } catch (JSONException e) {
                 seenBtn.setImageDrawable(ResourceManager.getSeenImage(movie.isSeen()));
                 dialog.hideProgressBar();
-                Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(getCurrentFocus());
         }
     }
 
@@ -680,7 +680,7 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             @Override
             public void onErrorResponse(VolleyError error) {
                 seenBtn.setImageDrawable(ResourceManager.getSeenImage(movie.isSeen()));
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         });
     }

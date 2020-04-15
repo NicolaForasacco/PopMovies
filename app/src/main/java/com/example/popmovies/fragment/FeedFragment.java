@@ -98,7 +98,7 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
             @Override
             public void onErrorResponse(VolleyError error) {
                 refreshLayout.setRefreshing(false);
-                Toast.makeText(App.getContext(), "Error with the request", Toast.LENGTH_LONG).show();
+                App.showGeneralErrorMessage(null);
             }
         };
 
@@ -127,7 +127,7 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
                 }
             }
         } catch (JSONException e) {
-            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG).show();
+            App.showGeneralErrorMessage(null);
         }
         return  items;
     }

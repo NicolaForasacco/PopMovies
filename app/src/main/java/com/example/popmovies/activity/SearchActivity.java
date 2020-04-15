@@ -10,7 +10,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.SearchView;
-import android.widget.Toast;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
@@ -141,14 +140,14 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
                     progressBar.setVisibility(View.GONE);
                     movieSearchFragment.showMovie(movies, "", 1);
                 } catch (JSONException e) {
-                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         });
     }
@@ -168,14 +167,14 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
                     progressBar.setVisibility(View.GONE);
                     movieSearchFragment.showMovie(movies, query, response.getInt(getString(R.string.totalPages)));
                 } catch (JSONException e) {
-                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         });
 
@@ -189,13 +188,13 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
                     progressBar.setVisibility(View.GONE);
                     userSearchFragment.showUsers(users);
                 } catch (JSONException e) {
-                    Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
+                    App.showGeneralErrorMessage(getCurrentFocus());
                 }
             }
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         });
     }

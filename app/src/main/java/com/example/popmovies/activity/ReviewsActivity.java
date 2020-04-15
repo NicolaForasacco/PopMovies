@@ -70,7 +70,7 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
             @Override
             public void onErrorResponse(VolleyError error) {
                 // TODO: Handle error
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         });
     }
@@ -95,7 +95,7 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
                 items.add(reviewItem);
             }
         }catch(JSONException e){
-            Toast.makeText(App.getContext(), "Error with the json", Toast.LENGTH_LONG);
+            App.showGeneralErrorMessage(getCurrentFocus());
         }
 
         return  items;

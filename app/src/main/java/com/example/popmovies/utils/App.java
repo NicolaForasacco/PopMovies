@@ -3,6 +3,8 @@ package com.example.popmovies.utils;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
+import android.view.View;
+import android.widget.Toast;
 
 import com.example.popmovies.R;
 import com.example.popmovies.activity.MovieActivity;
@@ -10,6 +12,7 @@ import com.example.popmovies.activity.ReviewsActivity;
 import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
+import com.google.android.material.snackbar.Snackbar;
 
 import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
 
@@ -50,5 +53,20 @@ public class App extends Application {
         intent.setFlags(FLAG_ACTIVITY_NEW_TASK);
         intent.putExtra(mInstance.getString(R.string.movie), movieItem);
         mInstance.startActivity(intent);
+    }
+
+    public static void showGeneralErrorMessage(View parentView){
+
+        if(parentView != null){
+            try {
+                Snackbar mySnackbar = Snackbar.make(parentView, getContext().getString(R.string.general_error_msg), Snackbar.LENGTH_LONG);
+                mySnackbar.show();
+
+            }catch (Exception e){
+                //android non ha trovato un coordinatorlayout tra i parenti della view passata quindi non può mostrare una snackbar
+                Toast.makeText(getContext(), getContext().getString(R.string.general_error_msg), Toast.LENGTH_LONG).show();
+            }
+        }else
+            Toast.makeText(getContext(), getContext().getString(R.string.general_error_msg), Toast.LENGTH_LONG).show();
     }
 }

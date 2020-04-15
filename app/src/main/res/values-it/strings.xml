@@ -88,4 +88,5 @@
     <string name="locationNotificationHead">Sei stato al cinema recentemente?</string>
     <string name="locationNotificationContent">Se hai visto qualcosa che ti ha interessato potresti condividere cosa ne pensi</string>
     <string name="locationNotificationChannelDescription">Promemoria localizzati</string>
+    <string name="general_error_msg">Errore del server. Riprova più tardi.</string>
 </resources>
