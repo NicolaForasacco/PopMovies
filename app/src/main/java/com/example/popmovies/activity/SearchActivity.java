@@ -38,7 +38,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     private ArrayList<UserItem> users = new ArrayList<UserItem>();
     private MovieSearchFragment movieSearchFragment;
     private UserSearchFragment userSearchFragment;
-    private View progressBar;
     private TabLayout tabLayout;
 
     @Override
@@ -59,11 +58,13 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
         movieSearchFragment = (MovieSearchFragment) adapter.getItem(SearchFragmentAdapter.MOVIE_TAB_ID);
         userSearchFragment = (UserSearchFragment) adapter.getItem(SearchFragmentAdapter.USER_TAB_ID);
-        progressBar = findViewById(R.id.progress_loader);
-
-        showTrending();
 
         // TODO: [FEATURE] Mostrare le ricerche recenti magari?
+    }
+
+    protected void onStart() {
+        super.onStart();
+        showTrending();
     }
 
     @Override
@@ -117,7 +118,8 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         userSearchFragment.showUsers(users);
 
         if(!query.isEmpty()){
-            progressBar.setVisibility(View.VISIBLE);
+            movieSearchFragment.showProgressBar();
+            userSearchFragment.showProgressBar();
             doSearch(query);
         }else
             showTrending();
@@ -131,14 +133,14 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         tabLayout.getTabAt(SearchFragmentAdapter.MOVIE_TAB_ID).setText(getString(R.string.trendingMovies));
 
         ServerManager.cleanSearches();
-        progressBar.setVisibility(View.VISIBLE);
+        // movieSearchFragment.showProgressBar();
         ServerManager.getTrending(new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
                 try {
                     movies.clear();
                     movies.addAll(parseMovieListFromJson(response.getJSONArray(getString(R.string.results))));
-                    progressBar.setVisibility(View.GONE);
+                    // movieSearchFragment.hideProgressBar();
                     movieSearchFragment.showMovie(movies, "", 1);
                 } catch (JSONException e) {
                     Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
@@ -147,7 +149,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                progressBar.setVisibility(View.GONE);
+                movieSearchFragment.hideProgressBar();
                 Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
             }
         });
@@ -165,7 +167,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
                 try {
                     movies.clear();
                     movies.addAll(parseMovieListFromJson(response.getJSONArray(getString(R.string.results))));
-                    progressBar.setVisibility(View.GONE);
+                    movieSearchFragment.hideProgressBar();
                     movieSearchFragment.showMovie(movies, query, response.getInt(getString(R.string.totalPages)));
                 } catch (JSONException e) {
                     Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();
@@ -174,7 +176,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                progressBar.setVisibility(View.GONE);
+                movieSearchFragment.hideProgressBar();
                 Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
             }
         });
@@ -186,7 +188,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
                 try {
                     users.clear();
                     users.addAll(parseUserListFromJson(response.getJSONArray(getString(R.string.results))));
-                    progressBar.setVisibility(View.GONE);
+                    userSearchFragment.hideProgressBar();
                     userSearchFragment.showUsers(users);
                 } catch (JSONException e) {
                     Toast.makeText(App.getContext(), "Something went wrong with the json", Toast.LENGTH_SHORT).show();

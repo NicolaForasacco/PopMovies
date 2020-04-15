@@ -37,8 +37,6 @@
             app:tabIndicatorColor="@android:color/white"
             app:tabSelectedTextColor="@android:color/white"/>
 
-        <include layout="@layout/progress_bar" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
-
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/viewPager"
             android:layout_width="match_parent"

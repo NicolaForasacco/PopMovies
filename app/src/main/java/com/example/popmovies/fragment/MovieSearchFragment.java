@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -36,6 +37,7 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
     private String  query;
     private int totalPages, nextPage;
     private boolean isLoading, hasMorePages, isRefreshing;
+    private ProgressBar progressBar;
 
     public MovieSearchFragment() {}
 
@@ -67,6 +69,8 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
                     isLoading = false;
             }
         });
+
+        progressBar = getView().findViewById(R.id.progress_loader);
     }
 
     /*
@@ -131,5 +135,13 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
     public void onItemLongClick(View view, int position) {
         MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());
         movieOptionFragment.show(getFragmentManager(),"movieOptionFragment");
+    }
+
+    public void showProgressBar() {
+        progressBar.setVisibility(View.VISIBLE);
+    }
+
+    public void hideProgressBar() {
+        progressBar.setVisibility(View.GONE);
     }
 }
