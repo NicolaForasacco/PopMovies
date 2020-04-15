@@ -11,6 +11,7 @@ import com.example.popmovies.R;
 import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
+import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.UserItem;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -21,6 +22,8 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.Map;
 
 import androidx.annotation.NonNull;
 
@@ -95,38 +98,66 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             Log.d(TAG, "Message data payload: " + remoteMessage.getData());
             String type = remoteMessage.getData().get("type");
 
-            if (type.equals("follow") && pref.canNotifyFollow() || type.equals("like") && pref.canNotifyLike())
-                try {
-                    String json = remoteMessage.getData().get("user");
-                    UserItem user = new UserItem(new JSONObject(json));
-
-                    Intent intent = new Intent(App.getContext(), UserActivity.class);
-                    intent.putExtra(App.getContext().getString(R.string.user), user);
-
-                    String title, content, channelName, channelDescription;
-                    if (type.equals("follow")) {
-                        title = App.getContext().getString(R.string.follow_notification_title);
-                        content = App.getContext().getString(R.string.follow_notification_content);
-                        channelName = App.getContext().getString(R.string.follow_channel_name);
-                        channelDescription = App.getContext().getString(R.string.follow_channel_description);
-                    } else {
-                        title = App.getContext().getString(R.string.like_notification_title);
-                        content = App.getContext().getString(R.string.like_notification_content);
-                        channelName = App.getContext().getString(R.string.like_channel_name);
-                        channelDescription = App.getContext().getString(R.string.like_channel_description);
-                    }
-
-                    Notification notification = new Notification(title, user.getName() + " " + content);
-                    notification.setChannel(channelName, channelDescription);
-                    notification.setIntent(intent);
-                    notification.send();
-                } catch (JSONException e) {
-                    Log.e(TAG, "Error while reading json for user notification");
+            try {
+                switch (type) {
+                    case "follow":
+                        followNotification(remoteMessage.getData());
+                        break;
+                    case "like":
+                        likeNotification(remoteMessage.getData());
+                        break;
                 }
+            } catch (JSONException e) {
+                Log.e(TAG, "Error while reading json for user notification");
+            }
         }
 
         if (remoteMessage.getNotification() != null) {
             Log.d(TAG, "Message Notification Body: " + remoteMessage.getNotification().getBody());
         }
+    }
+
+    private void followNotification(Map<String,String> data) throws JSONException {
+        if (!pref.canNotifyFollow())
+            return;
+
+        String title = App.getContext().getString(R.string.follow_notification_title),
+        content = App.getContext().getString(R.string.follow_notification_content),
+        channelName = App.getContext().getString(R.string.follow_channel_name),
+        channelDescription = App.getContext().getString(R.string.follow_channel_description);
+
+        String json = data.get("user");
+        UserItem user = new UserItem(new JSONObject(json));
+
+        Intent intent = new Intent(App.getContext(), UserActivity.class);
+        intent.putExtra(App.getContext().getString(R.string.user), user);
+
+        Notification notification = new Notification(title, user.getName() + " " + content);
+        notification.setChannel(channelName, channelDescription);
+        notification.setIntent(intent);
+        notification.send();
+    }
+
+    private void likeNotification(Map<String,String> data) throws JSONException {
+        if (!pref.canNotifyLike())
+            return;
+
+        String title = App.getContext().getString(R.string.like_notification_title),
+        content = App.getContext().getString(R.string.like_notification_content),
+        channelName = App.getContext().getString(R.string.like_channel_name),
+        channelDescription = App.getContext().getString(R.string.like_channel_description);
+
+        String jsonUser = data.get("user");
+        UserItem user = new UserItem(new JSONObject(jsonUser));
+        Intent intent = new Intent(App.getContext(), UserActivity.class);
+        intent.putExtra(App.getContext().getString(R.string.user), user);
+
+        String jsonMovie = data.get("movie");
+        MovieItem movie = new MovieItem(new JSONObject(jsonMovie));
+
+        Notification notification = new Notification(title, user.getName() + " " + content + " " + movie.getTitle());
+        notification.setChannel(channelName, channelDescription);
+        notification.setIntent(intent);
+        notification.send();
     }
 }
