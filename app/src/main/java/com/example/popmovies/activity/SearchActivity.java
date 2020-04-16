@@ -5,6 +5,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.viewpager.widget.ViewPager;
 
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -59,11 +60,12 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         userSearchFragment = (UserSearchFragment) adapter.getItem(SearchFragmentAdapter.USER_TAB_ID);
 
         // TODO: [FEATURE] Mostrare le ricerche recenti magari?
+
+        showTrending();
     }
 
     protected void onStart() {
         super.onStart();
-        showTrending();
     }
 
     @Override
@@ -109,20 +111,29 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     }
 
     @Override
-    public boolean onQueryTextChange(String query) {
+    public boolean onQueryTextChange(final String query) {
+        Runnable customRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (query.equals(searchView.getQuery().toString())) {
+                    movies.clear();
+                    users.clear();
+                    movieSearchFragment.showMovie(movies,"",0);
+                    userSearchFragment.showUsers(users);
 
-        movies.clear();
-        users.clear();
-        movieSearchFragment.showMovie(movies,"",0);
-        userSearchFragment.showUsers(users);
+                    if(!query.isEmpty()) {
+                        movieSearchFragment.showProgressBar();
+                        userSearchFragment.showProgressBar();
+                        doSearch(query);
+                    } else {
+                        movieSearchFragment.showProgressBar();
+                        showTrending();
+                    }
+                }
+            }
+        };
 
-        if(!query.isEmpty()){
-            movieSearchFragment.showProgressBar();
-            userSearchFragment.showProgressBar();
-            doSearch(query);
-        }else
-            showTrending();
-
+        new Handler().postDelayed(customRunnable, 400);
 
         return false;
     }
@@ -131,7 +142,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
         tabLayout.getTabAt(SearchFragmentAdapter.MOVIE_TAB_ID).setText(getString(R.string.trendingMovies));
 
-        ServerManager.cleanSearches();
         // movieSearchFragment.showProgressBar();
         ServerManager.getTrending(new Response.Listener<JSONObject>() {
             @Override
@@ -139,7 +149,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
                 try {
                     movies.clear();
                     movies.addAll(parseMovieListFromJson(response.getJSONArray(getString(R.string.results))));
-                    // movieSearchFragment.hideProgressBar();
+                    movieSearchFragment.hideProgressBar();
                     movieSearchFragment.showMovie(movies, "", 1);
                 } catch (JSONException e) {
                     App.showGeneralErrorMessage(getCurrentFocus());
@@ -157,8 +167,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
     private void doSearch(final String query){
 
         tabLayout.getTabAt(SearchFragmentAdapter.MOVIE_TAB_ID).setText(getString(R.string.movies));
-
-        ServerManager.cleanSearches();
 
         ServerManager.searchMovies(query, 1, new Response.Listener<JSONObject>() {
             @Override

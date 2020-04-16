@@ -197,14 +197,4 @@ public class ServerManager {
         return mRequestQueue;
     }
 
-    // Non sono sicuro funzioni come voglio io ahahaahaha
-    public static void cleanSearches() {
-        getRequestQueue().cancelAll(new RequestQueue.RequestFilter() {
-            @Override
-            public boolean apply(Request<?> request) {
-                return request.getUrl().contains("/search/");
-            }
-        });
-    }
-
 }

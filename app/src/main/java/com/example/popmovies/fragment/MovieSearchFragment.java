@@ -71,6 +71,7 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
         });
 
         progressBar = getView().findViewById(R.id.progress_loader);
+        showProgressBar();
     }
 
     /*
