@@ -23,7 +23,7 @@
                 android:id="@+id/userImage"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:src="@drawable/tomatoes"
+                android:src="@drawable/avatar_placeholder"
                 card_view:civ_border_color="#FFFFFF"
                 card_view:civ_border_width="0dp" />
 
@@ -32,7 +32,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="10dp"
-                android:text="Utente"
                 style="@style/userNameSmallStyle" />
 
         </LinearLayout>

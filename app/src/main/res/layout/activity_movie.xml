@@ -70,14 +70,12 @@
                         android:id="@+id/movieTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Title"
                         style="@style/movieTitleBigStyle" />
 
                     <TextView
                         android:id="@+id/movieDirector"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Director"
                         android:textColor="#999999"
                         android:textSize="18sp"
                         app:fontFamily="sans-serif-light" />
@@ -87,7 +85,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:clickable="false"
-                        android:text="@string/LoremIpsum"
                         android:textColor="#000000"
                         android:textSize="18sp"
                         android:layout_marginVertical="10dp"/>
@@ -198,7 +195,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="PopScore:  "
+                                android:text="@string/popscore"
                                 android:textColor="#000000"
                                 android:textSize="20dp"
                                 android:textStyle="bold" />
@@ -207,8 +204,7 @@
                                 android:id="@+id/popScore"
                                 android:layout_width="35dp"
                                 android:layout_height="wrap_content"
-                                android:adjustViewBounds="true"
-                                app:srcCompat="@drawable/love" />
+                                android:adjustViewBounds="true" />
 
                         </LinearLayout>
 
@@ -230,7 +226,6 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="1dp"
                                     android:layout_marginLeft="2dp"
-                                    android:text="0.0"
                                     android:textColor="#000000"
                                     android:textSize="20dp"
                                     android:textStyle="bold" />
@@ -272,8 +267,7 @@
                                 android:id="@+id/seenNumber"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="3dp"
-                                android:text="0"/>
+                                android:layout_marginHorizontal="3dp"/>
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -299,8 +293,7 @@
                                 android:id="@+id/watchlistNumber"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="3dp"
-                                android:text="0"/>
+                                android:layout_marginHorizontal="3dp"/>
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -339,7 +332,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="1dp"
                                 android:layout_marginLeft="2dp"
-                                android:text="0.0"
                                 android:textColor="#000000"
 
                                 android:textSize="20dp"
@@ -373,7 +365,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="1dp"
                                 android:layout_marginLeft="2dp"
-                                android:text="000"
                                 android:textColor="#000000"
                                 android:textSize="20dp"
                                 android:textStyle="bold" />
@@ -406,7 +397,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="1dp"
                                 android:layout_marginLeft="2dp"
-                                android:text="000"
                                 android:textColor="#000000"
                                 android:textSize="20dp"
                                 android:textStyle="bold" />

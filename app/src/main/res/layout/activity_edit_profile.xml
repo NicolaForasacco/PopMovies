@@ -44,7 +44,7 @@
                 android:id="@+id/editImage"
                 android:layout_width="140dp"
                 android:layout_height="140dp"
-                android:src="@drawable/ic_menu_gallery"
+                android:src="@drawable/avatar_placeholder"
                 app:civ_border_color="#FFFFFF"
                 app:civ_border_width="0dp" />
 

@@ -25,7 +25,7 @@
                 android:id="@+id/userImage"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:src="@drawable/tomatoes"
+                android:src="@drawable/avatar_placeholder"
                 app:civ_border_width="0dp"
                 app:civ_border_color="#FFFFFF"
                 android:layout_alignParentTop="true"
@@ -38,7 +38,6 @@
                 android:layout_centerVertical="true"
                 android:layout_marginLeft="10dp"
                 android:layout_toRightOf="@id/userImage"
-                android:text="User 1"
                 style="@style/userNameSmallStyle" />
 
             <ImageView
@@ -81,7 +80,6 @@
 
                 <TextView
                     android:id="@+id/movieTitle"
-                    android:text="Movie title"
                     style="@style/movieTitleSmallStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
@@ -90,8 +88,7 @@
                     android:id="@+id/review"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/reviewStyleBig"
-                    android:text="Review review review review review review review review review review review "/>
+                    style="@style/reviewStyleBig"/>
 
             </LinearLayout>
 
@@ -127,7 +124,6 @@
 
                 <TextView
                     android:id="@+id/likesTxt"
-                    android:text="10"
                     android:layout_marginLeft="10dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
