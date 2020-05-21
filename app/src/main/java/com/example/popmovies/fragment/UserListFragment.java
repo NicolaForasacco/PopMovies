@@ -26,16 +26,22 @@ import java.util.ArrayList;
 
 import static com.facebook.FacebookSdk.getApplicationContext;
 
+/**
+ * Fragment containing a list of user
+ */
 public class UserListFragment extends DialogFragment implements ListUserAdapter.ClickListener{
 
+    /**
+     * Recyclerview which will show the list of users
+     */
     private RecyclerView mRecyclerView;
+
     private ListUserAdapter adapter;
+
     private ArrayList<UserItem> userItems  = new ArrayList<UserItem>();
 
-    // this method create view for your Dialog
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        //inflate layout with recycler view
         return inflater.inflate(R.layout.fragment_userlist, container, false);
     }
 
@@ -50,12 +56,19 @@ public class UserListFragment extends DialogFragment implements ListUserAdapter.
         mRecyclerView.setAdapter(adapter);
     }
 
+    /**
+     * Remove all the user item from the list and notify the adapter
+     */
     public void cleanList(){
         this.userItems.clear();
         if(adapter != null)
             adapter.notifyDataSetChanged();
     }
 
+    /**
+     * Show the passed users item in the list
+     * @param users
+     */
     public void showUsers(ArrayList<UserItem> users) {
 
         this.userItems.clear();
@@ -63,6 +76,11 @@ public class UserListFragment extends DialogFragment implements ListUserAdapter.
         adapter.notifyDataSetChanged();
     }
 
+    /**
+     * Callback called when the user click on a follow/unfollow button
+     * @param view
+     * @param position
+     */
     @Override
     public void onClick(View view, final int position) {
         UserItem userItem = adapter.getItems().get(position);
@@ -71,6 +89,7 @@ public class UserListFragment extends DialogFragment implements ListUserAdapter.
             @Override
             public void onResponse(JSONObject response) {
 
+                //change the follow/unfollow state of the user selected and notify the change
                 adapter.getItems().get(position).setFollowing(!adapter.getItems().get(position).isFollowing());
                 adapter.notifyDataSetChanged();
             }

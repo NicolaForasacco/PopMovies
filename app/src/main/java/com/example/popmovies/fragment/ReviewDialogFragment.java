@@ -17,6 +17,9 @@ import androidx.fragment.app.DialogFragment;
 import com.example.popmovies.R;
 import com.example.popmovies.model.ReviewItem;
 
+/**
+ * Dialogfragment showing the review menu
+ */
 public class ReviewDialogFragment extends DialogFragment {
 
     private boolean isProgressBarShowingAtStart = false;
@@ -28,14 +31,10 @@ public class ReviewDialogFragment extends DialogFragment {
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        // Get the layout inflater
         LayoutInflater inflater = requireActivity().getLayoutInflater();
 
-        // Inflate and set the layout for the dialog
-        // Pass null as the parent view because its going in the dialog layout
         View dialogView = inflater.inflate(R.layout.fragment_dialog_review, null);
         builder.setView(dialogView)
-                // Add action buttons
                 .setPositiveButton(getContext().getString(R.string.done), null)
                 .setNegativeButton(getContext().getString(R.string.back), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
@@ -133,6 +132,10 @@ public class ReviewDialogFragment extends DialogFragment {
         }
     }
 
+    /**
+     * Highlight the icon which refer to the corresponding popscore passed
+     * @param score
+     */
     private void setPopScoreAlpha(ReviewItem.PopScore score){
         switch (score){
             case AWFUL:
@@ -173,15 +176,11 @@ public class ReviewDialogFragment extends DialogFragment {
         return review;
     }
 
-    /* The activity that creates an instance of this dialog fragment must
-     * implement this interface in order to receive event callbacks.
-     * Each method passes the DialogFragment in case the host needs to query it. */
     public interface NoticeDialogListener {
         public void onDialogPositiveClick(DialogFragment dialog);
         public void onDialogNegativeClick(DialogFragment dialog);
     }
 
-    // Use this instance of the interface to deliver action events
     NoticeDialogListener listener;
 
     public void showProgressBar(){

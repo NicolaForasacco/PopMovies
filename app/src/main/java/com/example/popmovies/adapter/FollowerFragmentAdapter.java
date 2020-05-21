@@ -17,6 +17,9 @@ import com.example.popmovies.utils.ServerManager;
 
 import org.json.JSONObject;
 
+/**
+ * Adapter for the two fragment in the follower Activity
+ */
 public class FollowerFragmentAdapter extends FragmentPagerAdapter{
 
     public static final int FOLLOWER_TAB_ID = 0, FOLLOWED_TAB_ID = 1, TAB_NUM = 2;
@@ -29,7 +32,6 @@ public class FollowerFragmentAdapter extends FragmentPagerAdapter{
         mContext = context;
     }
 
-    // This determines the fragment for each tab
     @Override
     public Fragment getItem(int position) {
         if (position == FOLLOWER_TAB_ID) {
@@ -43,16 +45,13 @@ public class FollowerFragmentAdapter extends FragmentPagerAdapter{
         }
     }
 
-    // This determines the number of tabs
     @Override
     public int getCount() {
         return TAB_NUM;
     }
 
-    // This determines the title for each tab
     @Override
     public CharSequence getPageTitle(int position) {
-        // Generate title based on item position
         switch (position) {
             case FOLLOWER_TAB_ID:
                 return mContext.getString(R.string.Follower);

@@ -28,13 +28,24 @@ import java.util.ArrayList;
 
 import static com.example.popmovies.utils.App.getContext;
 
+/**
+ * Adapter that bind user data to the view
+ */
 public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
+    /**
+     * Listener called when the user click on a follow/unfollow button
+     */
     private final ClickListener followClickListener;
+
     protected final int loggedUserId;
+
     private ArrayList<UserItem> items = new ArrayList<UserItem>();
 
 
+    /**
+     * View holder of each single user item in the list
+     */
     public static class UserViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
         public TextView userName;
@@ -53,6 +64,11 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
             itemView.setOnClickListener(this);
         }
 
+        /**
+         * Setup the view using the user details
+         * @param userItem
+         * @param loggedUserId
+         */
         public void setDetails(final UserItem userItem, int loggedUserId){
             userName.setText(userItem.getName());
             ServerManager.getImage(userItem.getImageUrl(),userImg,R.drawable.avatar_placeholder);
@@ -73,12 +89,14 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
                 followBtn.setVisibility(View.GONE);
 
             if(!userItem.isFollowing()) {
+                //If the logged user is not following this user
                 followBtn.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_person_add_white_24dp,0,0,0);
                 followBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getContext(), R.color.colorAccent)));
                 followBtn.setTextColor(Color.WHITE);
                 followBtn.setText(getContext().getString(R.string.follow));
             }
             else {
+                //If the logged user is following this user
                 followBtn.setCompoundDrawablesWithIntrinsicBounds(0,0,0,0);
                 followBtn.setBackgroundTintList(ColorStateList.valueOf(Color.WHITE));
                 followBtn.setTextColor(getContext().getResources().getColor(R.color.colorAccent));
@@ -96,8 +114,7 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         }
 
         @Override
-        public void onClick(View view) {
-        }
+        public void onClick(View view) {}
     }
 
     public ListUserAdapter(ArrayList<UserItem> items, ClickListener listener, int loggedUserId) {
@@ -106,8 +123,11 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         this.loggedUserId = loggedUserId;
     }
 
-    public interface ClickListener {
 
+    /**
+     * Parent activity will implement this method to respond to click events on the follow/unfollow button
+     */
+    public interface ClickListener {
         void onClick(View view, int position);
     }
 

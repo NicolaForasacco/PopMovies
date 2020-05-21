@@ -22,8 +22,16 @@ import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
+/**
+ * Adapter that bind review data to the view
+ */
 public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+    /**
+     * Listener notified when the user click on the like button
+     */
     private final LikeClickListener likeListener;
+
     private ArrayList<ReviewItem> items = new ArrayList<ReviewItem>();
 
     @Override
@@ -31,18 +39,20 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         return super.getItemViewType(position);
     }
 
-    // Provide a reference to the views for each data item
-    // Complex data items may need more than one view per item, and
-    // you provide access to all the views for a data item in a view holder
+    /**
+     * Parent activity will implement this method to respond to click events on the like button
+     */
     public interface LikeClickListener {
 
         void onClick(View view, int position);
     }
 
+    /**
+     * View holder of each single review item in the list
+     */
     public static class NewReviewViewHolder extends RecyclerView.ViewHolder {
 
         private final RelativeLayout likeLyt;
-        // each data item is just a string in this case
         public TextView userTxt, reviewTxt, likeTxt;
         public ImageView popScoreImg, userImg, likeImg;
 
@@ -64,11 +74,16 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
             this.context = context;
         }
 
+        /**
+         * Setup the view using the review details
+         * @param review
+         */
         public void setDetails(final ReviewItem review){
 
             userTxt.setText(review.getUser().getName());
             reviewTxt.setText(review.getReview());
 
+            // on the user click the text of the review is shown completely
             reviewTxt.setOnClickListener(new View.OnClickListener() {
                 boolean fullShowed = false;
                 @Override
@@ -132,7 +147,6 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         this.likeListener = listener;
     }
 
-    // Create new views (invoked by the layout manager)
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent,
                                                       int viewType) {
@@ -148,7 +162,6 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         ((NewReviewViewHolder) viewHolder).setDetails(items.get(position));
     }
 
-    // Return the size of your dataset (invoked by the layout manager)
     @Override
     public int getItemCount() {
         return items.size();

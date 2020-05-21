@@ -10,6 +10,9 @@ import com.example.popmovies.R;
 import com.example.popmovies.fragment.FeedFragment;
 import com.example.popmovies.fragment.WatchListFragment;
 
+/**
+ * PageAdapter used in the main activity to show the feed fragment or the watchlist fragment
+ */
 public class MainFragmentPagerAdapter extends FragmentPagerAdapter {
 
     private Context mContext;
@@ -21,7 +24,6 @@ public class MainFragmentPagerAdapter extends FragmentPagerAdapter {
         mContext = context;
     }
 
-    // This determines the fragment for each tab
     @Override
     public Fragment getItem(int position) {
         if (position == 0) {
@@ -35,13 +37,11 @@ public class MainFragmentPagerAdapter extends FragmentPagerAdapter {
         }
     }
 
-    // This determines the number of tabs
     @Override
     public int getCount() {
         return 2;
     }
 
-    // This determines the title for each tab
     @Override
     public CharSequence getPageTitle(int position) {
         // Generate title based on item position

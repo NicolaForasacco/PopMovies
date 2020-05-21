@@ -17,6 +17,9 @@ import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
+/**
+ * Adapter that bind movie data to the view
+ */
 public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.ViewHolder> {
 
     private Context context;
@@ -24,14 +27,12 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
     private LayoutInflater mInflater;
     private ItemClickListener mClickListener;
 
-    // data is passed into the constructor
     public GridMovieAdapter(Context context, ArrayList<MovieItem> movies) {
         this.mInflater = LayoutInflater.from(context);
         this.movies = movies;
         this.context = context;
     }
 
-    // inflates the cell layout from xml when needed
     @Override
     @NonNull
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -39,7 +40,6 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
         return new ViewHolder(view);
     }
 
-    // binds the data to the TextView in each cell
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         MovieItem movie = movies.get(position);
@@ -53,13 +53,14 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
             holder.movieStatus.setImageDrawable(ResourceManager.getPopScoreImage(movie.getMyPopScore()));
     }
 
-    // total number of cells
     @Override
     public int getItemCount() {
         return movies.size();
     }
 
-    // stores and recycles views as they are scrolled off screen
+    /**
+     * View holder of each single movie item
+     */
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener {
         ImageView poster, movieStatus;
 
@@ -85,17 +86,17 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
         }
     }
 
-    // convenience method for getting data at click position
     public MovieItem getItem(int id) {
         return movies.get(id);
     }
 
-    // allows clicks events to be caught
     public void setClickListener(ItemClickListener itemClickListener) {
         this.mClickListener = itemClickListener;
     }
 
-    // parent activity will implement this method to respond to click events
+    /**
+     * Parent activity will implement this method to respond to click events on the movie view
+     */
     public interface ItemClickListener {
         void onItemClick(View view, int position);
         void onItemLongClick(View view, int position);

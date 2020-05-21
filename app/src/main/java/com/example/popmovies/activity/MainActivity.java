@@ -42,6 +42,10 @@ public class MainActivity extends AppCompatActivity {
 
     private PreferencesManager pref;
     private SQLiteHandler db;
+
+    /**
+     * UserItem of the user logged in
+     */
     private UserItem user;
 
     @Override
@@ -53,6 +57,8 @@ public class MainActivity extends AppCompatActivity {
         db = new SQLiteHandler(getApplicationContext());
 
         if(!LoginManager.logged() || !pref.isLoggedIn()){
+
+            // If the user didn't log in
             startActivity(new Intent(getApplicationContext(), LoginActivity.class));
             finish();
         } else {
@@ -62,6 +68,10 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+
+    /**
+     * Setup of the interface elements of the current activity
+     */
     private void userInterfaceInit(){
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -71,19 +81,20 @@ public class MainActivity extends AppCompatActivity {
 
         setUpDrawer(toolbar);
 
-        // Create an adapter that knows which fragment should be shown on each page
         MainFragmentPagerAdapter adapter = new MainFragmentPagerAdapter(this, getSupportFragmentManager());
 
         ViewPager viewPager = findViewById(R.id.viewPager);
 
-        // Set the adapter onto the view pager
         viewPager.setAdapter(adapter);
 
-        // Give the TabLayout the ViewPager
         TabLayout tabLayout = findViewById(R.id.tab_slides);
         tabLayout.setupWithViewPager(viewPager);
     }
 
+    /**
+     * Setup of the side menu
+     * @param toolbar
+     */
     private void setUpDrawer(Toolbar toolbar){
 
         final DrawerLayout drawer = findViewById(R.id.drawer_layout);
@@ -159,7 +170,6 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.main, menu);
         return true;
     }
@@ -173,8 +183,6 @@ public class MainActivity extends AppCompatActivity {
                 return true;
 
             default:
-                // If we got here, the user's action was not recognized.
-                // Invoke the superclass to handle it.
                 return super.onOptionsItemSelected(item);
 
         }

@@ -25,15 +25,28 @@ import java.util.ArrayList;
 
 
 /**
- * A simple {@link Fragment} subclass.
+ * Fragment containing the watchlist
  */
 public class WatchListFragment extends Fragment implements GridMovieAdapter.ItemClickListener{
 
     private SQLiteHandler db;
-    private RecyclerView gridMovie;
-    private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
-    private GridMovieAdapter gridMovieAdapter;
     private PreferencesManager pref;
+
+    /**
+     * the recyclerview (grid) which show the movies
+     */
+    private RecyclerView gridMovie;
+
+    private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+
+    /**
+     * Adapter for the movie grid
+     */
+    private GridMovieAdapter gridMovieAdapter;
+
+    /**
+     * Layout which detect the swipe by the user on the list
+     */
     private SwipeRefreshLayout refreshLyt;
 
     public WatchListFragment() {}
@@ -41,7 +54,6 @@ public class WatchListFragment extends Fragment implements GridMovieAdapter.Item
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_watch_list, container, false);
     }
 
@@ -53,12 +65,12 @@ public class WatchListFragment extends Fragment implements GridMovieAdapter.Item
         pref = new PreferencesManager(getContext());
 
         gridMovie = view.findViewById(R.id.movieWatchList);
-        gridMovie.setLayoutManager(new GridLayoutManager(getContext(),pref.getGridDim()));
+        gridMovie.setLayoutManager(new GridLayoutManager(getContext(), pref.getGridDim()));
         gridMovieAdapter = new GridMovieAdapter(getContext(), movies);
         gridMovieAdapter.setClickListener(this);
         gridMovie.setAdapter(gridMovieAdapter);
 
-        refreshLyt = (SwipeRefreshLayout)view.findViewById(R.id.refreshLayout);
+        refreshLyt = view.findViewById(R.id.refreshLayout);
         refreshLyt.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
             public void onRefresh() {
@@ -75,6 +87,9 @@ public class WatchListFragment extends Fragment implements GridMovieAdapter.Item
         updateMoviesList();
     }
 
+    /**
+     * Update the movie list by getting it from the db and notifying the adapter
+     */
     private void updateMoviesList(){
         movies.clear();
         movies.addAll(db.getWatchList(pref.loggedUser()));
@@ -82,11 +97,21 @@ public class WatchListFragment extends Fragment implements GridMovieAdapter.Item
         refreshLyt.setRefreshing(false);
     }
 
+    /**
+     * Callback that open the movie activity when the user click on the movie
+     * @param view
+     * @param position
+     */
     @Override
     public void onItemClick(View view, int position) {
         App.openMovieActivity(gridMovieAdapter.getItem(position));
     }
 
+    /**
+     * Callback that open the quick option dialog when the user click on the movie
+     * @param view
+     * @param position
+     */
     @Override
     public void onItemLongClick(View view, int position) {
         MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());

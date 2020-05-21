@@ -29,14 +29,30 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/**
+ * Fragment containing the grid view for the searched movies
+ */
 public class MovieSearchFragment extends Fragment implements GridMovieAdapter.ItemClickListener {
 
+    /**
+     * the recyclerview (grid) which show the movies
+     */
     private RecyclerView gridMovie;
+
     private final ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+
+    /**
+     * Adapter for the user grid
+     */
     private GridMovieAdapter gridMovieAdapter;
-    private String  query;
+
+    private String query;
     private int totalPages, nextPage;
     private boolean isLoading, hasMorePages, isRefreshing;
+
+    /**
+     * Progress bar showed during the http request
+     */
     private ProgressBar progressBar;
 
     public MovieSearchFragment() {}
@@ -44,7 +60,6 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_movie_search, container, false);
     }
 
@@ -63,6 +78,7 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
 
+                // If the user reach the bottom of the view by scrolling
                 if (((GridLayoutManager)gridMovie.getLayoutManager()).findLastVisibleItemPosition() + 1 == gridMovieAdapter.getItemCount() && !isLoading) {
                     getNextPageMoviesFromServer();
                 } else
@@ -74,16 +90,19 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
         showProgressBar();
     }
 
-    /*
-     * Metodo utilizzato dall'esterno per aggiornare la lista di film da mostrare (?)
-     * */
+    /**
+     * Add all the movies passed to the movie list and update the adapter to show them
+     * @param movies
+     * @param query
+     * @param total_pages
+     */
     public void showMovie(ArrayList<MovieItem> movies, String query, int total_pages) {
 
         this.movies.clear();
         this.movies.addAll(movies);
         gridMovieAdapter.notifyDataSetChanged();
 
-        // Setup per lo scroll infinito
+        // Setup for the infinite scroll
         this.query = query;
         this.totalPages = total_pages;
         this.nextPage = 2;
@@ -92,6 +111,11 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
         this.isRefreshing = false;
     }
 
+    /**
+     * Request the movies which have not been loaded in the current query request
+     * (More movies could be present in the server in the next page, due to the last query request
+     *  which obtained too much off them from the Movie Api)
+     */
     public void getNextPageMoviesFromServer(){
 
         isLoading = true;
@@ -102,13 +126,13 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
                 @Override
                 public void onResponse(JSONObject response) {
                     try {
-                        // Aggiungo i nuovi risultati
+                        // New results added
                         JSONArray moviesArray = response.getJSONArray(getString(R.string.results));
                         for (int i = 0; i < moviesArray.length(); i++)
                             movies.add(new MovieItem(moviesArray.getJSONObject(i)));
                         gridMovieAdapter.notifyDataSetChanged();
 
-                        // Controlla se ci sono altre chiamate da fare
+                        // Check if there are more pages to request
                         nextPage++;
                         hasMorePages = nextPage <= totalPages;
                         if (hasMorePages)
@@ -121,7 +145,6 @@ public class MovieSearchFragment extends Fragment implements GridMovieAdapter.It
                 @Override
                 public void onErrorResponse(VolleyError error) {
                     App.showGeneralErrorMessage(null);
-
                 }
             });
         }

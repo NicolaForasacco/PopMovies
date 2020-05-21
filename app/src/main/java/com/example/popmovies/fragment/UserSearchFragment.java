@@ -21,20 +21,33 @@ import com.example.popmovies.utils.App;
 
 import java.util.ArrayList;
 
+/**
+ * Fragment containing the grid view for the searched users
+ */
 public class UserSearchFragment extends Fragment implements GridUserAdapter.ItemClickListener{
 
+    /**
+     * the recyclerview (grid) which show the users
+     */
     private RecyclerView gridUser;
-    private ArrayList<UserItem> users = new ArrayList<UserItem>();
-    private GridUserAdapter gridUserAdapter;
-    private ProgressBar progressBar;
 
+    private ArrayList<UserItem> users = new ArrayList<UserItem>();
+
+    /**
+     * Adapter for the user grid
+     */
+    private GridUserAdapter gridUserAdapter;
+
+    /**
+     * Progress bar showed during the http request
+     */
+    private ProgressBar progressBar;
 
     public UserSearchFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_user_search, container, false);
     }
 
@@ -51,9 +64,10 @@ public class UserSearchFragment extends Fragment implements GridUserAdapter.Item
         progressBar = getView().findViewById(R.id.progress_loader);
     }
 
-    /*
-    * Metodo utilizzato dall'esterno per aggiornare la lista di utenti da mostrare (?)
-    * */
+    /**
+     * Add all the users passed to the user list and update the adapter to show them
+     * @param users
+     */
     public void showUsers(ArrayList<UserItem> users) {
 
         this.users.clear();
@@ -61,6 +75,11 @@ public class UserSearchFragment extends Fragment implements GridUserAdapter.Item
         gridUserAdapter.notifyDataSetChanged();
     }
 
+    /**
+     * Callback that open the user activity when it's detected a click on a user
+     * @param view
+     * @param position
+     */
     @Override
     public void onItemClick(View view, int position) {
         App.openUserActivity(gridUserAdapter.getItem(position));

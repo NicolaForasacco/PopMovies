@@ -16,6 +16,9 @@ import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
+/**
+ * Adapter that bind user data to the view
+ */
 public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.UserViewHolder> {
 
     private LayoutInflater mInflater;
@@ -24,14 +27,12 @@ public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.UserVi
     private Context context;
     private ArrayList<UserItem> users;
 
-    // data is passed into the constructor
     public GridUserAdapter(Context context, ArrayList<UserItem> users) {
         this.mInflater = LayoutInflater.from(context);
         this.users = users;
         this.context = context;
     }
 
-    // inflates the cell layout from xml when needed
     @Override
     @NonNull
     public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -39,27 +40,27 @@ public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.UserVi
         return new UserViewHolder(view);
     }
 
-    // binds the data to the TextView in each cell
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         UserItem user = users.get(position);
 
         holder.name.setText(user.getName());
 
-        /*if(user.getImage() != null)
+        /* TODO da togliere? if(user.getImage() != null)
             holder.image.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));*/
 
         if(!user.getImageUrl().isEmpty())
             ServerManager.getImage(user.getImageUrl(), holder.image, R.drawable.avatar_placeholder);
     }
 
-    // total number of cells
     @Override
     public int getItemCount() {
         return users.size();
     }
 
-    // stores and recycles views as they are scrolled off screen
+    /**
+     * View holder of each single user item in the grid
+     */
     public class UserViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         ImageView image;
         TextView name;
@@ -79,17 +80,17 @@ public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.UserVi
         }
     }
 
-    // convenience method for getting data at click position
     public UserItem getItem(int id) {
         return users.get(id);
     }
 
-    // allows clicks events to be caught
     public void setClickListener(GridUserAdapter.ItemClickListener itemClickListener) {
         this.mClickListener = itemClickListener;
     }
 
-    // parent activity will implement this method to respond to click events
+    /**
+     * Parent activity will implement this method to respond to click events on the user view
+     */
     public interface ItemClickListener {
         void onItemClick(View view, int position);
     }

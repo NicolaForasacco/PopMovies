@@ -32,11 +32,21 @@ import java.util.ArrayList;
 
 public class SearchActivity extends AppCompatActivity implements SearchView.OnQueryTextListener{
 
+    /**
+     * View in the menu toolbar where the user write the query string
+     */
     private SearchView searchView;
-    private MenuItem myActionMenuItem;
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
     private ArrayList<UserItem> users = new ArrayList<UserItem>();
+
+    /**
+     * Fragment containing the grid of movies searched
+     */
     private MovieSearchFragment movieSearchFragment;
+
+    /**
+     * Fragment containing the grid of users searched
+     */
     private UserSearchFragment userSearchFragment;
     private TabLayout tabLayout;
 
@@ -73,7 +83,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.search_option_menu, menu);
 
-        myActionMenuItem = menu.findItem( R.id.search);
+        MenuItem myActionMenuItem = menu.findItem( R.id.search);
         myActionMenuItem.expandActionView();
 
         searchView = (SearchView) myActionMenuItem.getActionView();
@@ -105,7 +115,7 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     @Override
     public boolean onQueryTextSubmit(String query) {
-        //progressBar.setVisibility(View.VISIBLE);
+        //TODO da togliere? progressBar.setVisibility(View.VISIBLE);
         //doSearch(query);
         return false;
     }
@@ -138,11 +148,14 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         return false;
     }
 
+    /**
+     * Show trending movies on the grid
+     */
     private void showTrending(){
 
         tabLayout.getTabAt(SearchFragmentAdapter.MOVIE_TAB_ID).setText(getString(R.string.trendingMovies));
 
-        // movieSearchFragment.showProgressBar();
+        //TODO da togliere? movieSearchFragment.showProgressBar();
         ServerManager.getTrending(new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
@@ -164,6 +177,10 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         });
     }
 
+    /**
+     * Do a research of movies and user corresponding to the query string and show them on the grid
+     * @param query
+     */
     private void doSearch(final String query){
 
         tabLayout.getTabAt(SearchFragmentAdapter.MOVIE_TAB_ID).setText(getString(R.string.movies));
@@ -209,6 +226,12 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         });
     }
 
+    /**
+     * Parse a jsonarray of movies and return the corresponding array list of MovieItem
+     * @param moviesArray
+     * @return
+     * @throws JSONException
+     */
     private ArrayList<MovieItem> parseMovieListFromJson(JSONArray moviesArray) throws JSONException {
 
         ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
@@ -219,6 +242,12 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         return movies;
     }
 
+    /**
+     * Parse a jsonarray of users and return the corresponding array list of UserItem
+     * @param usersArray
+     * @return
+     * @throws JSONException
+     */
     private ArrayList<UserItem> parseUserListFromJson(JSONArray usersArray) throws JSONException {
 
         ArrayList<UserItem> users = new ArrayList<UserItem>();

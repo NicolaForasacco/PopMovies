@@ -100,6 +100,9 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
             Toast.makeText(getApplicationContext(), "Errore", Toast.LENGTH_SHORT).show();
     }
 
+    /**
+     * Request to the server to confirm the user login and start of the Main Activity
+     */
     private void next() {
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
             @Override
@@ -120,7 +123,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
         Response.ErrorListener error = new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
-                Toast.makeText(App.getContext(), "Something went wrong", Toast.LENGTH_LONG);
+                App.showGeneralErrorMessage(getCurrentFocus());
             }
         };
 

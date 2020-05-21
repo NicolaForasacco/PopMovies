@@ -24,6 +24,9 @@ import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
+/**
+ * Adapter that bind the various type of feed item to the main view
+ */
 public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final LikeClickListener likeListener;
     private ArrayList<FeedItem> items;
@@ -44,12 +47,11 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             return super.getItemViewType(position);
     }
 
-    // Provide a reference to the views for each data item
-    // Complex data items may need more than one view per item, and
-    // you provide access to all the views for a data item in a view holder
+    /**
+     * View holder for each new follow item
+     */
     public static class FollowViewHolder extends RecyclerView.ViewHolder {
 
-        // each data item is just a string in this case
         public TextView followerTxt, followedTxt, dateTxt;
         public ImageView followerImage;
 
@@ -61,6 +63,10 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             dateTxt = v.findViewById(R.id.date);
         }
 
+        /**
+         * Setup the view using the followfeed item details
+         * @param item
+         */
         public void setDetails(final FeedItem item){
             final FollowFeedItem followFeedItem = (FollowFeedItem)item;
 
@@ -94,11 +100,13 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         void onClick(View view, int position);
     }
 
+    /**
+     * View holder for each new review item
+     */
     public static class NewReviewViewHolder extends RecyclerView.ViewHolder {
 
         private final LinearLayout likeLyt;
 
-        // each data item is just a string in this case
         public TextView userTxt, movieTitleTxt, reviewTxt, likeTxt, dateTxt;
         public ImageView posterImg, popScoreImg, userImg, likeImg;
 
@@ -123,6 +131,10 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             this.context = context;
         }
 
+        /**
+         * Setup the view using the review item details
+         * @param item
+         */
         public void setDetails(final FeedItem item){
 
             final ReviewItem review = (ReviewItem) item;
@@ -140,6 +152,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             dateTxt.setText(review.getDateStringFromNow());
 
             if(review.getReview().equals("") || review.getPopScore() == ReviewItem.PopScore.NONE){
+                //if there is no text review or no score the movie plot will be shown instead
                 reviewTxt.setText(review.getMovie().getPlot());
                 reviewTxt.setOnClickListener(movieClick);
             }else{
@@ -206,8 +219,11 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
+    /**
+     * View holder for each new addtowatchlist item
+     */
     public static class AddToWatchlistViewHolder extends RecyclerView.ViewHolder {
-        // each data item is just a string in this case
+
         public TextView userTxt, movieTitleTxt, plotTxt, dateTxt;
         public ImageView posterImg, userImg;
 
@@ -222,6 +238,10 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             dateTxt = v.findViewById(R.id.date);
         }
 
+        /**
+         * Setup the view using the AddToWatchListFeed item details
+         * @param item
+         */
         public void setDetails(final FeedItem item){
 
             AddToWatchListFeedItem review = (AddToWatchListFeedItem) item;
@@ -262,10 +282,8 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         this.likeListener = listener;
     }
 
-    // Create new views (invoked by the layout manager)
     @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent,
-                                                      int viewType) {
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         View view;
         RecyclerView.ViewHolder viewHolder;
         switch (viewType){
@@ -288,6 +306,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
         return  viewHolder;
     }
+
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int position) {
         if (getItemViewType(position) == TYPE_FOLLOW) {
@@ -299,7 +318,6 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
-    // Return the size of your dataset (invoked by the layout manager)
     @Override
     public int getItemCount() {
         return items.size();

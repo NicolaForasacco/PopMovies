@@ -28,6 +28,9 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/**
+ * Activity which shows all the movie seen by a user
+ */
 public class AllMoviesActivity extends AppCompatActivity implements GridMovieAdapter.ItemClickListener {
 
     private static int PAGE_LENGTH = 6;
@@ -55,7 +58,7 @@ public class AllMoviesActivity extends AppCompatActivity implements GridMovieAda
 
         recyclerView = findViewById(R.id.movies);
         recyclerView.setLayoutManager(new GridLayoutManager(getApplicationContext(), new PreferencesManager(getApplicationContext()).getGridDim()));
-        moviesAdapter = new GridMovieAdapter(getApplicationContext(),movies);
+        moviesAdapter = new GridMovieAdapter(getApplicationContext(), movies);
         moviesAdapter.setClickListener(this);
         recyclerView.setAdapter(moviesAdapter);
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -68,11 +71,13 @@ public class AllMoviesActivity extends AppCompatActivity implements GridMovieAda
             }
         });
 
-
-
         getAllSeenMovies(user.getIdUser());
     }
 
+    /**
+     * Do a server request to get all the ids of movies seen by the user
+     * @param userId
+     */
     private void getAllSeenMovies(int userId){
         ServerManager.getAllSeenMovies(userId, new Response.Listener<JSONObject>() {
             @Override
@@ -94,6 +99,10 @@ public class AllMoviesActivity extends AppCompatActivity implements GridMovieAda
         });
     }
 
+    /**
+     * Get the movies details from the server and show them
+     * @param start the index of the first movie in the list in the current page
+     */
     private void getMovieInfo(int start){
         isLoading = true;
 

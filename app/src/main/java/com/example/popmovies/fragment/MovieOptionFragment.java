@@ -32,6 +32,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+/**
+ * Fragment containing the quick option menu for the movies
+ */
 public class MovieOptionFragment extends BottomSheetDialogFragment implements ReviewDialogFragment.NoticeDialogListener{
 
     private MovieItem movie;
@@ -39,26 +42,6 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
     private PreferencesManager pref;
     private ImageView watchListBtn, seenBtn;
     private View optionsLyt, progressBar;
-
-    /*@Override
-    public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        // Get the layout inflater
-        LayoutInflater inflater = requireActivity().getLayoutInflater();
-
-        // Inflate and set the layout for the dialog
-        // Pass null as the parent view because its going in the dialog layout
-        View dialogView = inflater.inflate(R.layout.fragment_dialog_movie_option, null);
-        builder.setView(dialogView).setNegativeButton(getContext().getString(R.string.back), new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int id) {
-                dialog.cancel();
-            }
-        });
-
-        Dialog d = builder.create();
-        onViewCreated(dialogView, savedInstanceState);
-        return d;
-    }*/
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -125,6 +108,9 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         });
     }
 
+    /**
+     * Delete the movie from the watchlist in the client and server db
+     */
     private void deleteMovieFromWatchlist(){
         ServerManager.deleteFromWatchlist(movie.getId(), new Response.Listener<JSONObject>() {
             @Override
@@ -142,6 +128,9 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         });
     }
 
+    /**
+     * Put the movie in watchlist in the client and server db
+     */
     private void putMovieInWatchlist(){
 
         ServerManager.putInWatchlist(movie.getId(), new Response.Listener<JSONObject>() {
@@ -162,6 +151,10 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         });
     }
 
+    /**
+     * Show the review fragment
+     * @param review
+     */
     private void showReviewForm(ReviewItem review){
         ReviewDialogFragment reviewDialog;
 
@@ -174,6 +167,10 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         reviewDialog.show(getFragmentManager(),"ReviewDialog");
     }
 
+    /**
+     * Delete the review of the movie made by the user
+     * @param userId
+     */
     private void removeReview(final int userId){
         ServerManager.unSeen(movie.getId(), new Response.Listener<JSONObject>() {
             @Override
@@ -195,6 +192,11 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         });
     }
 
+    /**
+     * Send a new review made by the user to the server
+     * @param review
+     * @param dialog
+     */
     private void sendReview(final ReviewItem review, final ReviewDialogFragment dialog){
 
         try {
@@ -233,6 +235,9 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
     }
 
 
+    /**
+     * Send an empty review to the server in order to check the movie as seen
+     */
     private void sendEmptyReview(){
 
         ReviewDialogFragment emptyDialog = new ReviewDialogFragment(null,true);
@@ -245,6 +250,10 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         sendReview(myReview, emptyDialog);
     }
 
+    /**
+     * Callback for a click on the positive button in the reviewdialogfragment
+     * @param dialog
+     */
     @Override
     public void onDialogPositiveClick(DialogFragment dialog) {
 
@@ -262,6 +271,10 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         sendReview(myReview, dialogFragment);
     }
 
+    /**
+     * Callback for a click on the negative button in the reviewdialogfragment
+     * @param dialog
+     */
     @Override
     public void onDialogNegativeClick(DialogFragment dialog) {
         safeCloseDialog(dialog);
@@ -278,11 +291,19 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         progressBar.setVisibility(View.GONE);
     }
 
+    /**
+     * Close and cancel the dialog fragment passed
+     * @param dialog
+     */
     private void safeCloseDialog(DialogFragment dialog){
         if(dialog != null && dialog.getDialog() != null)
             dialog.getDialog().cancel();
     }
 
+    /**
+     * Cancel the dialog passed
+     * @param dialog
+     */
     private void safeCloseDialog(Dialog dialog){
         if(dialog != null)
             dialog.cancel();

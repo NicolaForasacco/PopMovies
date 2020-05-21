@@ -15,6 +15,9 @@ import com.example.popmovies.utils.ServerManager;
 
 import java.util.ArrayList;
 
+/**
+ * Adapter that bind the cast item to the view
+ */
 public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private ArrayList<CastItem> cast;
@@ -37,12 +40,10 @@ public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
-    // Provide a suitable constructor (depends on the kind of dataset)
     public CastAdapter(ArrayList<CastItem> cast) {
         this.cast = cast;
     }
 
-    // Create new views (invoked by the layout manager)
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent,
                                                       int viewType) {
@@ -57,7 +58,6 @@ public class CastAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         ((CastAdapter.CastHolder) viewHolder).setDetails(cast.get(position));
     }
 
-    // Return the size of your dataset (invoked by the layout manager)
     @Override
     public int getItemCount() {
         return cast.size();

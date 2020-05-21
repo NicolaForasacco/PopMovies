@@ -38,27 +38,32 @@ import java.util.ArrayList;
 
 
 /**
- * A simple {@link Fragment} subclass.
+ * Fragment containing the feed
  */
 public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListener{
 
+    /**
+     * the recyclerview (grid) which show the feed items
+     */
     private RecyclerView feedList;
+
     private ArrayList<FeedItem> feedItems = new ArrayList<FeedItem>();
+
+    /**
+     * Adapter for the feed items
+     */
     private FeedAdapter feedAdapter;
+
     private PreferencesManager pref;
     private SwipeRefreshLayout refreshLayout;
 
-    public FeedFragment() {
-        // Required empty public constructor
-    }
+    public FeedFragment() {}
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_feed, container, false);
     }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -82,6 +87,9 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
         updateFeed();
     }
 
+    /**
+     * Update the feed doing a request to the server and notifying the adapter with the results
+     */
     public void updateFeed(){
 
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
@@ -107,6 +115,11 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
         ServerManager.feed(1, success, error);
     }
 
+    /**
+     * Parse the possible json results of the server request
+     * @param response
+     * @return
+     */
     private ArrayList<FeedItem> parseFeedItemsFromJson(JSONObject response){
 
         ArrayList<FeedItem> items = new ArrayList<FeedItem>();
