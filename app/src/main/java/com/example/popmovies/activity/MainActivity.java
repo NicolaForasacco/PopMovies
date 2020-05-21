@@ -4,7 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import com.example.popmovies.R;
+import com.example.popmovies.adapter.FeedAdapter;
 import com.example.popmovies.adapter.MainFragmentPagerAdapter;
+import com.example.popmovies.fragment.FeedFragment;
+import com.example.popmovies.fragment.WatchListFragment;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.UserItem;
@@ -47,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
      * UserItem of the user logged in
      */
     private UserItem user;
+    private MainFragmentPagerAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -81,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
 
         setUpDrawer(toolbar);
 
-        MainFragmentPagerAdapter adapter = new MainFragmentPagerAdapter(this, getSupportFragmentManager());
+        adapter = new MainFragmentPagerAdapter(this, getSupportFragmentManager());
 
         ViewPager viewPager = findViewById(R.id.viewPager);
 
@@ -89,6 +93,23 @@ public class MainActivity extends AppCompatActivity {
 
         TabLayout tabLayout = findViewById(R.id.tab_slides);
         tabLayout.setupWithViewPager(viewPager);
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {}
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {}
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+                // if the user click on the tab the corresponding lists will scroll to top
+                if(tab.getPosition() == 0)
+                    ((FeedFragment)adapter.getItem(tab.getPosition())).scrollToTop();
+                else
+                    ((WatchListFragment)adapter.getItem(tab.getPosition())).scrollToTop();
+            }
+        });
     }
 
     /**

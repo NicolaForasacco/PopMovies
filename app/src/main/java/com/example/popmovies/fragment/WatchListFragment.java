@@ -98,6 +98,11 @@ public class WatchListFragment extends Fragment implements ItemClickListener {
         refreshLyt.setRefreshing(false);
     }
 
+    public void scrollToTop(){
+        if(gridMovie!=null)
+            gridMovie.scrollToPosition(0);
+    }
+
     /**
      * Callback that open the movie activity when the user click on the movie
      * @param view

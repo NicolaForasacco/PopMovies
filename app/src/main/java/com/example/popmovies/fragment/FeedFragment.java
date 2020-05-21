@@ -68,7 +68,6 @@ public class FeedFragment extends Fragment implements ItemClickListener {
         feedList = getView().findViewById(R.id.feedList);
 
         refreshLayout = getView().findViewById(R.id.refreshLayout);
-
         feedAdapter = new FeedAdapter(feedItems, this);
         feedList.setAdapter(feedAdapter);
 
@@ -108,6 +107,11 @@ public class FeedFragment extends Fragment implements ItemClickListener {
         refreshLayout.setRefreshing(true);
 
         ServerManager.feed(1, success, error);
+    }
+
+    public void scrollToTop(){
+        if(feedList!=null)
+            feedList.scrollToPosition(0);
     }
 
     /**
