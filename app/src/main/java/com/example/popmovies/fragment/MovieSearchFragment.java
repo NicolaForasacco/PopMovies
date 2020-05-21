@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.helper.PreferencesManager;
@@ -32,7 +33,7 @@ import java.util.ArrayList;
 /**
  * Fragment containing the grid view for the searched movies
  */
-public class MovieSearchFragment extends Fragment implements GridMovieAdapter.ItemClickListener {
+public class MovieSearchFragment extends Fragment implements ItemClickListener {
 
     /**
      * the recyclerview (grid) which show the movies

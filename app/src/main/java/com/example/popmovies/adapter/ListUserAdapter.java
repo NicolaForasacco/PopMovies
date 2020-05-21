@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.activity.UserActivity;
 import com.example.popmovies.model.UserItem;
@@ -36,7 +37,7 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     /**
      * Listener called when the user click on a follow/unfollow button
      */
-    private final ClickListener followClickListener;
+    private final ItemClickListener followClickListener;
 
     protected final int loggedUserId;
 
@@ -51,9 +52,9 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         public TextView userName;
         public ImageView userImg;
         public Button followBtn;
-        private ClickListener followClickListener;
+        private ItemClickListener followClickListener;
 
-        public UserViewHolder(@NonNull View itemView, ClickListener followClickListener) {
+        public UserViewHolder(@NonNull View itemView, ItemClickListener followClickListener) {
             super(itemView);
 
             userName = itemView.findViewById(R.id.userName);
@@ -108,7 +109,7 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
             followBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    followClickListener.onClick(view,getAdapterPosition());
+                    followClickListener.onItemClick(view,getAdapterPosition());
                 }
             });
         }
@@ -117,18 +118,10 @@ public class ListUserAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         public void onClick(View view) {}
     }
 
-    public ListUserAdapter(ArrayList<UserItem> items, ClickListener listener, int loggedUserId) {
+    public ListUserAdapter(ArrayList<UserItem> items, ItemClickListener listener, int loggedUserId) {
         this.items = items;
         this.followClickListener = listener;
         this.loggedUserId = loggedUserId;
-    }
-
-
-    /**
-     * Parent activity will implement this method to respond to click events on the follow/unfollow button
-     */
-    public interface ClickListener {
-        void onClick(View view, int position);
     }
 
     @NonNull

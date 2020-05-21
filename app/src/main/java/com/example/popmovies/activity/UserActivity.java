@@ -20,6 +20,7 @@ import android.widget.TextView;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.FollowerFragmentAdapter;
 import com.example.popmovies.adapter.GridMovieAdapter;
@@ -39,7 +40,7 @@ import java.util.ArrayList;
 
 import static com.example.popmovies.utils.App.getContext;
 
-public class UserActivity extends AppCompatActivity implements GridMovieAdapter.ItemClickListener{
+public class UserActivity extends AppCompatActivity implements ItemClickListener {
 
     private PreferencesManager pref;
     private UserItem user;

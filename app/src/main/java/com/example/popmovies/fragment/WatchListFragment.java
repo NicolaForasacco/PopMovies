@@ -14,6 +14,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.helper.PreferencesManager;
@@ -27,7 +28,7 @@ import java.util.ArrayList;
 /**
  * Fragment containing the watchlist
  */
-public class WatchListFragment extends Fragment implements GridMovieAdapter.ItemClickListener{
+public class WatchListFragment extends Fragment implements ItemClickListener {
 
     private SQLiteHandler db;
     private PreferencesManager pref;

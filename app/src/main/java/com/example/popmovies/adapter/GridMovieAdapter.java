@@ -9,6 +9,7 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
@@ -92,13 +93,5 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
 
     public void setClickListener(ItemClickListener itemClickListener) {
         this.mClickListener = itemClickListener;
-    }
-
-    /**
-     * Parent activity will implement this method to respond to click events on the movie view
-     */
-    public interface ItemClickListener {
-        void onItemClick(View view, int position);
-        void onItemLongClick(View view, int position);
     }
 }

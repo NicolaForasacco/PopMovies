@@ -1,5 +1,6 @@
 package com.example.popmovies.adapter;
 
+import android.content.ClipData;
 import android.content.Context;
 import android.graphics.Color;
 import android.text.TextUtils;
@@ -7,13 +8,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.utils.App;
@@ -30,21 +31,13 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
     /**
      * Listener notified when the user click on the like button
      */
-    private final LikeClickListener likeListener;
+    private final ItemClickListener likeListener;
 
     private ArrayList<ReviewItem> items = new ArrayList<ReviewItem>();
 
     @Override
     public int getItemViewType(int position) {
         return super.getItemViewType(position);
-    }
-
-    /**
-     * Parent activity will implement this method to respond to click events on the like button
-     */
-    public interface LikeClickListener {
-
-        void onClick(View view, int position);
     }
 
     /**
@@ -57,9 +50,9 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         public ImageView popScoreImg, userImg, likeImg;
 
         private Context context;
-        private LikeClickListener likeListener;
+        private ItemClickListener likeListener;
 
-        public NewReviewViewHolder(View v, Context context, LikeClickListener listener) {
+        public NewReviewViewHolder(View v, Context context, ItemClickListener listener) {
             super(v);
 
             userTxt = v.findViewById(R.id.userName);
@@ -119,7 +112,7 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
             likeLyt.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    likeListener.onClick(view, getAdapterPosition());
+                    likeListener.onItemClick(view, getAdapterPosition());
                 }
             });
 
@@ -142,7 +135,7 @@ public class ListReviewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
     }
 
 
-    public ListReviewAdapter(ArrayList<ReviewItem> items, LikeClickListener listener) {
+    public ListReviewAdapter(ArrayList<ReviewItem> items, ItemClickListener listener) {
         this.items = items;
         this.likeListener = listener;
     }

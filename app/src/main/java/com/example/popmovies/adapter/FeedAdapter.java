@@ -13,6 +13,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.model.AddToWatchListFeedItem;
 import com.example.popmovies.model.FeedItem;
@@ -28,7 +29,7 @@ import java.util.ArrayList;
  * Adapter that bind the various type of feed item to the main view
  */
 public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    private final LikeClickListener likeListener;
+    private final ItemClickListener likeListener;
     private ArrayList<FeedItem> items;
 
     private final static int TYPE_FOLLOW = 1,
@@ -95,11 +96,6 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
-    public interface LikeClickListener {
-
-        void onClick(View view, int position);
-    }
-
     /**
      * View holder for each new review item
      */
@@ -111,9 +107,9 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         public ImageView posterImg, popScoreImg, userImg, likeImg;
 
         private Context context;
-        private LikeClickListener likeListener;
+        private ItemClickListener likeListener;
 
-        public NewReviewViewHolder(View v, Context context, LikeClickListener listener) {
+        public NewReviewViewHolder(View v, Context context, ItemClickListener listener) {
             super(v);
 
             userTxt = v.findViewById(R.id.user1);
@@ -197,7 +193,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             likeLyt.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    likeListener.onClick(view, getAdapterPosition());
+                    likeListener.onItemClick(view, getAdapterPosition());
                 }
             });
 
@@ -277,7 +273,7 @@ public class FeedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
-    public FeedAdapter(ArrayList<FeedItem> items, LikeClickListener listener) {
+    public FeedAdapter(ArrayList<FeedItem> items, ItemClickListener listener) {
         this.items = items;
         this.likeListener = listener;
     }

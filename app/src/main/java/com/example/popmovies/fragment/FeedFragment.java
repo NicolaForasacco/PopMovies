@@ -12,23 +12,18 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
-import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonObjectRequest;
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.FeedAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.model.AddToWatchListFeedItem;
 import com.example.popmovies.model.FeedItem;
 import com.example.popmovies.model.FollowFeedItem;
-import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.model.ReviewItem;
-import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.App;
-import com.example.popmovies.utils.RequestController;
 import com.example.popmovies.utils.ServerManager;
 
 import org.json.JSONArray;
@@ -40,7 +35,7 @@ import java.util.ArrayList;
 /**
  * Fragment containing the feed
  */
-public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListener{
+public class FeedFragment extends Fragment implements ItemClickListener {
 
     /**
      * the recyclerview (grid) which show the feed items
@@ -146,21 +141,28 @@ public class FeedFragment extends Fragment implements FeedAdapter.LikeClickListe
     }
 
     @Override
-    public void onClick(View view, int position) {
+    public void onItemClick(View view, int position) {
         ReviewItem review = (ReviewItem) feedAdapter.getItems().get(position);
 
         if(review.isMyLike()){
-            //tolgo il like dalla review
+
+            //Remove like from the review
             review.setLikes(review.getLikes() - 1);
             review.setMyLike(false);
             ServerManager.unlike(review.getMovie().getId(), review.getUser().getIdUser(), null, null);
         }else{
-            //metto il like alla review
+
+            //Add like to the review
             review.setLikes(review.getLikes() + 1);
             review.setMyLike(true);
             ServerManager.like(review.getMovie().getId(), review.getUser().getIdUser(), null, null);
         }
 
         feedAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onItemLongClick(View view, int position) {
+
     }
 }

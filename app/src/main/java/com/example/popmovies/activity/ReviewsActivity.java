@@ -7,10 +7,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.ListReviewAdapter;
 import com.example.popmovies.model.MovieItem;
@@ -25,7 +25,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-public class ReviewsActivity extends AppCompatActivity implements ListReviewAdapter.LikeClickListener {
+public class ReviewsActivity extends AppCompatActivity implements ItemClickListener {
 
     private ArrayList<ReviewItem> reviews = new ArrayList<ReviewItem>();
     private MovieItem movie;
@@ -102,16 +102,26 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
     }
 
     @Override
-    public void onClick(View view, int position) {
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home:
+                super.onBackPressed();
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public void onItemClick(View view, int position) {
         ReviewItem review = reviewAdapter.getItems().get(position);
 
         if(review.isMyLike()){
-            //tolgo il like dalla review
+            //remove like from review
             review.setLikes(review.getLikes() - 1);
             review.setMyLike(false);
             ServerManager.unlike(review.getMovie().getId(), review.getUser().getIdUser(), null, null);
         }else{
-            //metto il like alla review
+            //like to the review
             review.setLikes(review.getLikes() + 1);
             review.setMyLike(true);
             ServerManager.like(review.getMovie().getId(), review.getUser().getIdUser(), null, null);
@@ -121,12 +131,6 @@ public class ReviewsActivity extends AppCompatActivity implements ListReviewAdap
     }
 
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case android.R.id.home:
-                super.onBackPressed();
-                return true;
-        }
-        return super.onOptionsItemSelected(item);
+    public void onItemLongClick(View view, int position) {
     }
 }

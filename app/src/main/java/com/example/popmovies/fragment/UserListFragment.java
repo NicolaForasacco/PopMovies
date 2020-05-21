@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.ListUserAdapter;
 import com.example.popmovies.helper.PreferencesManager;
@@ -29,7 +30,7 @@ import static com.facebook.FacebookSdk.getApplicationContext;
 /**
  * Fragment containing a list of user
  */
-public class UserListFragment extends DialogFragment implements ListUserAdapter.ClickListener{
+public class UserListFragment extends DialogFragment implements ItemClickListener {
 
     /**
      * Recyclerview which will show the list of users
@@ -82,7 +83,7 @@ public class UserListFragment extends DialogFragment implements ListUserAdapter.
      * @param position
      */
     @Override
-    public void onClick(View view, final int position) {
+    public void onItemClick(View view, final int position) {
         UserItem userItem = adapter.getItems().get(position);
 
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
@@ -107,5 +108,10 @@ public class UserListFragment extends DialogFragment implements ListUserAdapter.
             ServerManager.follow(userItem.getIdUser(), success, error);
         else
             ServerManager.unfollow(userItem.getIdUser(), success, error);
+    }
+
+    @Override
+    public void onItemLongClick(View view, int position) {
+
     }
 }

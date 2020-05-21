@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.model.UserItem;
 import com.example.popmovies.utils.ServerManager;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.UserViewHolder> {
 
     private LayoutInflater mInflater;
-    private GridUserAdapter.ItemClickListener mClickListener;
+    private ItemClickListener mClickListener;
 
     private Context context;
     private ArrayList<UserItem> users;
@@ -84,14 +85,7 @@ public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.UserVi
         return users.get(id);
     }
 
-    public void setClickListener(GridUserAdapter.ItemClickListener itemClickListener) {
+    public void setClickListener(ItemClickListener itemClickListener) {
         this.mClickListener = itemClickListener;
-    }
-
-    /**
-     * Parent activity will implement this method to respond to click events on the user view
-     */
-    public interface ItemClickListener {
-        void onItemClick(View view, int position);
     }
 }

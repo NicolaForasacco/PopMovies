@@ -13,6 +13,7 @@ import android.view.View;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.fragment.MovieOptionFragment;
@@ -31,7 +32,7 @@ import java.util.ArrayList;
 /**
  * Activity which shows all the movie seen by a user
  */
-public class AllMoviesActivity extends AppCompatActivity implements GridMovieAdapter.ItemClickListener {
+public class AllMoviesActivity extends AppCompatActivity implements ItemClickListener {
 
     private static int PAGE_LENGTH = 6;
     private RecyclerView recyclerView;

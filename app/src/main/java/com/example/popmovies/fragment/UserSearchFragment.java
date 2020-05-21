@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridUserAdapter;
 import com.example.popmovies.model.UserItem;
@@ -24,7 +25,7 @@ import java.util.ArrayList;
 /**
  * Fragment containing the grid view for the searched users
  */
-public class UserSearchFragment extends Fragment implements GridUserAdapter.ItemClickListener{
+public class UserSearchFragment extends Fragment implements ItemClickListener {
 
     /**
      * the recyclerview (grid) which show the users
@@ -83,6 +84,11 @@ public class UserSearchFragment extends Fragment implements GridUserAdapter.Item
     @Override
     public void onItemClick(View view, int position) {
         App.openUserActivity(gridUserAdapter.getItem(position));
+    }
+
+    @Override
+    public void onItemLongClick(View view, int position) {
+
     }
 
     public void showProgressBar() {
