@@ -9,6 +9,9 @@ import android.os.Build;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+/**
+ * Helper class to check the app permission
+ */
 public final class PermissionController {
 
     public static final int ACCESS_FINE_LOCATION_CODE = 1;

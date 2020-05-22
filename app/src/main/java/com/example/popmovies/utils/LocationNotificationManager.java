@@ -39,6 +39,9 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
+/**
+ * Manager for the notification based on the user location
+ */
 public class LocationNotificationManager extends BroadcastReceiver implements Response.Listener<JSONArray>, Response.ErrorListener {
 
     private static final int DEFAULT_RADIUS_IN_METERS = 100;
@@ -62,7 +65,11 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
         }
     }
 
-    // Legge la risposta ricevuta dal server e crea i vari Geofence
+    /**
+     * Parse the server response and create the Geofence objects
+     * @param response
+     * @return
+     */
     private static ArrayList<Geofence> parseLocations(JSONArray response) {
         ArrayList<Geofence> geofences = new ArrayList<>();
 
@@ -79,7 +86,12 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
         return geofences;
     }
 
-    // Costruisce un Geofence a partire da una coppia di coordinate e dalle impostazioni dell'istanza
+    /**
+     * Create a Geofence object from a pair of coordinates
+     * @param lat
+     * @param log
+     * @return
+     */
     private static Geofence buildGeofence(double lat, double log) {
         return new Geofence.Builder()
                 .setRequestId("@" + lat + "," + log)
@@ -90,6 +102,11 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
                 .build();
     }
 
+    /**
+     * Build the GeofencingRequest from the Geofence objects
+     * @param geofences
+     * @return
+     */
     private static GeofencingRequest buildRequest(ArrayList<Geofence> geofences) {
         GeofencingRequest.Builder builder = new GeofencingRequest.Builder();
         builder.setInitialTrigger(GeofencingRequest.INITIAL_TRIGGER_ENTER | GeofencingRequest.INITIAL_TRIGGER_DWELL); // | GeofencingRequest.INITIAL_TRIGGER_EXIT);
@@ -97,13 +114,20 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
         return builder.build();
     }
 
-    // Istanzia l'intent per rispondere al Broadcast
+    /**
+     * Create the intent called when the broadcast receive a response
+     * @return
+     */
     private static PendingIntent buildIntent() {
         Intent intent = new Intent(App.getContext(), LocationNotificationManager.class);
         return PendingIntent.getBroadcast(App.getContext(), 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
-    // Handler del messaggio di Broadcast
+    /**
+     * Handler of the broadcast message
+     * @param context
+     * @param intent
+     */
     @Override
     public void onReceive(Context context, Intent intent) {
         GeofencingEvent geofencingEvent = GeofencingEvent.fromIntent(intent);
@@ -126,7 +150,10 @@ public class LocationNotificationManager extends BroadcastReceiver implements Re
         notification.send();
     }
 
-    // Handler per la risposta dal server con la lista dei cinema vicini
+    /**
+     * Handler for the server response with the list of nearby movie theaters
+     * @param response
+     */
     @Override
     public void onResponse(JSONArray response) {
         final ArrayList<Geofence> geofences = parseLocations(response);

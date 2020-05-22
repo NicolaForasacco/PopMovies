@@ -16,6 +16,9 @@ import com.google.android.material.snackbar.Snackbar;
 
 import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
 
+/**
+ * Helper class that keeps an instance of the appcontext
+ */
 public class App extends Application {
     private static App mInstance;
 
@@ -33,6 +36,10 @@ public class App extends Application {
         super.onCreate();
     }
 
+    /**
+     * Open the user activity passing a user item to the intent
+     * @param user
+     */
     public static void openUserActivity(UserItem user){
         Intent intent = new Intent(mInstance, UserActivity.class);
         intent.setFlags(FLAG_ACTIVITY_NEW_TASK);
@@ -40,6 +47,10 @@ public class App extends Application {
         mInstance.startActivity(intent);
     }
 
+    /**
+     * Open the movie activity passing a movie item to the intent
+     * @param movie
+     */
     public static void openMovieActivity(MovieItem movie){
         Intent intent = new Intent(mInstance, MovieActivity.class);
         intent.setFlags(FLAG_ACTIVITY_NEW_TASK);
@@ -48,6 +59,10 @@ public class App extends Application {
         mInstance.startActivity(intent);
     }
 
+    /**
+     * Open the activity showing all the reviews referring to a specific movie
+     * @param movieItem
+     */
     public static void openReviewsActivity(MovieItem movieItem){
         Intent intent = new Intent(mInstance, ReviewsActivity.class);
         intent.setFlags(FLAG_ACTIVITY_NEW_TASK);
@@ -55,6 +70,10 @@ public class App extends Application {
         mInstance.startActivity(intent);
     }
 
+    /**
+     * Show a toast with a general error message
+     * @param parentView
+     */
     public static void showGeneralErrorMessage(View parentView){
 
         if(parentView != null){

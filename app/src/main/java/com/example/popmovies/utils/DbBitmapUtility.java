@@ -8,7 +8,11 @@ import java.io.IOException;
 
 public final class DbBitmapUtility {
 
-    // convert from bitmap to byte array
+    /**
+     * Convert from bitmap to byte array
+     * @param bitmap
+     * @return
+     */
     public static byte[] getBytes(Bitmap bitmap) {
         ByteArrayOutputStream stream = new ByteArrayOutputStream();
         bitmap.compress(Bitmap.CompressFormat.PNG, 0, stream);
@@ -20,7 +24,11 @@ public final class DbBitmapUtility {
         return stream.toByteArray();
     }
 
-    // convert from byte array to bitmap
+    /**
+     * Convert from byte array to bitmap
+     * @param image
+     * @return
+     */
     public static Bitmap getImage(byte[] image) {
         return BitmapFactory.decodeByteArray(image, 0, image.length);
     }

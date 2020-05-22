@@ -10,10 +10,22 @@ import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.ImageLoader;
 import com.android.volley.toolbox.Volley;
 
+/**
+ * Helper class for the http volley request
+ */
 public class RequestController {
     private static RequestController instance;
+
+    /**
+     * RequestQueue object containing all the hhtp request
+     */
     private RequestQueue requestQueue;
+
+    /**
+     * Object that handles loading and caching images from URLs
+     */
     private ImageLoader imageLoader;
+
     private static Context ctx;
 
     private RequestController(Context context) {
@@ -47,8 +59,6 @@ public class RequestController {
 
     public RequestQueue getRequestQueue() {
         if (requestQueue == null) {
-            // getApplicationContext() is key, it keeps you from leaking the
-            // Activity or BroadcastReceiver if someone passes one in.
             requestQueue = Volley.newRequestQueue(ctx.getApplicationContext());
         }
         return requestQueue;
