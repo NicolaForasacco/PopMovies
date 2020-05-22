@@ -40,6 +40,9 @@ import java.util.ArrayList;
 
 import static com.example.popmovies.utils.App.getContext;
 
+/**
+ * Activity showing all the user details
+ */
 public class UserActivity extends AppCompatActivity implements ItemClickListener {
 
     private PreferencesManager pref;
@@ -48,7 +51,12 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
     private ImageView userImage;
     private Button editBtn, followBtn;
     private SQLiteHandler db;
+
+    /**
+     * Array of the last movies seen by the user
+     */
     private ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
+
     private JSONArray moviesIds;
     private GridMovieAdapter gridMovieAdapter;
     private RecyclerView gridMovie;
@@ -75,6 +83,9 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
         handleIntent(getIntent());
     }
 
+    /**
+     * Setup of the interface elements of the current activity
+     */
     private void userInterfaceInit(){
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -99,6 +110,10 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
         gridMovie.setAdapter(gridMovieAdapter);
     }
 
+    /**
+     * Get the user details from the server
+     * @param userId
+     */
     private void getUserFromServer(final int userId){
         ServerManager.user(userId, new Response.Listener<JSONObject>() {
             @Override
@@ -127,6 +142,9 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
         });
     }
 
+    /**
+     * Request the last movies seen by the user to the server and shows them
+     */
     private void showMovies(){
 
         movies.clear();
@@ -139,7 +157,7 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
         findViewById(R.id.lastMoviesTitle).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-            showAllMoviesSeen();
+                showAllMoviesSeen();
             }
         });
 
@@ -148,7 +166,6 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
             public void onResponse(JSONObject response) {
                 try {
                     movies.add(new MovieItem(response));
-
                     gridMovieAdapter.notifyDataSetChanged();
                 } catch (JSONException e) {
                     App.showGeneralErrorMessage(getCurrentFocus());
@@ -173,6 +190,10 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
         }
     }
 
+    /**
+     * Show the follow/following button
+     * @param following
+     */
     private void showFollowBtn(boolean following){
 
         followBtn.setVisibility(View.VISIBLE);
@@ -194,6 +215,9 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
         followBtn.refreshDrawableState();
     }
 
+    /**
+     * Show all the user details
+     */
     private void showUserDetails(){
 
         userName.setText(user.getName());
@@ -226,6 +250,7 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
             @Override
             public void onClick(View view) {
 
+                //Open the follower activity with the follower tab selected
                 Intent intent = new Intent(UserActivity.this, FollowerActivity.class);
                 intent.putExtra(getContext().getString(R.string.user), user);
                 intent.putExtra(getString(R.string.followTabIndex),FollowerFragmentAdapter.FOLLOWER_TAB_ID);
@@ -241,6 +266,7 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
             @Override
             public void onClick(View view) {
 
+                //Open the follower activity with the followed tab selected
                 Intent intent = new Intent(UserActivity.this, FollowerActivity.class);
                 intent.putExtra(getContext().getString(R.string.user), user);
                 intent.putExtra(getString(R.string.followTabIndex), FollowerFragmentAdapter.FOLLOWED_TAB_ID);
@@ -252,7 +278,9 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
             }
         });
 
-        if(user.getIdUser() == pref.loggedUser()){   //l'utente che visualizza questa activity è l'utente loggato
+        if(user.getIdUser() == pref.loggedUser()){
+
+            //if the current user is the logged one, the edit button is shown
             editBtn.setVisibility(View.VISIBLE);
             editBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -294,6 +322,10 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
         }
     }
 
+    /**
+     * Handle the intent from a string link shared previously outside of the app
+     * @param intent
+     */
     private void handleIntent(Intent intent) {
 
         String appLinkAction = intent.getAction();
@@ -306,12 +338,18 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
         }
     }
 
+    /**
+     * Call the AllMovieActivity to show all the movies seen by the current user
+     */
     private void showAllMoviesSeen(){
         Intent intent = new Intent(getContext(), AllMoviesActivity.class);
         intent.putExtra(getString(R.string.user), user);
         startActivity(intent);
     }
 
+    /**
+     * Create an intent to share the user link as a string outside of the app
+     */
     private void shareUserString(){
         if(user != null) {
             Intent sendIntent = new Intent();
@@ -351,11 +389,21 @@ public class UserActivity extends AppCompatActivity implements ItemClickListener
             getUserFromServer(user.getIdUser());
     }
 
+    /**
+     * Open the movie activity when a click on a movie by the user occur
+     * @param view
+     * @param position
+     */
     @Override
     public void onItemClick(View view, int position) {
         App.openMovieActivity(gridMovieAdapter.getItem(position));
     }
 
+    /**
+     * Open the quick option menu when a long click on a movie by the user occur
+     * @param view
+     * @param position
+     */
     @Override
     public void onItemLongClick(View view, int position) {
         MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());

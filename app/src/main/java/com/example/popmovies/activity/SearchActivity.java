@@ -30,6 +30,9 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/**
+ * Activity that let the user search for movies and other users
+ */
 public class SearchActivity extends AppCompatActivity implements SearchView.OnQueryTextListener{
 
     /**

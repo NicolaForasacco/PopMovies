@@ -28,6 +28,9 @@ import java.util.Arrays;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+/**
+ * Activity showing the google and facebook login buttons
+ */
 public class LoginActivity extends AppCompatActivity implements View.OnClickListener {
     private CallbackManager mCallbackManager;
     private PreferencesManager pref;

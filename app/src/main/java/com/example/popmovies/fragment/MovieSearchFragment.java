@@ -152,11 +152,21 @@ public class MovieSearchFragment extends Fragment implements ItemClickListener {
 
     }
 
+    /**
+     * Open the movie activity when a click on a movie by the user occur
+     * @param view
+     * @param position
+     */
     @Override
     public void onItemClick(View view, int position) {
         App.openMovieActivity(gridMovieAdapter.getItem(position));
     }
 
+    /**
+     * Open the quick option menu when a long click on a movie by the user occur
+     * @param view
+     * @param position
+     */
     @Override
     public void onItemLongClick(View view, int position) {
         MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());

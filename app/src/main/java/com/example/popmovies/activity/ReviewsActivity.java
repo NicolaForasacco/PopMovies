@@ -25,6 +25,9 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/**
+ * Activity showing all the reviews submitted for a single movie
+ */
 public class ReviewsActivity extends AppCompatActivity implements ItemClickListener {
 
     private ArrayList<ReviewItem> reviews = new ArrayList<ReviewItem>();
@@ -53,6 +56,10 @@ public class ReviewsActivity extends AppCompatActivity implements ItemClickListe
         getAllMovieReviewFromServer(movie.getId());
     }
 
+    /**
+     * Get all the reviews from the server and notify the adapter
+     * @param movieId
+     */
     private void getAllMovieReviewFromServer(String movieId) {
 
 
@@ -75,6 +82,11 @@ public class ReviewsActivity extends AppCompatActivity implements ItemClickListe
         });
     }
 
+    /**
+     * Parse the json response containing the reviews and add them to the list
+     * @param response
+     * @return
+     */
     private ArrayList<ReviewItem> parseReviewItemsFromJson(JSONObject response){
 
         ArrayList<ReviewItem> items = new ArrayList<ReviewItem>();
@@ -111,6 +123,11 @@ public class ReviewsActivity extends AppCompatActivity implements ItemClickListe
         return super.onOptionsItemSelected(item);
     }
 
+    /**
+     * Callback for the click of the user on the like button of a review
+     * @param view
+     * @param position
+     */
     @Override
     public void onItemClick(View view, int position) {
         ReviewItem review = reviewAdapter.getItems().get(position);
@@ -131,6 +148,5 @@ public class ReviewsActivity extends AppCompatActivity implements ItemClickListe
     }
 
     @Override
-    public void onItemLongClick(View view, int position) {
-    }
+    public void onItemLongClick(View view, int position) {}
 }

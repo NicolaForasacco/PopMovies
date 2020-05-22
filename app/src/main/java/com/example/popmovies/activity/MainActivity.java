@@ -41,6 +41,9 @@ import android.widget.Toast;
 
 import static com.example.popmovies.utils.App.getContext;
 
+/**
+ * Main activity containing the feed and the watchlist
+ */
 public class MainActivity extends AppCompatActivity {
 
     private PreferencesManager pref;

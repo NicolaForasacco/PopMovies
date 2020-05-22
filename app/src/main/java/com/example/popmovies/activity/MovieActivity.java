@@ -39,6 +39,9 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/**
+ * Activity displaying the details of a single movie
+ */
 public class MovieActivity extends AppCompatActivity implements ReviewDialogFragment.NoticeDialogListener {
 
     private MovieItem movie;
@@ -51,7 +54,12 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
     private ImageView posterImageView, watchListBtn, seenBtn, shareBtn;
     private TextView movieTitleTxt, movieDirectorTxt, moviePlotTxt, imdbRatingTxt, tomatoesRatingTxt, metaRatingTxt, seenTxt, watchListTxt;
     private LinearLayout bestReviewLyt, myReviewLyt, worstReviewLyt;
+
+    /**
+     * Recycler view containing the cast of the movie
+     */
     private RecyclerView castRecyclerView;
+
     private CastAdapter castAdapter;
 
     @Override
@@ -78,6 +86,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         handleIntent(getIntent());
     }
 
+    /**
+     * Setup of the interface elements of the current activity
+     */
     private void userInterfaceInit(){
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -145,6 +156,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         setUpQuickLinks();
     }
 
+    /**
+     * Setup the quick links to site as amazon, google etc.
+     */
     private  void setUpQuickLinks(){
         findViewById(R.id.imdbLink).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -179,6 +193,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         });
     }
 
+    /**
+     * Create an intent to share the movie link as a string outside of the app
+     */
     private void shareMovieString(){
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
@@ -189,6 +206,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         startActivity(shareIntent);
     }
 
+    /**
+     * Delete the movie from the watchlist in the client and server db
+     */
     private void deleteMovieFromWatchlist(){
 
         watchListBtn.setImageDrawable(ResourceManager.getInWatchListImage(!movie.isInWatchList()));
@@ -209,6 +229,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         });
     }
 
+    /**
+     * Put the movie in the watchlist in the client and server db
+     */
     private void putMovieInWatchlist(){
 
         watchListBtn.setImageDrawable(ResourceManager.getInWatchListImage(!movie.isInWatchList()));
@@ -231,6 +254,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         });
     }
 
+    /**
+     * Handle the intent from a string link shared previously outside of the app
+     * @param intent
+     */
     private void handleIntent(Intent intent) {
 
         String appLinkAction = intent.getAction();
@@ -243,6 +270,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         }
     }
 
+    /**
+     * Get the movie info from the server
+     * @param movieId
+     */
     private void getMovieDetailsFromServer(final String movieId){
 
         ServerManager.movies(movieId, new Response.Listener<JSONObject>() {
@@ -265,6 +296,11 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         });
     }
 
+    /**
+     * Return a movie item parsed from the json
+     * @param response
+     * @return
+     */
     private MovieItem parseJsonToMovie(JSONObject response){
         MovieItem movie = new MovieItem("1", "test1", "https://i.ebayimg.com/images/g/vI0AAOSwJcZWcbTH/s-l1600.jpg", "director1", null);
         try{
@@ -284,6 +320,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         return movie;
     }
 
+    /**
+     * Parse the response json object containing the logged user review and the best/worst ones
+     * @param response
+     */
     private void parseReviews(JSONObject response){
 
         try {
@@ -335,6 +375,10 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         return;
     }
 
+    /**
+     * Bind the movie details to the corresponding views
+     * @param movie
+     */
     private void showMovieDetails(MovieItem movie){
 
         ServerManager.getImage(movie.getPosterUrl(), posterImageView, R.drawable.poster_placeholder);
@@ -373,6 +417,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         castAdapter.notifyDataSetChanged();
     }
 
+    /**
+     * Show the logged user review and the best/worst ones
+     */
     private void showReviews(){
 
         if(myReview != null && myReview.getPopScore() != ReviewItem.PopScore.NONE){
@@ -546,6 +593,13 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
             worstReviewLyt.setVisibility(View.GONE);
     }
 
+    /**
+     * Show the dialog containing the review form.
+     * If the review is null the form will be empty otherwise it will be pre compiled
+     *
+     * @param review
+     * @return
+     */
     private ReviewDialogFragment showReviewForm(ReviewItem review){
         ReviewDialogFragment reviewDialog;
 
@@ -560,11 +614,11 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         return reviewDialog;
     }
 
-    private ReviewDialogFragment showEmptyReviewForm(){
+    /*private ReviewDialogFragment showEmptyReviewForm(){
         ReviewDialogFragment emptyDialog = new ReviewDialogFragment(null,true);
         emptyDialog.show(getSupportFragmentManager(),"ReviewDialog");
         return emptyDialog;
-    }
+    }*/
 
     @Override
     protected void onNewIntent(Intent intent) {
@@ -600,6 +654,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         sendReview(myReview, reviewDialog);
     }
 
+    /**
+     * Remove the movie from the watchlist and send to the server an empty review to check the movie as seen
+     */
     private void sendEmptyReview(){
         if(!movie.isSeen() && movie.isInWatchList())
             deleteMovieFromWatchlist();
@@ -613,6 +670,11 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         dialog.getDialog().cancel();
     }
 
+    /**
+     * Send the review to the server and update the local db
+     * @param review
+     * @param dialog
+     */
     private void sendReview(ReviewItem review, final ReviewDialogFragment dialog){
 
         Response.Listener<JSONObject> success = new Response.Listener<JSONObject>() {
@@ -659,6 +721,9 @@ public class MovieActivity extends AppCompatActivity implements ReviewDialogFrag
         }
     }
 
+    /**
+     * Remove the review of the logged user from the server/client
+     */
     private void removeReview(){
 
         seenBtn.setImageDrawable(ResourceManager.getSeenImage(!movie.isSeen()));

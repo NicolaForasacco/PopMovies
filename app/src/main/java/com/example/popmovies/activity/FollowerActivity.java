@@ -29,11 +29,27 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/**
+ * Activity which shows the list of users following and followed by another specific user
+ */
 public class FollowerActivity extends AppCompatActivity {
 
+    /**
+     * The user to whom the list refer to
+     */
     private UserItem user;
     private View progressBar;
-    private UserListFragment followerFragment, followedFragment;
+
+    /**
+     * Fragment showing the list of follower
+     */
+    private UserListFragment followerFragment;
+
+    /**
+     * Fragment showing the list of user followed
+     */
+    private UserListFragment followedFragment;
+
     private TabLayout tabs;
     private FollowerFragmentAdapter adapter;
 
@@ -72,6 +88,9 @@ public class FollowerActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progress_loader);
     }
 
+    /**
+     * Request the follower list to the server and show it
+     */
     private void updateFollower(){
 
         progressBar.setVisibility(View.VISIBLE);
@@ -103,6 +122,9 @@ public class FollowerActivity extends AppCompatActivity {
         ServerManager.getFollowerList(user.getIdUser(), success1, error);
     }
 
+    /**
+     * Request the followed user list to the server and show it
+     */
     private void updateFollowed(){
 
         progressBar.setVisibility(View.VISIBLE);
@@ -135,6 +157,12 @@ public class FollowerActivity extends AppCompatActivity {
         ServerManager.getFollowingList(user.getIdUser(), success, error);
     }
 
+    /**
+     * Parse the user list passed and shows it in the corresponding fragment
+     * @param users
+     * @param fragment
+     * @throws JSONException
+     */
     private void showList(JSONArray users, UserListFragment fragment) throws JSONException {
 
         ArrayList<UserItem> userItems = new ArrayList<UserItem>();

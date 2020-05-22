@@ -12,6 +12,9 @@ import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.utils.LocationNotificationManager;
 import com.example.popmovies.utils.PermissionController;
 
+/**
+ * Activity containing the settings fragment
+ */
 public class SettingsActivity extends AppCompatActivity  {
 
     public PreferencesManager pref;

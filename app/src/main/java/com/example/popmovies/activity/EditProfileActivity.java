@@ -48,6 +48,10 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
     private ImageView userImageView;
     private SQLiteHandler db;
     private PreferencesManager pref;
+
+    /**
+     * Logged user
+     */
     private UserItem user;
 
     private static int RESULT_LOAD_IMG = 1;
@@ -67,6 +71,9 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
         showUserDetails();
     }
 
+    /**
+     * Setup of the interface elements of the current activity
+     */
     private void userInterfaceInit(){
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -88,6 +95,9 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
         });
     }
 
+    /**
+     * Show the info of the logged user
+     */
     private void showUserDetails(){
 
         nameEditText.setText(user.getName());
@@ -100,6 +110,9 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
             ServerManager.getImage(user.getImageUrl(), userImageView, R.drawable.avatar_placeholder);
     }
 
+    /**
+     * Open phone gallery to let user choose an image
+     */
     private void loadImagefromGallery() {
         Intent galleryIntent = new Intent(Intent.ACTION_PICK,
                 android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
@@ -112,6 +125,12 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
             loadImagefromGallery();
     }
 
+    /**
+     * Callback for when the user has chosen an image from the gallery
+     * @param requestCode
+     * @param resultCode
+     * @param data
+     */
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -159,6 +178,9 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
         return true;
     }
 
+    /**
+     * Show the progress circle
+     */
     private void showProgress() {
         progressCircle.setVisibility(View.VISIBLE);
         Animation animation = new AlphaAnimation(0f, 1f);
@@ -166,6 +188,9 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
         progressCircle.startAnimation(animation);
     }
 
+    /**
+     * Hide the progress circle
+     */
     private void hideProgress() {
         Animation animation = new AlphaAnimation(1f, 0f);
         animation.setDuration(200);
@@ -173,6 +198,9 @@ public class EditProfileActivity extends AppCompatActivity implements ActivityCo
         progressCircle.setVisibility(View.GONE);
     }
 
+    /**
+     * AsyncTask that send the user details to the server and update the client db
+     */
     private class UpdateTask extends AsyncTask<Void, Void, Void> {
 
         @Override
