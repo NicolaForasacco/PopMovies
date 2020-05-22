@@ -6,20 +6,28 @@ import com.example.popmovies.utils.App;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.text.DateFormat;
 import java.text.DateFormatSymbols;
-import java.text.FieldPosition;
-import java.text.ParsePosition;
 import java.util.Calendar;
 import java.util.Date;
 
+/**
+ * Base class for a feed item
+ */
 public class FeedItem {
+
+    /**
+     * The date of the action
+     */
     protected Date date;
 
     public Date getDate() {
         return date;
     }
 
+    /**
+     * Return a formatted string indicating how much time passed from the date
+     * @return
+     */
     public String getDateStringFromNow(){
         Date now = new Date();
 
@@ -73,6 +81,11 @@ public class FeedItem {
         this.date = date;
     }
 
+    /**
+     * Parse the date from the json object
+     * @param json
+     * @throws JSONException
+     */
     public void setDateFromJson(JSONObject json) throws JSONException {
         this.date = new Date(json.getLong("date"));
     }

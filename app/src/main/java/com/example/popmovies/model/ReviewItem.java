@@ -6,8 +6,14 @@ import com.example.popmovies.utils.App;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+/**
+ * Model class for the review item
+ */
 public class ReviewItem extends FeedItem {
 
+    /**
+     * Enumeration of all the possible PopScores
+     */
     public enum PopScore{
         NONE(0), AWFUL(1), MEH(2), GOOD(3), BEAUTIFUL(4);
 
@@ -31,11 +37,31 @@ public class ReviewItem extends FeedItem {
         }
     }
 
+    /**
+     * The user who submitted the review
+     */
     private UserItem user;
+
+    /**
+     * The movie to whom the review refer
+     */
     private MovieItem movie;
+
+    /**
+     * The text of the review
+     */
     private String review;
+
+    /**
+     * The popScore assigned by the user. Default = NONE
+     */
     private PopScore popScore = PopScore.NONE;
+
     private int likes = 0;
+
+    /**
+     * Flag indicating if the current user liked this review
+     */
     private boolean myLike = false;
 
     public ReviewItem(){}
@@ -48,6 +74,11 @@ public class ReviewItem extends FeedItem {
         this.likes = likes;
     }
 
+    /**
+     * Set the details of the review by parsing a JsonObject
+     * @param json
+     * @throws JSONException
+     */
     public void setReviewDataFromJson(JSONObject json) throws JSONException{
         this.review = json.getString(App.getContext().getString(R.string.reviewJsonKey));
         this.popScore = PopScore.of(json.getInt(App.getContext().getString(R.string.popScoreJsonKey)));
@@ -55,6 +86,12 @@ public class ReviewItem extends FeedItem {
         this.myLike = json.getBoolean(App.getContext().getString(R.string.myLikeJsonKey));
     }
 
+    /**
+     * Create a ReviewItem by parsing a JsonObject
+     * @param json
+     * @return
+     * @throws JSONException
+     */
     public static ReviewItem fromJsonFeed(JSONObject json) throws JSONException {
 
         UserItem user = new UserItem(json);
@@ -69,6 +106,11 @@ public class ReviewItem extends FeedItem {
         return review;
     }
 
+    /**
+     * Create a JsonObject from the item properties
+     * @return
+     * @throws JSONException
+     */
     public JSONObject toJson() throws JSONException {
         JSONObject json = new JSONObject();
         json.put(App.getContext().getString(R.string.popScoreJsonKey), this.popScore.getId());
@@ -79,6 +121,8 @@ public class ReviewItem extends FeedItem {
         json.put(App.getContext().getString(R.string.myLikeJsonKey), this.myLike);
         return json;
     }
+
+    //region Getter and Setter
 
     public UserItem getUser() {
         return user;
@@ -127,4 +171,6 @@ public class ReviewItem extends FeedItem {
     public void setMyLike(boolean myLike) {
         this.myLike = myLike;
     }
+
+    //endregion
 }

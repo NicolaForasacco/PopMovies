@@ -10,12 +10,39 @@ import com.example.popmovies.utils.App;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+/**
+ * Model class for the user item
+ */
 public class UserItem implements Parcelable {
 
     private int idUser;
     private String name, email, imageUrl = "", bio = "", firebase = "";
-    private int followerN, followedN, seenN, inWatchListN;
+
+    /**
+     * Number of followers of the user
+     */
+    private int followerN;
+
+    /**
+     * Number of users followed by the user
+     */
+    private int followedN;
+
+    /**
+     * Number of movies seen by the user
+     */
+    private int seenN;
+
+    /**
+     * Number of movies put in watchlist by the user
+     */
+    private int inWatchListN;
+
     private byte[] image;
+
+    /**
+     * Flag indicating if the logged user is following this user
+     */
     private boolean following;
 
     public UserItem(int idUser, String name, String imageUrl) {
@@ -33,7 +60,11 @@ public class UserItem implements Parcelable {
         this.bio = in.readString();
     }
 
-
+    /**
+     * Constructor which initialize the user item by parsing a JsonObject
+     * @param json
+     * @throws JSONException
+     */
     public UserItem(JSONObject json) throws JSONException {
         this.idUser = json.getInt(App.getContext().getString(R.string.userIdJsonKey));
         this.name = json.getString(App.getContext().getString(R.string.nameJsonKey));
@@ -49,6 +80,11 @@ public class UserItem implements Parcelable {
 
     public UserItem(){}
 
+    /**
+     * Create a JsonObject from the item properties
+     * @return
+     * @throws JSONException
+     */
     public JSONObject toJson() throws JSONException {
         JSONObject json = new JSONObject();
         json.put(App.getContext().getString(R.string.userIdJsonKey), idUser);
@@ -63,50 +99,11 @@ public class UserItem implements Parcelable {
         return json;
     }
 
-    //region Getter
-
-    public int getIdUser() { return idUser; }
-
-    public String getName() { return name; }
-
-    public byte[] getImage() { return image; }
-
-    public String getEmail() { return email; }
-
-    public String getImageUrl() {
-        return imageUrl;
-    }
-
-    public String getBio() {
-        return bio;
-    }
-
-    //endregion
-
-    //region Setters
-
-    public void setIdUser(int idUser) { this.idUser = idUser; }
-
-    public void setName(String name) { this.name = name; }
-
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
-    }
-
-    public void setImage(byte[] image) { this.image = image; }
-
-    public void setEmail(String email) { this.email = email; }
-
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
-
-    //endregion
-
     @Override
     public int describeContents() {
         return 0;
     }
+
     @Override
     public void writeToParcel(Parcel parcel, int i) {
 
@@ -128,6 +125,40 @@ public class UserItem implements Parcelable {
             return new UserItem[size];
         }
     };
+
+    //region Getter and Setter
+
+    public int getIdUser() { return idUser; }
+
+    public String getName() { return name; }
+
+    public byte[] getImage() { return image; }
+
+    public String getEmail() { return email; }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setIdUser(int idUser) { this.idUser = idUser; }
+
+    public void setName(String name) { this.name = name; }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public void setImage(byte[] image) { this.image = image; }
+
+    public void setEmail(String email) { this.email = email; }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
 
     public String getHeaderValue(int i) {
         throw new UnsupportedOperationException();
@@ -184,4 +215,6 @@ public class UserItem implements Parcelable {
     public void setFirebaseToken(String token) {
         this.firebase = token;
     }
+
+    //endregion
 }

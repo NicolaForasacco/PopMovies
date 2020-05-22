@@ -6,24 +6,53 @@ import android.os.Parcelable;
 import com.example.popmovies.R;
 import com.example.popmovies.utils.App;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/**
+ * Model class for the movie item
+ */
 public class MovieItem implements Parcelable {
 
+    /**
+     * PopScore assigned by the current user
+     */
     private ReviewItem.PopScore myPopScore;
-    private int year, runtime, metacritic, rottenTomatoes, seenN, inWatchListN;
-    private String id, title, director, plot, rated, posterUrl;
-    private float imdbRating;
+
+    /**
+     * Number of user who have watched this movie
+     */
+    private int seenN;
+
+    /**
+     * Number of user who have put this movie in their watchlist
+     */
+    private int inWatchListN;
+
+    /**
+     * Average PopScore of the movie
+     */
     private double popScore = 0;
 
-    private byte[] poster;
+    /**
+     * Flag indicating if the current user has watched the movie
+     */
+    private boolean seen;
 
-    private boolean seen, inWatchList = false;
+    /**
+     * Flag indicating if the movie is in the watchlist of the current user
+     */
+    private boolean inWatchList = false;
 
+    private String id, title, director, plot, rated, posterUrl;
+    private int year, runtime, metacritic, rottenTomatoes;
+    private float imdbRating;
+
+    /**
+     * List of members in the cast of the movie
+     */
     private ArrayList<CastItem> cast;
 
     protected  MovieItem(Parcel in){
@@ -43,8 +72,13 @@ public class MovieItem implements Parcelable {
         this.plot = plot;
     }
 
-    public MovieItem(String s, String test1, String posterUrl, String director1, Object plot){}
+    public MovieItem(String s, String test1, String posterUrl, String director1, Object plot){} //TODO da togliere?
 
+    /**
+     * Constructor which initialize the movie item by parsing a JsonObject
+     * @param json
+     * @throws JSONException
+     */
     public MovieItem(JSONObject json) throws JSONException {
         this.id = json.has(App.getContext().getString(R.string.movieIdJsonKey)) ? json.getString(App.getContext().getString(R.string.movieIdJsonKey)) : "";
         this.title = json.has(App.getContext().getString(R.string.titleJsonKey)) ? json.getString(App.getContext().getString(R.string.titleJsonKey)) : "";
@@ -89,6 +123,8 @@ public class MovieItem implements Parcelable {
             return new MovieItem[size];
         }
     };
+
+    //region Getter and Setter
 
     public int getYear() {
         return year;
@@ -138,14 +174,6 @@ public class MovieItem implements Parcelable {
         this.posterUrl = posterUrl;
     }
 
-    public byte[] getPoster() {
-        return poster;
-    }
-
-    public void setPoster(byte[] poster) {
-        this.poster = poster;
-    }
-
     public String getRated() {
         return rated;
     }
@@ -153,7 +181,6 @@ public class MovieItem implements Parcelable {
     public void setRated(String rated) {
         this.rated = rated;
     }
-
 
     public int getMetacritic() {
         return metacritic;
@@ -246,4 +273,6 @@ public class MovieItem implements Parcelable {
     public void setInWatchListN(int inWatchListN) {
         this.inWatchListN = inWatchListN;
     }
+
+    //endregion
 }
