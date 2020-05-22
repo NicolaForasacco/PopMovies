@@ -13,12 +13,14 @@ import com.example.popmovies.model.UserItem;
 
 import java.util.ArrayList;
 
+/**
+ * Helper class to manage the local db
+ */
 public class SQLiteHandler extends SQLiteOpenHelper {
 
     public static final int DATABASE_VERSION = 1;
     public static final String DATABASE_NAME = "PopMoviesDb";
 
-    //I nomi dati ai campi delle tabelle sono tutti in strings.xml e inizializzati nel costruttore
     private static String USERS_TABLE,
             KEY_USER_ID,
             KEY_NAME,
@@ -42,6 +44,10 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             KEY_REVIEW,
             KEY_LIKES;
 
+    /**
+     * Constructor which initialize the key constants with the corresponding strings in the string.xml file
+     * @param context
+     */
     public SQLiteHandler(Context context) {
         super(context, DATABASE_NAME,null, DATABASE_VERSION);
 
@@ -69,6 +75,10 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         KEY_LIKES = context.getString(R.string.KeyLikes);
     }
 
+    /**
+     * Creation of the db tables
+     * @param sqLiteDatabase
+     */
     @Override
     public void onCreate(SQLiteDatabase sqLiteDatabase) {
 
@@ -122,6 +132,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         onCreate(sqLiteDatabase);
     }
 
+    /**
+     * Check if a user in the db exist with the passed email
+     * @param email
+     * @return
+     */
     public boolean UserExist(String email){
 
         SQLiteDatabase db = getWritableDatabase();
@@ -136,6 +151,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return true;
     }
 
+    /**
+     * Check if a movie with the specified id exist in the db
+     * @param movieId
+     * @return
+     */
     public boolean MovieExist(String movieId){
         SQLiteDatabase db = getWritableDatabase();
 
@@ -149,6 +169,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return true;
     }
 
+    /**
+     * Add a user to the db
+     * @param user
+     * @return
+     */
     public boolean addUser(UserItem user) {
 
         SQLiteDatabase db = getWritableDatabase();
@@ -175,6 +200,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return false;
     }
 
+    /**
+     * Add a movie to the db
+     * @param movie
+     * @return
+     */
     public boolean addMovie(MovieItem movie) {
 
         if(!MovieExist(movie.getId())){
@@ -197,6 +227,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return false;
     }
 
+    /**
+     * Update the user details already existing in the db
+     * @param user
+     * @return
+     */
     public boolean updateUserDetails(UserItem user){
 
         if(UserExist(user.getEmail())) {
@@ -220,6 +255,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return false;
     }
 
+    /**
+     * Update the movie details already existing in the db
+     * @param movie
+     * @return
+     */
     public boolean updateMovieDetails(MovieItem movie){
 
         if(MovieExist(movie.getId())) {
@@ -241,6 +281,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return false;
     }
 
+    /**
+     * Get the user details from the db
+     * @param idUser
+     * @return
+     */
     public UserItem getUserDetails(int idUser){
         SQLiteDatabase db = getReadableDatabase();
 
@@ -268,6 +313,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
 
     }
 
+    /**
+     * Get the movie details from the db
+     * @param idMovie
+     * @return
+     */
     public MovieItem getMovieDetails(String idMovie){
         SQLiteDatabase db = getReadableDatabase();
 
@@ -295,6 +345,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         return null;
     }
 
+    /**
+     * Get the watchlist of the user
+     * @param idUser
+     * @return
+     */
     public ArrayList<MovieItem> getWatchList(int idUser){
 
         ArrayList<MovieItem> movies = new ArrayList<MovieItem>();
@@ -314,6 +369,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         return movies;
     }
 
+    /**
+     * Add a movie to the watchlist of the user
+     * @param idUser
+     * @param idMovie
+     * @return
+     */
     public boolean addMovieToWatchList(int idUser, String idMovie){
         if(MovieExist(idMovie)){
 
@@ -330,6 +391,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return  false;
     }
 
+    /**
+     * Remove a movie from the watchlist of the user
+     * @param idUser
+     * @param idMovie
+     * @return
+     */
     public boolean removeFromWatchList(int idUser, String idMovie){
 
         SQLiteDatabase db = getWritableDatabase();
@@ -341,6 +408,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         return false;
     }
 
+    /**
+     * Check if a movie is in the watchlist of the user
+     * @param idUser
+     * @param idMovie
+     * @return
+     */
     public boolean isMovieInWatchList(int idUser, String idMovie){
 
         SQLiteDatabase db = getReadableDatabase();
@@ -355,6 +428,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return false;
     }
 
+    /**
+     * Set a movie as seen and add the corresponding review made by the user
+     * @param review
+     * @return
+     */
     public boolean addReview(ReviewItem review){
 
         if(MovieExist(review.getMovie().getId())){
@@ -376,6 +454,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return  false;
     }
 
+    /**
+     * Get the review made by the user on a movie
+     * @param idUser
+     * @param idMovie
+     * @return
+     */
     public ReviewItem getReview(int idUser, String idMovie){
 
         SQLiteDatabase db = getReadableDatabase();
@@ -403,6 +487,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         return null;
     }
 
+    /**
+     * Check if a movie was seen by the user
+     * @param idUser
+     * @param idMovie
+     * @return
+     */
     public boolean isMovieSeen(int idUser, String idMovie){
 
         SQLiteDatabase db = getReadableDatabase();
@@ -417,6 +507,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return false;
     }
 
+    /**
+     * Update a specific review
+     * @param review
+     * @return
+     */
     public boolean updateReview(ReviewItem review){
 
         if(MovieExist(review.getMovie().getId())) {
@@ -439,6 +534,11 @@ public class SQLiteHandler extends SQLiteOpenHelper {
             return false;
     }
 
+    /**
+     * Remove the review from the db
+     * @param reviewItem
+     * @return
+     */
     public boolean removeReview(ReviewItem reviewItem){
         SQLiteDatabase db = getWritableDatabase();
         String selection = KEY_USER_ID + "=? AND " + KEY_MOVIE_ID + "=?";
@@ -449,6 +549,12 @@ public class SQLiteHandler extends SQLiteOpenHelper {
         return false;
     }
 
+    /**
+     * Remove the review from the db
+     * @param movieId
+     * @param userId
+     * @return
+     */
     public boolean removeReview(String movieId, int userId){
         SQLiteDatabase db = getWritableDatabase();
         String selection = KEY_USER_ID + "=? AND " + KEY_MOVIE_ID + "=?";

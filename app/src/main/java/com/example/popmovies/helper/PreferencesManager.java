@@ -13,6 +13,9 @@ import java.util.List;
 import androidx.annotation.Nullable;
 import androidx.preference.PreferenceDataStore;
 
+/**
+ * Helper class to manage the user preferences
+ */
 public class PreferencesManager extends PreferenceDataStore {
 
     private final SharedPreferences sharedPref;
@@ -25,6 +28,11 @@ public class PreferencesManager extends PreferenceDataStore {
         editor = sharedPref.edit();
     }
 
+    /**
+     * Set the id of the logged user
+     * @param uid
+     * @param isLoggedIn
+     */
     public void setLogin(int uid, boolean isLoggedIn) {
 
         editor.putBoolean(context.getResources().getString(R.string.isLoggedInKey), isLoggedIn);
@@ -33,19 +41,33 @@ public class PreferencesManager extends PreferenceDataStore {
         return;
     }
 
+    /**
+     * Logout the useer by deleting all his preferences
+     */
     public void logout() {
         editor.clear().commit();
         return;
     }
 
+    /**
+     * Check if there is a logged user
+     * @return
+     */
     public boolean isLoggedIn(){
         return sharedPref.getBoolean(context.getResources().getString(R.string.isLoggedInKey), false);
     }
 
+    /**
+     * @return the id of the logged user
+     */
     public int loggedUser(){
         return sharedPref.getInt(context.getResources().getString(R.string.userIdKey), -1);
     }
 
+    /**
+     * Flag indicating if the user wants notification based on is location
+     * @return
+     */
     public boolean wantsLocationNotifications() {
         return sharedPref.getBoolean(context.getResources().getString(R.string.wantLocationNotificationsKey), false);
     }
@@ -69,6 +91,10 @@ public class PreferencesManager extends PreferenceDataStore {
         editor.commit();
     }
 
+    /**
+     * Flag indicating if the user wants to skip the review when checking a movie as seen
+     * @return
+     */
     public boolean skipReview(){
         return sharedPref.getBoolean(context.getResources().getString(R.string.skipReviewKey),false);
     }
@@ -112,14 +138,26 @@ public class PreferencesManager extends PreferenceDataStore {
         return sharedPref.getString(key,defValue);
     }
 
+    /**
+     * Get the grid dimension preference. Default = 3;
+     * @return
+     */
     public int getGridDim(){
         return Integer.parseInt(sharedPref.getString(context.getResources().getString(R.string.gridDim),"3"));
     }
 
+    /**
+     * Flag indicating if the user wants to be notified of a new follower
+     * @return
+     */
     public boolean canNotifyFollow() {
         return sharedPref.getBoolean(context.getResources().getString(R.string.follow_notification_setting_key), true);
     }
 
+    /**
+     * Flag indicating if the user wants to be notified of a new like on one of his reviews
+     * @return
+     */
     public boolean canNotifyLike() {
         return sharedPref.getBoolean(context.getResources().getString(R.string.like_notification_setting_key), true);
     }
