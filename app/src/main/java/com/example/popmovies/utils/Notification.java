@@ -12,7 +12,6 @@ import com.example.popmovies.activity.MainActivity;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
-// TODO modificare questa "api"
 public class Notification {
     private String mChannelName;
     private String mChannelDescription;

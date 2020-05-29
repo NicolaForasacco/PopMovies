@@ -118,8 +118,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
     @Override
     public boolean onQueryTextSubmit(String query) {
-        //TODO da togliere? progressBar.setVisibility(View.VISIBLE);
-        //doSearch(query);
         return false;
     }
 
@@ -158,7 +156,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
 
         tabLayout.getTabAt(SearchFragmentAdapter.MOVIE_TAB_ID).setText(getString(R.string.trendingMovies));
 
-        //TODO da togliere? movieSearchFragment.showProgressBar();
         ServerManager.getTrending(new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {

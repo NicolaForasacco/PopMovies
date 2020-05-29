@@ -47,9 +47,6 @@ public class GridUserAdapter extends RecyclerView.Adapter<GridUserAdapter.UserVi
 
         holder.name.setText(user.getName());
 
-        /* TODO da togliere? if(user.getImage() != null)
-            holder.image.setImageBitmap(DbBitmapUtility.getImage(user.getImage()));*/
-
         if(!user.getImageUrl().isEmpty())
             ServerManager.getImage(user.getImageUrl(), holder.image, R.drawable.avatar_placeholder);
     }

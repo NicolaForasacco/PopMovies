@@ -72,8 +72,6 @@ public class MovieItem implements Parcelable {
         this.plot = plot;
     }
 
-    public MovieItem(String s, String test1, String posterUrl, String director1, Object plot){} //TODO da togliere?
-
     /**
      * Constructor which initialize the movie item by parsing a JsonObject
      * @param json
