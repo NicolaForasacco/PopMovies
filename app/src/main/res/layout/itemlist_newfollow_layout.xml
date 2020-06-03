@@ -16,53 +16,56 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="left">
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
+            android:layout_marginStart="0dp"
+            android:layout_marginLeft="0dp"
+            android:layout_toLeftOf="@+id/followIcon"
+            android:gravity="left"
+            android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:layout_alignParentLeft="true"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <de.hdodenhof.circleimageview.CircleImageView
-                    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                <de.hdodenhof.circleimageview.CircleImageView xmlns:card_view="http://schemas.android.com/apk/res-auto"
                     android:id="@+id/user1Image"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:src="@drawable/avatar_placeholder"
-                    card_view:civ_border_width="0dp"
-                    card_view:civ_border_color="#FFFFFF" />
+                    card_view:civ_border_color="#FFFFFF"
+                    card_view:civ_border_width="0dp" />
 
-                <com.google.android.flexbox.FlexboxLayout
-                    xmlns:android="http://schemas.android.com/apk/res/android"
+                <com.google.android.flexbox.FlexboxLayout xmlns:android="http://schemas.android.com/apk/res/android"
                     xmlns:app="http://schemas.android.com/apk/res-auto"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginLeft="10dp"
-                    app:flexWrap="wrap"
+                    app:alignContent="stretch"
                     app:alignItems="stretch"
-                    app:alignContent="stretch" >
+                    app:flexWrap="wrap">
 
                     <TextView
                         android:id="@+id/user1"
+                        style="@style/userNameSmallStyle"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        style="@style/userNameSmallStyle" />
+                        android:layout_height="wrap_content" />
 
                     <TextView
-                        android:text="@string/started_following"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="15dp"
-                        android:layout_marginHorizontal="5dp"/>
+                        android:layout_marginHorizontal="5dp"
+                        android:text="@string/started_following"
+                        android:textSize="15dp" />
 
                     <TextView
                         android:id="@+id/user2"
+                        style="@style/userNameSmallStyle"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        style="@style/userNameSmallStyle" />
+                        android:layout_height="wrap_content" />
 
                 </com.google.android.flexbox.FlexboxLayout>
 
@@ -72,16 +75,18 @@
                 android:id="@+id/date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="12dp"
-                android:layout_marginTop="5dp"/>
+                android:layout_marginTop="5dp"
+                android:textSize="12dp" />
 
         </LinearLayout>
 
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_alignParentRight="true"
-                card_view:srcCompat="@drawable/ic_person_add_black_24dp" />
+        <ImageView
+            android:id="@+id/followIcon"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_alignParentRight="true"
+
+            card_view:srcCompat="@drawable/ic_person_add_black_24dp" />
 
     </RelativeLayout>
 
