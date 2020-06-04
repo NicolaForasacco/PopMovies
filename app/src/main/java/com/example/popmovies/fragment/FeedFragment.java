@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -52,6 +53,9 @@ public class FeedFragment extends Fragment implements ItemClickListener {
     private PreferencesManager pref;
     private SwipeRefreshLayout refreshLayout;
 
+    private int nextPage;
+    private boolean isLoading, hasMorePages, isRefreshing;
+
     public FeedFragment() {}
 
     @Override
@@ -78,7 +82,49 @@ public class FeedFragment extends Fragment implements ItemClickListener {
             }
         });
 
+        feedList.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+                // If the user reach the bottom of the view by scrolling
+                if (((LinearLayoutManager)feedList.getLayoutManager()).findLastVisibleItemPosition() + 1 == feedAdapter.getItemCount() && !isLoading) {
+                    getNextPage();
+                } else
+                    isLoading = false;
+            }
+        });
+
         updateFeed();
+    }
+
+    private void getNextPage() {
+        isLoading = true;
+        if (hasMorePages && !isRefreshing) {
+            isRefreshing = true;
+
+            ServerManager.feed(nextPage, new Response.Listener<JSONObject>() {
+                @Override
+                public void onResponse(JSONObject response) {
+                    // New results added
+                    ArrayList new_items = parseFeedItemsFromJson(response);
+                    if (new_items.isEmpty()) {
+                        hasMorePages = false;
+                    } else {
+                        feedItems.addAll(new_items);
+                        feedAdapter.notifyDataSetChanged();
+
+                        nextPage++;
+                        isRefreshing = false;
+                    }
+                }
+            }, new Response.ErrorListener() {
+                @Override
+                public void onErrorResponse(VolleyError error) {
+                    App.showGeneralErrorMessage(null);
+                }
+            });
+        }
     }
 
     /**
@@ -107,6 +153,12 @@ public class FeedFragment extends Fragment implements ItemClickListener {
         refreshLayout.setRefreshing(true);
 
         ServerManager.feed(1, success, error);
+
+        // Setup for the infinite scroll
+        this.nextPage = 2;
+        this.isLoading = false;
+        this.hasMorePages = true;
+        this.isRefreshing = false;
     }
 
     public void scrollToTop(){
