@@ -134,10 +134,6 @@ public class MainActivity extends AppCompatActivity {
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 switch (id) {
-                    case R.id.nav_home:
-
-                        drawer.closeDrawers();
-                        break;
                     case R.id.profile:
                         drawer.closeDrawers();
                         App.openUserActivity(user);
