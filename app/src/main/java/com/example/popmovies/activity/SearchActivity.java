@@ -72,8 +72,6 @@ public class SearchActivity extends AppCompatActivity implements SearchView.OnQu
         movieSearchFragment = (MovieSearchFragment) adapter.getItem(SearchFragmentAdapter.MOVIE_TAB_ID);
         userSearchFragment = (UserSearchFragment) adapter.getItem(SearchFragmentAdapter.USER_TAB_ID);
 
-        // TODO: [FEATURE] Mostrare le ricerche recenti magari?
-
         showTrending();
     }
 
