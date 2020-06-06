@@ -16,9 +16,11 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.example.popmovies.Interfaces.OnCancelListener;
 import com.example.popmovies.R;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
@@ -42,6 +44,7 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
     private PreferencesManager pref;
     private ImageView watchListBtn, seenBtn;
     private View optionsLyt, progressBar;
+    private OnCancelListener onCancelListener;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -52,6 +55,7 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
         this.movie = movieItem;
         db = new SQLiteHandler(context);
         pref = new PreferencesManager(context);
+        onCancelListener = null;
     }
 
     @Override
@@ -307,5 +311,16 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
     private void safeCloseDialog(Dialog dialog){
         if(dialog != null)
             dialog.cancel();
+    }
+
+    public void setOnCancelListener(OnCancelListener listener) {
+        onCancelListener = listener;
+    }
+
+    @Override
+    public void onCancel(DialogInterface dialog) {
+        super.onCancel(dialog);
+        if (onCancelListener != null)
+            onCancelListener.onCancel(dialog);
     }
 }

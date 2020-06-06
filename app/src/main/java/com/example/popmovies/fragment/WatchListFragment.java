@@ -1,6 +1,7 @@
 package com.example.popmovies.fragment;
 
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -13,8 +14,10 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.example.popmovies.Interfaces.ItemClickListener;
+import com.example.popmovies.Interfaces.OnCancelListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.helper.PreferencesManager;
@@ -121,6 +124,12 @@ public class WatchListFragment extends Fragment implements ItemClickListener {
     @Override
     public void onItemLongClick(View view, int position) {
         MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());
+        movieOptionFragment.setOnCancelListener(new OnCancelListener() {
+            @Override
+            public void onCancel(DialogInterface dialog) {
+                updateMoviesList();
+            }
+        });
         movieOptionFragment.show(getFragmentManager(), movieOptionFragment.getTag());
     }
 }
