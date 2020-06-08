@@ -47,6 +47,8 @@ public class GridMovieAdapter extends RecyclerView.Adapter<GridMovieAdapter.View
 
         ServerManager.getImage(movie.getPosterUrl(), holder.poster, R.drawable.poster_placeholder);
 
+        holder.movieStatus.setImageDrawable(null);
+
         if(movie.isInWatchList())
             holder.movieStatus.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_watchlist_add_colored_24dp));
 

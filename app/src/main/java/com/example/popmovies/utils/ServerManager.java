@@ -280,6 +280,7 @@ public class ServerManager {
      * @param defaultImageResId
      */
     public static void getImage(String url, ImageView imageView, int defaultImageResId){
+        imageView.setImageResource(defaultImageResId);
         RequestController.getInstance(App.getContext()).getImageLoader()
                 .get(url, ImageLoader.getImageListener(imageView, defaultImageResId,defaultImageResId));
     }
