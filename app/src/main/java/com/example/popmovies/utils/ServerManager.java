@@ -204,6 +204,11 @@ public class ServerManager {
         jsonPost(url, new JSONObject(), success, error);
     }
 
+    public static void watchlist(Response.Listener<JSONArray> success, Response.ErrorListener error) {
+        String url = BASE_URL + "/watchlist";
+        arrayRequest(url, success, error);
+    }
+
     /**
      * Set the logged user as a follower another user
      * @param id

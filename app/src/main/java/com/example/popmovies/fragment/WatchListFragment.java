@@ -16,6 +16,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
 import com.example.popmovies.Interfaces.ItemClickListener;
 import com.example.popmovies.Interfaces.OnCancelListener;
 import com.example.popmovies.R;
@@ -24,8 +26,15 @@ import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
 import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.ServerManager;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 
 /**
@@ -92,13 +101,52 @@ public class WatchListFragment extends Fragment implements ItemClickListener {
     }
 
     /**
-     * Update the movie list by getting it from the db and notifying the adapter
+     * Update the movie list by getting it from the server or the db and notifying the adapter
      */
     private void updateMoviesList(){
-        movies.clear();
-        movies.addAll(db.getWatchList(pref.loggedUser()));
-        gridMovieAdapter.notifyDataSetChanged();
-        refreshLyt.setRefreshing(false);
+        Response.Listener<JSONArray> success = new Response.Listener<JSONArray>() {
+            @Override
+            public void onResponse(JSONArray response) {
+                movies.clear();
+                Set<String> new_watchlist = new HashSet<String>();
+                for (int i = 0; i < response.length(); i++) {
+                    try {
+                        MovieItem movie = new MovieItem(response.getJSONObject(i));
+                        movies.add(movie);
+                        new_watchlist.add(movie.getId());
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+                updateDb(new_watchlist);
+                gridMovieAdapter.notifyDataSetChanged();
+                refreshLyt.setRefreshing(false);
+            }
+        };
+
+        Response.ErrorListener error = new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                movies.clear();
+                movies.addAll(db.getWatchList(pref.loggedUser()));
+                gridMovieAdapter.notifyDataSetChanged();
+                refreshLyt.setRefreshing(false);
+                App.showGeneralErrorMessage(null);
+            }
+        };
+
+        ServerManager.watchlist(success, error);
+    }
+
+    private void updateDb(Set<String> new_watchlist) {
+        for (MovieItem movie : db.getWatchList(pref.loggedUser())) {
+            if (!new_watchlist.contains(movie.getId()))
+                db.removeFromWatchList(pref.loggedUser(), movie.getId());
+            else
+                new_watchlist.remove(movie.getId());
+        }
+        for (String movieId : new_watchlist)
+            db.addMovieToWatchList(pref.loggedUser(), movieId);
     }
 
     public void scrollToTop(){
