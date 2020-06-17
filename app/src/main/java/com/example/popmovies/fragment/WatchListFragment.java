@@ -113,6 +113,8 @@ public class WatchListFragment extends Fragment implements ItemClickListener {
                     try {
                         MovieItem movie = new MovieItem(response.getJSONObject(i));
                         movies.add(movie);
+                        if (!db.MovieExist(movie.getId()))
+                            db.addMovie(movie);
                         new_watchlist.add(movie.getId());
                     } catch (Exception e) {
                         e.printStackTrace();
