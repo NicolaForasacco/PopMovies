@@ -6,6 +6,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.view.MenuItem;
@@ -14,6 +15,7 @@ import android.view.View;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.popmovies.Interfaces.ItemClickListener;
+import com.example.popmovies.Interfaces.OnCancelListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.fragment.MovieOptionFragment;
@@ -72,7 +74,7 @@ public class AllMoviesActivity extends AppCompatActivity implements ItemClickLis
             }
         });
 
-        getAllSeenMovies(user.getIdUser());
+        //getAllSeenMovies(user.getIdUser());
     }
 
     /**
@@ -162,5 +164,26 @@ public class AllMoviesActivity extends AppCompatActivity implements ItemClickLis
     public void onItemLongClick(View view, int position) {
         MovieOptionFragment movieOptionFragment = new MovieOptionFragment(moviesAdapter.getItem(position), getApplicationContext());
         movieOptionFragment.show(getSupportFragmentManager(),movieOptionFragment.getTag());
+        movieOptionFragment.setOnCancelListener(new OnCancelListener() {
+            @Override
+            public void onCancel(DialogInterface dialog) {
+                if(user!=null && moviesAdapter != null) {
+                    movies.clear();
+                    moviesAdapter.notifyDataSetChanged();
+                    getAllSeenMovies(user.getIdUser());
+                }
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if(user!=null && moviesAdapter != null) {
+            movies.clear();
+            moviesAdapter.notifyDataSetChanged();
+            getAllSeenMovies(user.getIdUser());
+        }
     }
 }
