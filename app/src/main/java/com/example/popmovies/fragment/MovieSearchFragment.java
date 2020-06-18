@@ -175,7 +175,6 @@ public class MovieSearchFragment extends Fragment implements ItemClickListener {
      */
     @Override
     public void onItemLongClick(View view, int position) {
-        final AppCompatImageView iconView = (AppCompatImageView)((RelativeLayout)view).getChildAt(1);
         final MovieItem movie = gridMovieAdapter.getItem(position);
 
         MovieOptionFragment movieOptionFragment = new MovieOptionFragment(movie, getContext());
@@ -184,12 +183,7 @@ public class MovieSearchFragment extends Fragment implements ItemClickListener {
         movieOptionFragment.setOnCancelListener(new OnCancelListener() {
             @Override
             public void onCancel(DialogInterface dialog) {
-                if (movie.isSeen())
-                    iconView.setImageDrawable(ResourceManager.getPopScoreImage(movie.getMyPopScore()));
-                else if (movie.isInWatchList())
-                    iconView.setImageDrawable(ResourceManager.getInWatchListImage(true));
-                else
-                    iconView.setImageDrawable(null);
+                gridMovieAdapter.notifyDataSetChanged();
             }
         });
     }
