@@ -1,14 +1,17 @@
 package com.example.popmovies.fragment;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatImageView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -16,12 +19,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.example.popmovies.Interfaces.ItemClickListener;
+import com.example.popmovies.Interfaces.OnCancelListener;
 import com.example.popmovies.R;
 import com.example.popmovies.adapter.GridMovieAdapter;
 import com.example.popmovies.helper.PreferencesManager;
 import com.example.popmovies.helper.SQLiteHandler;
 import com.example.popmovies.model.MovieItem;
+import com.example.popmovies.model.ReviewItem;
 import com.example.popmovies.utils.App;
+import com.example.popmovies.utils.ResourceManager;
 import com.example.popmovies.utils.ServerManager;
 
 import org.json.JSONArray;
@@ -169,8 +175,23 @@ public class MovieSearchFragment extends Fragment implements ItemClickListener {
      */
     @Override
     public void onItemLongClick(View view, int position) {
-        MovieOptionFragment movieOptionFragment = new MovieOptionFragment(gridMovieAdapter.getItem(position), getContext());
+        final AppCompatImageView iconView = (AppCompatImageView)((RelativeLayout)view).getChildAt(1);
+        final MovieItem movie = gridMovieAdapter.getItem(position);
+
+        MovieOptionFragment movieOptionFragment = new MovieOptionFragment(movie, getContext());
         movieOptionFragment.show(getFragmentManager(),"movieOptionFragment");
+
+        movieOptionFragment.setOnCancelListener(new OnCancelListener() {
+            @Override
+            public void onCancel(DialogInterface dialog) {
+                if (movie.isSeen())
+                    iconView.setImageDrawable(ResourceManager.getPopScoreImage(movie.getMyPopScore()));
+                else if (movie.isInWatchList())
+                    iconView.setImageDrawable(ResourceManager.getInWatchListImage(true));
+                else
+                    iconView.setImageDrawable(null);
+            }
+        });
     }
 
     public void showProgressBar() {

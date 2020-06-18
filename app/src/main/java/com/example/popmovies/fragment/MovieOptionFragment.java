@@ -219,6 +219,7 @@ public class MovieOptionFragment extends BottomSheetDialogFragment implements Re
                         db.addReview(review);
 
                     movie.setSeen(true);
+                    movie.setMyPopScore(review.getPopScore());
 
                     safeCloseDialog(dialog);
                     safeCloseDialog(getDialog());
