@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
-apply plugin: 'com.google.gms.google-services'  // Google Services plugin
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'  // Google Services plugin
+}
 
 android {
     compileSdkVersion 28

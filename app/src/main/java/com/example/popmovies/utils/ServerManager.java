@@ -12,7 +12,6 @@ import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.HttpHeaderParser;
-import com.android.volley.toolbox.HurlStack;
 import com.android.volley.toolbox.ImageLoader;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
@@ -377,7 +376,6 @@ public class ServerManager {
 
     private static RequestQueue getRequestQueue() {
         if (mRequestQueue == null) {
-            // mRequestQueue = Volley.newRequestQueue(App.getContext(), new HurlStack(null, SSL.getSocketFactory(App.getContext()))); // per getNextPageMoviesFromServer locali
             mRequestQueue = Volley.newRequestQueue(App.getContext());
         }
         return mRequestQueue;

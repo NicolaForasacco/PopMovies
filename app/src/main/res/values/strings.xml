@@ -102,8 +102,6 @@
     <!-- Per il login con google -->
     <string name="server_client_id" translatable="false">YOUR_GOOGLE_SERVER_CLIENT_ID</string>
     <string name="server" translatable="false">https://your-backend-server.example.com</string>
-    <!--<string name="server" translatable="false">https://localhost:8000</string>-->
-    <!--<string name="server" translatable="false">https://localhost:8000</string>-->
     <string name="google_sign_in_endpoint" translatable="false">/googlesignin</string>
 
     <!-- Per il login con facebook -->
